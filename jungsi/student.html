@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2027 정시 지원 한눈에 보기</title>
+<meta name="claude:search" content="학생과 학부모를 위한 2027 정시 지원 안내 화면. 수능 백분위와 희망 지역·계열·학과를 넣으면 2026학년도 대학어디가 입결과 비교해 가군, 나군, 다군마다 안정·적정·소신 후보를 쉬운 말로 보여줍니다. 파란 머리띠와 군별 카드, 용어 풀이와 상담 준비 목록이 있는 안내문 같은 화면입니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: 학생과 부모가 집에서 함께 보는 안내문, 쉬운 말과 큰 글씨
+   IDEA 담임 선생님이 건네는 군별 지원 안내 카드
+   PICTURE 가·나·다군 카드, 각 카드에 안정·적정·소신 후보 세 칸과 위치 게이지
+   COLOUR 흰 바탕, 울트라마린 머리띠, 판정 4색은 교사용과 같게
+   TYPE Noto Serif KR + Noto Sans KR
+   LAYOUT 노트북: 좌 성적·희망 조건(고정), 우 군별 카드와 목록 / 폰: 카드, 입력 순 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#ecebf5);--mute:light-dark(#57545f,#a7a5b8);--line:light-dark(#dcdbe3,#2c2d40);--panel:light-dark(#f4f4f8,#15162a);--ac:light-dark(#1d2bd8,#8a93ff);--acs:light-dark(#e8eaff,#1c1f48);--v1:light-dark(#1d2bd8,#8a93ff);--v2:light-dark(#0b7f78,#3fc7bd);--v3:light-dark(#b86e00,#f0a93a);--v4:light-dark(#c8302a,#ff7a6e);--v0:light-dark(#8b8894,#6d6b7c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+.band{padding-block:clamp(24px,4vw,52px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Noto Serif KR",serif;font-weight:700;letter-spacing:-.02em;line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,4.4vw,46px)}
+h2{font-size:clamp(22px,2.6vw,28px);margin-bottom:6px}
+h3{font-size:19px}
+p{margin:.4em 0}
+.mute{color:var(--mute)}
+.warn{display:inline-block;margin-top:14px;padding:8px 14px;border:1.5px solid var(--v4);border-radius:8px;color:var(--v4);font-weight:600;font-size:15px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
+button,.btn{font:inherit;font-size:15px;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--ac)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+button.on{background:var(--ac);border-color:var(--ac);color:var(--bg)}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+table.sc{width:100%;border-collapse:collapse;font-size:15px}
+table.sc th{font-weight:500;color:var(--mute);font-size:13px;text-align:center;padding:4px 2px;border-bottom:1.5px solid var(--ink)}
+table.sc td{padding:5px 2px;border-bottom:1px solid var(--line);text-align:center}
+table.sc td:first-child{font-weight:700;white-space:nowrap;text-align:start;padding-right:6px}
+table.sc input,table.sc select{width:100%;font:inherit;font-size:16px;min-height:40px;padding:0 4px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);text-align:center}
+table.sc select{text-align:start;font-size:15px}
+table.sc input.bad{border-color:var(--v4);background:color-mix(in srgb,var(--v4) 12%,var(--bg))}
+.chip{display:inline-block;padding:2px 10px;border-radius:999px;font-size:13px;font-weight:700;white-space:nowrap;color:#fff;background:var(--v0)}
+.chip.안정{background:var(--v1)}.chip.적정{background:var(--v2)}.chip.소신{background:var(--v3)}.chip.상향{background:var(--v4)}
+:root[data-theme=dark] .chip,.dk .chip{color:#0d0e18}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .chip{color:#0d0e18}}
+.gun{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--ink);font-weight:700;font-size:14px;font-family:"Noto Serif KR",serif;flex:none}
+.scroll{overflow-x:auto}
+.foot{font-size:13px;color:var(--mute);border-top:1px solid var(--line)}
+table.sc input::-webkit-outer-spin-button,table.sc input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+table.sc input[type=number]{-moz-appearance:textfield;appearance:textfield;padding:0 2px}
+
+.top{background:var(--ac);color:var(--bg)}
+.top .warn{border-color:currentColor;color:inherit;background:color-mix(in srgb,var(--bg) 12%,transparent)}
+.top p{max-width:62ch;opacity:.92}
+.grid2{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:28px;align-items:start}
+.left{position:sticky;top:12px}
+.avg{display:flex;align-items:baseline;gap:10px;margin:14px 0 4px;border-top:1.5px solid var(--ink);padding-top:12px}
+.avg b{font-family:"Noto Serif KR",serif;font-size:44px;line-height:1}
+.pref{display:grid;gap:10px;margin-top:14px}
+.pref label{font-size:14px;color:var(--mute);display:grid;gap:4px}
+.pref input,.pref select{font:inherit;font-size:16px;min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.card{border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:16px;background:var(--bg)}
+.card>h3{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.o{border-top:5px solid var(--v0);padding-top:8px;display:flex;flex-direction:column;gap:4px}
+.o .vb{font-family:"Noto Serif KR",serif;font-size:26px;font-weight:700;line-height:1.1}
+.o .un{font-weight:700;font-size:17px;line-height:1.35}
+.o small{color:var(--mute);font-size:13px}
+.o p{font-size:15px;margin:2px 0 0}
+.o.none{color:var(--mute);font-size:15px}
+.gauge{position:relative;height:40px;margin-top:4px}
+.gauge .bar{position:absolute;left:0;right:0;top:16px;height:10px;display:flex;border-radius:5px;overflow:hidden}
+.gauge .me{position:absolute;top:0;transform:translateX(-50%);font-size:12px;font-weight:700;white-space:nowrap}
+.gauge .me::after{content:"";display:block;width:0;height:0;margin:0 auto;border:6px solid transparent;border-top:8px solid var(--ink);border-bottom:0}
+.grp{margin:18px 0 0}
+.grp h3{display:flex;align-items:center;gap:10px;font-size:18px;margin-bottom:8px}
+.grp ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.grp li{border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:15px}
+.grp li small{color:var(--mute)}
+.terms{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:16px 28px;margin-top:12px}
+.terms dt{font-weight:700;margin-bottom:2px}.terms dd{margin:0;color:var(--mute);font-size:15px}
+.check{columns:2 18em;padding-left:1.2em}.check li{margin:0 0 8px;break-inside:avoid}
+.load{padding:30px 0;color:var(--mute)}
+.load i{display:block;height:6px;background:var(--line);border-radius:3px;margin-top:8px;overflow:hidden}.load i b{display:block;height:100%;width:0;background:var(--ac)}
+@media(max-width:1000px){.grid2{grid-template-columns:minmax(0,1fr)}.left{position:static;order:2}}
+@media(max-width:640px){.opts{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+<header class="band top"><div class="wrap"><h1>2027 정시 지원, 한눈에 보기</h1>
+<p>수능 성적과 원하는 지역·계열을 넣으면, 작년(2026학년도) 합격자 성적과 비교해 (서울대·연세대·고려대·서강대·성균관대·한양대·중앙대·경희대는 대학별 계산식으로) 가군·나군·다군마다 넣어볼 만한 학과를 쉬운 말로 보여드립니다.</p>
+<div class="warn">국어·수학·탐구 백분위 평균으로 본 대략적인 위치예요. 대학마다 계산 방법이 달라서, 최종 결정은 꼭 담임 선생님과 상담 후에 해 주세요.</div></div></header>
+<main><section class="band"><div class="wrap grid2">
+<div class="left panel"><h3 style="margin-bottom:6px">내 수능 성적</h3><p class="mute" style="font-size:14px;margin:0 0 10px">성적통지표의 숫자를 그대로 넣으세요. 이 기기에만 저장돼요.</p><div class="presets" id="pre"></div><div id="form"></div>
+<div class="avg"><b id="avg">–</b><span class="mute">국·수·탐 백분위 평균</span></div>
+<div class="pref"><label>가고 싶은 지역<select id="reg"><option value="">어디든 좋아요</option><option value="서울">서울</option><option value="경기·인천">경기·인천</option><option value="지방">지방</option></select></label>
+<label>계열<select id="trk"><option value="">인문·자연 모두</option><option>인문</option><option>자연</option><option>의약학</option></select></label>
+<label>관심 학과 (선택)<input id="q" type="search" placeholder="예: 간호, 경영, 컴퓨터"></label></div></div>
+<div><div id="loading" class="load">작년 합격 자료를 불러오는 중<i><b id="bar"></b></i></div>
+<div id="app" hidden><h2>군별로 이렇게 넣어볼 수 있어요</h2><p class="mute" id="who"></p><div id="cards" style="margin-top:14px"></div>
+<h2 style="margin-top:28px">조건에 맞는 학과 더 보기</h2><p class="mute">작년 합격선과 가까운 순서로 군마다 보여드려요.</p><div id="groups"></div></div>
+</div></div></section>
+<section class="band" style="background:var(--panel);border-top:1px solid var(--line)"><div class="wrap">
+<h2>알아두면 좋은 말</h2>
+<dl class="terms"><div><dt>가군 · 나군 · 다군</dt><dd>정시는 세 묶음으로 나뉘고, 묶음마다 한 곳씩 최대 세 곳에 지원할 수 있어요.</dd></div>
+<div><dt>백분위 평균</dt><dd>국어·수학·탐구(두 과목 평균) 백분위를 더해 셋으로 나눈 값이에요. 대학어디가가 공개하는 합격자 성적과 같은 방식이에요.</dd></div>
+<div><dt>작년 합격선(70%컷)</dt><dd>작년 최종 등록자를 성적순으로 세웠을 때 70% 지점이에요. 해마다 오르내려요.</dd></div>
+<div><dt><span class="chip 안정">안정</span> <span class="chip 적정">적정</span></dt><dd>작년 합격선보다 높아요. 안정은 3점 이상 여유가 있고, 적정은 0~3점 높아요.</dd></div>
+<div><dt><span class="chip 소신">소신</span> <span class="chip 상향">상향</span></dt><dd>작년 합격선보다 낮아요. 소신은 3점 이내로 조금 낮고, 상향은 그보다 더 낮아요.</dd></div></dl>
+<h2 style="margin-top:28px">상담 전에 함께 정리해 오세요</h2>
+<ol class="check"><li>꼭 가고 싶은 학과와 지역</li><li>재수 의향이 있는지, 꼭 이번에 합격해야 하는지</li><li>등록금·기숙사·통학 같은 생활 조건</li><li>수시 결과(최초·추가 합격 여부)</li><li>세 곳 중 한 곳은 안정적인 곳으로 둘지</li><li>선생님께 묻고 싶은 질문</li></ol>
+</div></section></main>
+<footer class="band foot"><div class="wrap">2027 정시 지원 안내 · 학생·학부모용. 자료: 2027 정시대동여지도(운정고 이재규)에 수록된 대학어디가 2026학년도 정시입결 정리본(남악고 김현석).</div></footer>
+<script>{
+const $=q=>document.querySelector(q);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SCI=['물리학Ⅰ','화학Ⅰ','생명과학Ⅰ','지구과학Ⅰ','물리학Ⅱ','화학Ⅱ','생명과학Ⅱ','지구과학Ⅱ'];
+const SOC=['생활과 윤리','윤리와 사상','한국지리','세계지리','동아시아사','세계사','경제','정치와 법','사회·문화'];
+const SUBS={k:['화법과 작문','언어와 매체'],m:['확률과 통계','미적분','기하']};
+const PRESETS={
+A:{label:'예시 A · 인문 상위',k:{sub:'언어와 매체',std:134,pct:96,gr:1},m:{sub:'확률과 통계',std:131,pct:94,gr:2},e:2,h:2,t1:{sub:'사회·문화',std:67,pct:96,gr:1},t2:{sub:'생활과 윤리',std:65,pct:92,gr:2}},
+B:{label:'예시 B · 자연 중상위',k:{sub:'언어와 매체',std:121,pct:82,gr:3},m:{sub:'미적분',std:127,pct:86,gr:2},e:3,h:3,t1:{sub:'물리학Ⅰ',std:61,pct:80,gr:3},t2:{sub:'화학Ⅰ',std:63,pct:84,gr:3}},
+C:{label:'예시 C · 중위권',k:{sub:'화법과 작문',std:112,pct:68,gr:4},m:{sub:'확률과 통계',std:110,pct:62,gr:4},e:4,h:4,t1:{sub:'생활과 윤리',std:56,pct:70,gr:4},t2:{sub:'한국지리',std:57,pct:66,gr:4}}};
+const tamOpts='<optgroup label="사회탐구">'+SOC.map(x=>`<option>${x}</option>`).join('')+'</optgroup><optgroup label="과학탐구">'+SCI.map(x=>`<option>${x}</option>`).join('')+'</optgroup>';
+function buildForm(el){
+ const num=(id,min,max)=>`<input id="${id}" type="number" inputmode="numeric" min="${min}" max="${max}">`;
+ const row=(k,lab,opts,mx)=>`<tr><td>${lab}</td><td><select id="${k}-sub">${opts}</select></td><td>${num(k+'-std',0,mx)}</td><td>${num(k+'-pct',0,100)}</td><td>${num(k+'-gr',1,9)}</td></tr>`;
+ const o=a=>a.map(x=>`<option>${x}</option>`).join('');
+ el.innerHTML=`<table class="sc"><thead><tr><th style="width:3.6em">영역</th><th>선택과목</th><th style="width:4.2em">표준<br>점수</th><th style="width:4.2em">백분위</th><th style="width:3.3em">등급</th></tr></thead><tbody>
+ ${row('k','국어',o(SUBS.k),200)}${row('m','수학',o(SUBS.m),200)}
+ <tr><td>영어</td><td class="mute">절대평가</td><td class="mute">–</td><td class="mute">–</td><td>${num('e-gr',1,9)}</td></tr>
+ <tr><td>한국사</td><td class="mute">절대평가</td><td class="mute">–</td><td class="mute">–</td><td>${num('h-gr',1,9)}</td></tr>
+ ${row('t1','탐구1',tamOpts,100)}${row('t2','탐구2',tamOpts,100)}</tbody></table>`;
+}
+function fill(s){for(const k of['k','m','t1','t2']){$('#'+k+'-sub').value=s[k].sub;$('#'+k+'-std').value=s[k].std;$('#'+k+'-pct').value=s[k].pct;$('#'+k+'-gr').value=s[k].gr}$('#e-gr').value=s.e;$('#h-gr').value=s.h}
+function readForm(){
+ let ok=true;const g=(id,min,max)=>{const el=$('#'+id),v=Number(el.value);const bad=el.value===''||!Number.isFinite(v)||v<min||v>max||(max===9&&!Number.isInteger(v));el.classList.toggle('bad',bad);if(bad)ok=false;return v};
+ const s={e:g('e-gr',1,9),h:g('h-gr',1,9)};
+ for(const k of['k','m','t1','t2'])s[k]={sub:$('#'+k+'-sub').value,std:g(k+'-std',0,k[0]==='t'?100:200),pct:g(k+'-pct',0,100),gr:g(k+'-gr',1,9)};
+ return ok?s:null;
+}
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const r1=x=>Math.round(x*10)/10;
+const myAvg=s=>r1((s.k.pct+s.m.pct+(s.t1.pct+s.t2.pct)/2)/3);
+const TH={안정:3,적정:0,소신:-3};
+const verdict=d=>d>=TH.안정?'안정':d>=TH.적정?'적정':d>=TH.소신?'소신':'상향';
+const GUNS=['가','나','다'];
+let DB=null;
+async function loadDB(onp){
+ const res=await fetch('programs.json');const total=res.headers.get('content-encoding')?0:(Number(res.headers.get('content-length'))||0);const rd=res.body&&res.body.getReader?res.body.getReader():null;
+ let txt;if(rd){const ch=[];let got=0;for(;;){const {done,value}=await rd.read();if(done)break;ch.push(value);got+=value.length;onp&&onp(got,total)}const b=new Uint8Array(got);let o=0;for(const c of ch){b.set(c,o);o+=c.length}txt=new TextDecoder().decode(b)}else txt=await res.text();
+ const j=JSON.parse(txt);const C=j.cols;
+ j.list=j.rows.map((r,i)=>{const o={i};C.forEach((c,k)=>o[c]=r[k]);o.key=[o.univ,o.gun,o.jt,o.dept].join('|');o.isGen=!o.jt||/일반/.test(o.jt);return o});
+ DB=j;return j;
+}
+function judgeAll(s){const a=myAvg(s);for(const p of DB.list){if(p.p70==null){p.d=null;p.v='입결 없음';continue}p.d=r1(a-p.p70);p.v=verdict(p.d);p.eWarn=p.e70!=null&&s.e-p.e70>=2}return a}
+const REG_GROUP={'서울':'서울','경기':'경기·인천','인천':'경기·인천','인천·경기':'경기·인천','서울·경기':'서울'};
+const regGroup=r=>REG_GROUP[r]||'지방';
+function spark(p,w=64,h=22){const v=[...(p.trend2325||[]),p.p70];const pts=v.map((x,i)=>x==null?null:[4+i*(w-8)/3,x]).filter(Boolean);if(pts.length<2)return '';const ys=pts.map(q=>q[1]),mn=Math.min(...ys)-2,mx=Math.max(...ys)+2;const Y=y=>h-3-(y-mn)/(mx-mn)*(h-6);return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true"><polyline fill="none" stroke="currentColor" stroke-width="1.5" points="${pts.map(q=>q[0]+','+Y(q[1]).toFixed(1)).join(' ')}"/><circle cx="${pts[pts.length-1][0]}" cy="${Y(pts[pts.length-1][1]).toFixed(1)}" r="2.6" fill="currentColor"/></svg>`}
+const col=v=>({안정:'var(--v1)',적정:'var(--v2)',소신:'var(--v3)',상향:'var(--v4)'}[v]||'var(--v0)');
+
+// 2027 모집요강(정시대동여지도 수록 원문) 기준 대학별 수능 환산식. 탐구 변환표준점수는 2027 공지 전이라 백분위 기반 기계변표로 추정.
+function invN(p){const a=[-39.6968302866538,220.946098424521,-275.928510446969,138.357751867269,-30.6647980661472,2.50662827745924],b=[-54.4760987982241,161.585836858041,-155.698979859887,66.8013118877197,-13.2806815528857],c=[-0.00778489400243029,-0.322396458041136,-2.40075827716184,-2.54973253934373,4.37466414146497,2.93816398269878],d=[0.00778469570904146,0.32246712907004,2.445134137143,3.75440866190742];const pl=0.02425;let q,r;if(p<pl){q=Math.sqrt(-2*Math.log(p));return(((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1)}if(p>1-pl){q=Math.sqrt(-2*Math.log(1-p));return-(((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1)}q=p-0.5;r=q*q;return(((((a[0]*r+a[1])*r+a[2])*r+a[3])*r+a[4])*r+a[5])*q/(((((b[0]*r+b[1])*r+b[2])*r+b[3])*r+b[4])*r+1)}
+const mv=x=>Math.round((50+10*invN(Math.min(Math.max(x.pct,0.5),99.5)/100))*100)/100;
+const isSci=x=>SCI.includes(x.sub),isSoc=x=>SOC.includes(x.sub),isII=x=>/Ⅱ/.test(x.sub);
+const t2=(s,f)=>f(s.t1)+f(s.t2);
+const FORM={
+S052:{n:'서울대',src:'2027 서울대 정시요강 19·25쪽',f(s,p){if(p.track==='예체능')return null;
+ const eng=[0,0.5,2,4,6,8,10,12,14][s.e-1],his=[0,0,0,0.4,0.8,1.2,1.6,2,2.4][s.h-1];
+ const adj=(p.track==='자연'||p.track==='의약학')&&isSci(s.t1)&&isSci(s.t2)?[0,3,5][isII(s.t1)+isII(s.t2)]:0;
+ const P=[['국어 표준점수',s.k.std],['수학 표준점수×1.2',1.2*s.m.std],['탐구 표준점수 합×0.8',0.8*(s.t1.std+s.t2.std)],['영어 감점',-eng],['한국사 감점',-his]];if(adj)P.push(['과탐Ⅱ 조정점수',adj]);return P}},
+S039:{n:'고려대',src:'2027 고려대 정시요강 15~16쪽',f(s,p){if(p.track==='예체능')return null;
+ const nat=(p.track==='자연'||p.track==='의약학')&&!/가정교육|간호/.test(p.dept);const eng=[0,3,6,9,12,15,18,21,24][s.e-1],his=[0,0,0,0,0.2,0.4,0.6,0.8,2][s.h-1];
+ if(nat){const t=t2(s,x=>mv(x)*(isSci(x)?1.03:1));return [['국어 표준점수 ÷640×1000',s.k.std/640*1000],['수학 표준점수×1.2 ÷640×1000',1.2*s.m.std/640*1000],['탐구 변환점수 합(과탐 3%) ÷640×1000',t/640*1000],['영어 감점',-eng],['한국사 감점',-his]]}
+ return [['국어 표준점수 ÷560×1000',s.k.std/560*1000],['수학 표준점수 ÷560×1000',s.m.std/560*1000],['탐구 변환점수 합×0.8 ÷560×1000',0.8*t2(s,mv)/560*1000],['영어 감점',-eng],['한국사 감점',-his]]}},
+S048:{n:'서강대',src:'2027 서강대 정시요강 34~35쪽',f(s,p){const A=1.1*s.k.std+1.3*s.m.std,B=1.3*s.k.std+1.1*s.m.std;
+ return [[A>=B?'A형: 국어×1.1 + 수학×1.3':'B형: 국어×1.3 + 수학×1.1',Math.max(A,B)],['탐구 변환표준점수 합×0.6',0.6*t2(s,mv)],['영어 가산점',[100,99.5,98.5,97,95,92.5,89.5,86,82][s.e-1]],['한국사 가산점',[10,10,10,10,9.5,9,8.5,8,7.5][s.h-1]]]}},
+S062:{n:'연세대',src:'2027 연세대 정시요강 17~18쪽',f(s,p){if(p.track==='예체능')return null;
+ const eng=[100,95,87.5,75,60,40,25,12.5,5][s.e-1],his=[0,0,0,0,0.2,0.4,0.6,0.8,1][s.h-1];
+ const III=p.track==='통합'||/경제학부|응용통계|간호|식품영양|실내건축|의류환경|아동|통합디자인/.test(p.dept);
+ if(III){const c=950/600;return [['유형Ⅲ(통합) 국어 표준점수',s.k.std*c],['수학 표준점수',s.m.std*c],['영어 등급 점수',eng*c],['탐구 변환점수 합×1/2',0.5*t2(s,mv)*c],['한국사 감점',-his]]}
+ if(p.track==='자연'||p.track==='의약학'){const c=950/900;return [['유형Ⅱ(자연) 국어 표준점수',s.k.std*c],['수학 표준점수×3/2',1.5*s.m.std*c],['영어 등급 점수',eng*c],['탐구 변환점수 합×3/2(과탐 3%)',1.5*t2(s,x=>mv(x)*(isSci(x)?1.03:1))*c],['한국사 감점',-his]]}
+ const c=950/800;return [['유형Ⅰ(인문) 국어 표준점수×3/2',1.5*s.k.std*c],['수학 표준점수',s.m.std*c],['영어 등급 점수',eng*c],['탐구 변환점수 합(사탐 3%)',t2(s,x=>mv(x)*(isSoc(x)?1.03:1))*c],['한국사 감점',-his]]}},
+S064:{n:'중앙대',src:'2027 중앙대 정시요강 20·56쪽',f(s,p){if(p.track==='예체능')return null;
+ const nat=p.track==='자연'||p.track==='의약학';const hum=!nat&&/국어국문|영어영문|유럽|아시아|철학|역사|교육|문화|어문/.test(p.dept)&&!/간호/.test(p.dept);
+ const [rk,rm,rt]=nat?[.3,.35,.35]:hum?[.35,.3,.35]:[.3,.4,.3];const bon=x=>(nat&&isSci(x))||(hum&&isSoc(x))?1.05:1;
+ return [[`국어 표준점수×${rk*100}%×5`,s.k.std*rk*5],[`수학 표준점수×${rm*100}%×5`,s.m.std*rm*5],[`탐구 변환표준점수 합×${rt*100}%×5${nat?'(과탐 5%)':hum?'(사탐 5%)':''}`,t2(s,x=>mv(x)*bon(x))*rt*5],['영어 가산점',[100,98,95,92,86,75,64,58,50][s.e-1]],['한국사 가산점',[10,10,10,10,9.6,9.2,8.8,8.4,8][s.h-1]]]}}
+,S038:{n:'경희대',src:'2027 경희대 정시요강 수능 산출방법',f(s,p){if(p.track==='예체능')return null;
+ const nat=p.track==='자연'||p.track==='의약학'||/식품영양|간호/.test(p.dept);const hum=!nat&&/국어국문|사학|철학|영어|영문|어학|문학|러시아|스페인|프랑스|독일|일본|중국|한국어|아동가족|주거|의상|의류/.test(p.dept);
+ const [rk,rm,rt]=nat?[.25,.4,.35]:hum?[.4,.25,.35]:[.35,.35,.3];const sb=nat&&!/자유전공/.test(p.dept);const tv=x=>mv(x)+(sb&&isSci(x)?4:0);
+ return [[`국어 표준점수×${rk*100}% ÷2×6`,s.k.std*rk*3],[`수학 표준점수×${rm*100}% ÷2×6`,s.m.std*rm*3],[`탐구 변환표준점수 합×${rt*100}%${sb?'(과탐 과목당 +4)':''} ÷2×6`,t2(s,tv)*rt*3],['영어 감점',[0,0,-2,-4,-8,-12,-18,-24,-30][s.e-1]],['한국사 감점',[0,0,0,0,-2,-4,-8,-14,-20][s.h-1]]]}},
+S070:{n:'한양대',src:'2027 한양대 정시요강 38~40쪽',fit:true,f(s,p){if(p.track==='예체능')return null;
+ const nat=(p.track==='자연'||p.track==='의약학')&&!/의류|실내건축/.test(p.dept);const biz=!nat&&/경영|경제|파이낸스|정보시스템|의류|실내건축|인터칼리지|금융/.test(p.dept);
+ const [rk,rm,rt]=nat?[.25,.4,.25]:biz?[.35,.35,.2]:[.35,.3,.25];const C=HY_C[nat?'n':biz?'b':'h'];
+ const e=(nat?[100,98,94,88,80,70,58,44,28]:[100,96,90,82,72,60,46,30,12])[s.e-1];const hc=nat?4:3;
+ return [[`국어 표준점수×${rk*100}%`,C*rk*s.k.std],[`수학 표준점수×${rm*100}%`,C*rm*s.m.std],[`탐구 기계변표 합×${rt*100}%`,C*rt*t2(s,mv)/2],['영어 등급 점수',e],['한국사 감점',-0.1*Math.max(0,s.h-hc)]]}},
+S057:{n:'성균관대',src:'2027 성균관대 정시요강 25~26쪽',fit:true,f(s,p){if(p.track==='예체능'&&!/영상/.test(p.dept))return null;
+ const d=p.dept,g=p.gun;let w,top1=false,sci=false,calc=false,pct=g==='나';
+ if(g==='가'){if(/의예/.test(d))w={k:30,m:30,t:20,e:20,sci:1};else if(/의상|자연과학|반도체시스템|약학|글로벌AI|AI융합/.test(d))w={k:15,mt:[40,30],e:15};else w={km:[45,35],t:10,e:10}}
+ else if(g==='나'){if(/경영|영상|공학계열|컴퓨터/.test(d))w={km:[45,30],t:15,e:10};else w={km:[35,30],t:15,e:20}}
+ else{top1=true;if(/글로벌경제|건설환경|반도체융합|인공지능/.test(d))w={km:[45,35],t:10,e:10};else w={km:[35,30],t:25,e:10}}
+ sci=/자연과학|반도체|약학|글로벌AI|AI융합|의예|전자전기|공학|컴퓨터|바이오신약|지능형|배터리|바이오메디컬|에너지|양자|인공지능|건설환경/.test(d);calc=/사회과학|의상|경영|글로벌경제/.test(d);
+ const K=pct?s.k.pct:s.k.std/1.47,M=(pct?s.m.pct:s.m.std/1.4)*(calc&&s.m.sub==='미적분'?1.03:1);
+ const tv=x=>(pct?x.pct:mv(x)/0.7576)*(sci&&isSci(x)?1.05:1);const T=top1?Math.max(tv(s.t1),tv(s.t2)):(tv(s.t1)+tv(s.t2))/2;
+ const E=[100,97,92,86,80,72,62,50,36][s.e-1];const C=SK_C[g];const P=[];
+ if(w.km){const [hi,lo]=K>=M?[['국어',K],['수학',M]]:[['수학',M],['국어',K]];P.push([`${hi[0]}(우수) ${w.km[0]}%`,C*w.km[0]*hi[1]/100],[`${lo[0]} ${w.km[1]}%`,C*w.km[1]*lo[1]/100],[`탐구${top1?'(상위1과목)':''} ${w.t}%`,C*w.t*T/100])}
+ else if(w.mt){const [hi,lo]=M>=T?[['수학',M],['탐구',T]]:[['탐구',T],['수학',M]];P.push([`국어 ${w.k}%`,C*w.k*K/100],[`${hi[0]}(우수) ${w.mt[0]}%`,C*w.mt[0]*hi[1]/100],[`${lo[0]} ${w.mt[1]}%`,C*w.mt[1]*lo[1]/100])}
+ else P.push([`국어 ${w.k}%`,C*w.k*K/100],[`수학 ${w.m}%`,C*w.m*M/100],[`탐구 ${w.t}%`,C*w.t*T/100]);
+ P.push([`영어 ${w.e}% (등급 점수 추정)`,C*w.e*E/100],['한국사 감점',-[0,0,0,0,1,2,5,10,20][s.h-1]]);return P}},
+};
+const HY_C={n:7.251,b:6.921,h:7.297},SK_C={가:7.103,나:9.995,다:6.972};
+const XTH={안정:1,적정:0,소신:-1};
+function convAll(s){for(const p of DB.list){p.cv=null;const F=FORM[p.gid];if(!F||p.x70==null||!p.isGen||(p.gid==='S039'&&/사이버국방/.test(p.dept))||(p.gid==='S062'&&/의예/.test(p.dept))||(p.gid==='S057'&&/교육/.test(p.dept)))continue;const parts=F.f(s,p);if(!parts)continue;const tot=Math.round(parts.reduce((a,b)=>a+b[1],0)*100)/100;const dx=Math.round((tot-p.x70)/p.x70*1000)/10;p.cv={fit:!!F.fit,tot,parts,dx,v:dx>=XTH.안정?'안정':dx>=XTH.적정?'적정':dx>=XTH.소신?'소신':'상향',src:F.src}}}
+
+
+const KEY='jungsi27-family';
+let st=Object.assign({s:PRESETS.A,pre:'A',reg:'',trk:'',q:''},store.get(KEY)||{});
+let show={};
+buildForm($('#form'));fill(st.s);
+$('#pre').innerHTML=Object.entries(PRESETS).map(([k,p])=>`<button data-p="${k}">${p.label.split(' · ')[0]}</button>`).join('');
+const say=p=>p.d>=6?'작년 합격선보다 여유 있게 높아요.':p.d>=3?'작년 합격선보다 높은 편이에요.':p.d>=0?'작년 합격선과 비슷하거나 조금 높아요.':p.d>=-3?'작년 합격선보다 조금 낮아요. 해볼 만한 도전이에요.':'작년 합격선보다 낮아요. 도전 지원이에요.';
+const pos=d=>Math.max(4,Math.min(96,(d+10)/20*100));
+const gauge=p=>`<div class="gauge"><div class="bar">${[['상향',35],['소신',15],['적정',15],['안정',35]].map(([v,w])=>`<span style="width:${w}%;background:${col(v)};opacity:.85"></span>`).join('')}</div><span class="me" style="left:${pos(p.d)}%">나</span></div>`;
+const where=p=>`${esc(p.region)} · ${esc(p.track)} · 작년 모집 ${p.seats??'–'}명`;
+function pool(){const q=st.q.trim();return DB.list.filter(p=>p.d!=null&&p.isGen&&p.track!=='예체능'&&(!st.trk?['인문','자연','통합'].includes(p.track):p.track===st.trk)&&(!st.reg||regGroup(p.region)===st.reg)&&(!q||(p.univ+p.dept).includes(q)))}
+const near=(L,t)=>L.slice().sort((a,b)=>Math.abs(a.d-t)-Math.abs(b.d-t));
+function render(){
+ const s=readForm();if(!s)return;st.s=s;const a=judgeAll(s);convAll(s);for(const p of DB.list){if(p.cv){p.v=p.cv.v;p.d=p.cv.dx*3}}$('#avg').textContent=a.toFixed(1);
+ const P=pool();
+ $('#who').textContent=`조건에 맞는 학과 ${P.length.toLocaleString()}개를 살펴봤어요. 군마다 안정·적정·소신을 하나씩 골라 보여드려요.`;
+ $('#cards').innerHTML=GUNS.map(g=>{const L=P.filter(p=>p.gun===g);const pick=[['안정',4.5],['적정',1.5],['소신',-1.5]].map(([v,t])=>[v,near(L.filter(p=>p.v===v),t)[0]]);
+  return `<article class="card"><h3><span class="gun">${g}</span>${g}군</h3><div class="opts">${pick.map(([v,p])=>p?`<div class="o" style="border-color:${col(v)}"><span class="vb" style="color:${col(v)}">${v}</span><span class="un">${esc(p.univ)}<br>${esc(p.dept)}</span><small>${where(p)}</small>${gauge(p)}<p>${say(p)}</p></div>`:`<div class="o none" style="border-color:${col(v)}"><span class="vb" style="color:${col(v)}">${v}</span>조건에 맞는 ${v} 학과가 없어요. 지역이나 학과 조건을 넓혀 보세요.</div>`).join('')}</div></article>`}).join('');
+ $('#groups').innerHTML=GUNS.map(g=>{const L=near(P.filter(p=>p.gun===g&&p.d>=-6),1);const n=show[g]||12;return `<div class="grp"><h3><span class="gun">${g}</span>${g}군 · ${L.length}개</h3><ul>${L.slice(0,n).map(p=>`<li><span class="chip ${p.v}">${p.v}</span> ${esc(p.univ)} ${esc(p.dept)} <small>${esc(p.region)}</small></li>`).join('')}</ul>${L.length>n?`<button data-g="${g}" style="margin-top:8px">${g}군 더 보기</button>`:''}</div>`}).join('');
+ store.set(KEY,st);
+}
+const mark=()=>{for(const b of document.querySelectorAll('#pre button'))b.classList.toggle('on',b.dataset.p===st.pre)};
+$('#pre').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.pre=b.dataset.p;fill(PRESETS[b.dataset.p]);mark();DB&&render()});
+$('#form').addEventListener('input',()=>{st.pre='';mark();DB&&render()});
+for(const id of['reg','trk','q'])$('#'+id).addEventListener('input',()=>{st[id]=$('#'+id).value;show={};DB&&render()});
+$('#groups').addEventListener('click',e=>{const b=e.target.closest('button[data-g]');if(!b)return;show[b.dataset.g]=(show[b.dataset.g]||12)+24;render()});
+for(const id of['reg','trk','q'])$('#'+id).value=st[id];mark();
+loadDB((g,t)=>{$('#bar').style.width=t?Math.min(100,g/t*100)+'%':'60%'}).then(()=>{$('#loading').hidden=true;$('#app').hidden=false;render()}).catch(err=>{$('#loading').textContent='자료를 불러오지 못했어요. 새로고침해 주세요.'});
+}</script></body></html>
