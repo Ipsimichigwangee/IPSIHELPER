@@ -85,7 +85,7 @@ table.sc input[type=number]{-moz-appearance:textfield;appearance:textfield;paddi
 </style></head><body>
 <header class="band top"><div class="wrap"><h1>2027 정시 지원, 한눈에 보기</h1>
 <p>수능 성적과 원하는 지역·계열을 넣으면, 작년(2026학년도) 합격자 성적과 비교해 (서울대·연세대·고려대·서강대·성균관대·한양대·중앙대·경희대는 대학별 계산식으로) 가군·나군·다군마다 넣어볼 만한 학과를 쉬운 말로 보여드립니다.</p>
-<div class="warn">국어·수학·탐구 백분위 평균으로 본 대략적인 위치예요. 대학마다 계산 방법이 달라서, 최종 결정은 꼭 담임 선생님과 상담 후에 해 주세요.</div></div></header>
+<div class="warn">대학마다 반영하는 영역에 맞춰 내 백분위 평균을 작년 합격선과 견준 대략적인 위치예요. 잘 본 영역만 골라 반영해서 이렇게 견주기 어려운 일부 대학은 목록에서 뺐어요. 최종 결정은 꼭 담임 선생님과 상담 후에 해 주세요.</div></div></header>
 <main><section class="band"><div class="wrap grid2">
 <div class="left panel"><h3 style="margin-bottom:6px">내 수능 성적</h3><p class="mute" style="font-size:14px;margin:0 0 10px">성적통지표의 숫자를 그대로 넣으세요. 이 기기에만 저장돼요.</p><div class="presets" id="pre"></div><div id="form"></div>
 <div class="avg"><b id="avg">–</b><span class="mute">국·수·탐 백분위 평균</span></div>
@@ -99,10 +99,10 @@ table.sc input[type=number]{-moz-appearance:textfield;appearance:textfield;paddi
 <section class="band" style="background:var(--panel);border-top:1px solid var(--line)"><div class="wrap">
 <h2>알아두면 좋은 말</h2>
 <dl class="terms"><div><dt>가군 · 나군 · 다군</dt><dd>정시는 세 묶음으로 나뉘고, 묶음마다 한 곳씩 최대 세 곳에 지원할 수 있어요.</dd></div>
-<div><dt>백분위 평균</dt><dd>국어·수학·탐구(두 과목 평균) 백분위를 더해 셋으로 나눈 값이에요. 대학어디가가 공개하는 합격자 성적과 같은 방식이에요.</dd></div>
+<div><dt>백분위 평균</dt><dd>국어·수학·탐구(두 과목 평균) 백분위를 더해 셋으로 나눈 값이에요. 대학어디가가 공개하는 합격자 성적과 같은 방식이에요. 탐구를 한 과목만 보거나 일부 영역만 보는 대학은 그 영역만으로 평균을 내서 비교해요.</dd></div>
 <div><dt>작년 합격선(70%컷)</dt><dd>작년 최종 등록자를 성적순으로 세웠을 때 70% 지점이에요. 해마다 오르내려요.</dd></div>
-<div><dt><span class="chip 안정">안정</span> <span class="chip 적정">적정</span></dt><dd>작년 합격선보다 높아요. 안정은 3점 이상 여유가 있고, 적정은 0~3점 높아요.</dd></div>
-<div><dt><span class="chip 소신">소신</span> <span class="chip 상향">상향</span></dt><dd>작년 합격선보다 낮아요. 소신은 3점 이내로 조금 낮고, 상향은 그보다 더 낮아요.</dd></div></dl>
+<div><dt><span class="chip 안정">안정</span> <span class="chip 적정">적정</span></dt><dd>작년 합격선보다 높아요. 안정은 여유가 넉넉한 경우, 적정은 조금 높은 경우예요. 상위권일수록 점수가 촘촘해서 백분위 95 근처에서는 1점쯤, 80 근처에서는 3점쯤 높아야 안정으로 봐요.</dd></div>
+<div><dt><span class="chip 소신">소신</span> <span class="chip 상향">상향</span></dt><dd>작년 합격선보다 낮아요. 소신은 조금 낮은 경우, 상향은 그보다 더 낮은 경우예요.</dd></div></dl>
 <h2 style="margin-top:28px">상담 전에 함께 정리해 오세요</h2>
 <ol class="check"><li>꼭 가고 싶은 학과와 지역</li><li>재수 의향이 있는지, 꼭 이번에 합격해야 하는지</li><li>등록금·기숙사·통학 같은 생활 조건</li><li>수시 결과(최초·추가 합격 여부)</li><li>세 곳 중 한 곳은 안정적인 곳으로 둘지</li><li>선생님께 묻고 싶은 질문</li></ol>
 </div></section></main>
@@ -114,9 +114,9 @@ const SCI=['물리학Ⅰ','화학Ⅰ','생명과학Ⅰ','지구과학Ⅰ','물�
 const SOC=['생활과 윤리','윤리와 사상','한국지리','세계지리','동아시아사','세계사','경제','정치와 법','사회·문화'];
 const SUBS={k:['화법과 작문','언어와 매체'],m:['확률과 통계','미적분','기하']};
 const PRESETS={
-A:{label:'예시 A · 인문 상위',k:{sub:'언어와 매체',std:134,pct:96,gr:1},m:{sub:'확률과 통계',std:131,pct:94,gr:2},e:2,h:2,t1:{sub:'사회·문화',std:67,pct:96,gr:1},t2:{sub:'생활과 윤리',std:65,pct:92,gr:2}},
-B:{label:'예시 B · 자연 중상위',k:{sub:'언어와 매체',std:121,pct:82,gr:3},m:{sub:'미적분',std:127,pct:86,gr:2},e:3,h:3,t1:{sub:'물리학Ⅰ',std:61,pct:80,gr:3},t2:{sub:'화학Ⅰ',std:63,pct:84,gr:3}},
-C:{label:'예시 C · 중위권',k:{sub:'화법과 작문',std:112,pct:68,gr:4},m:{sub:'확률과 통계',std:110,pct:62,gr:4},e:4,h:4,t1:{sub:'생활과 윤리',std:56,pct:70,gr:4},t2:{sub:'한국지리',std:57,pct:66,gr:4}}};
+A:{label:'예시 A · 인문 상위',k:{sub:'언어와 매체',std:129,pct:96,gr:1},m:{sub:'확률과 통계',std:127,pct:95,gr:2},e:2,h:2,t1:{sub:'사회·문화',std:67,pct:96,gr:1},t2:{sub:'생활과 윤리',std:65,pct:92,gr:2}},
+B:{label:'예시 B · 자연 중상위',k:{sub:'언어와 매체',std:120,pct:82,gr:3},m:{sub:'미적분',std:122,pct:86,gr:3},e:3,h:3,t1:{sub:'물리학Ⅰ',std:61,pct:80,gr:3},t2:{sub:'화학Ⅰ',std:63,pct:84,gr:3}},
+C:{label:'예시 C · 중위권',k:{sub:'화법과 작문',std:112,pct:68,gr:4},m:{sub:'확률과 통계',std:112,pct:62,gr:4},e:4,h:4,t1:{sub:'생활과 윤리',std:56,pct:70,gr:4},t2:{sub:'한국지리',std:57,pct:66,gr:4}}};
 const tamOpts='<optgroup label="사회탐구">'+SOC.map(x=>`<option>${x}</option>`).join('')+'</optgroup><optgroup label="과학탐구">'+SCI.map(x=>`<option>${x}</option>`).join('')+'</optgroup>';
 function buildForm(el){
  const num=(id,min,max)=>`<input id="${id}" type="number" inputmode="numeric" min="${min}" max="${max}">`;
@@ -143,26 +143,40 @@ const verdict=d=>d>=TH.안정?'안정':d>=TH.적정?'적정':d>=TH.소신?'소�
 const GUNS=['가','나','다'];
 let DB=null;
 async function loadDB(onp){
- const res=await fetch('programs.json');const total=res.headers.get('content-encoding')?0:(Number(res.headers.get('content-length'))||0);const rd=res.body&&res.body.getReader?res.body.getReader():null;
+ const res=await fetch('programs.json?v=7');const total=res.headers.get('content-encoding')?0:(Number(res.headers.get('content-length'))||0);const rd=res.body&&res.body.getReader?res.body.getReader():null;
  let txt;if(rd){const ch=[];let got=0;for(;;){const {done,value}=await rd.read();if(done)break;ch.push(value);got+=value.length;onp&&onp(got,total)}const b=new Uint8Array(got);let o=0;for(const c of ch){b.set(c,o);o+=c.length}txt=new TextDecoder().decode(b)}else txt=await res.text();
  const j=JSON.parse(txt);const C=j.cols;
  j.list=j.rows.map((r,i)=>{const o={i};C.forEach((c,k)=>o[c]=r[k]);o.key=[o.univ,o.gun,o.jt,o.dept].join('|');o.isGen=!o.jt||/일반/.test(o.jt);return o});
  DB=j;return j;
 }
-// 대학별 수능 반영 방식(요강 요약)에 맞춰 학생 백분위 평균을 만든다. 어디가 '평균 백분위'는 반영 영역 기준이라, 상위 2영역·탐구 1과목 대학을 국수탐 3영역 평균과 비교하면 어긋난다.
-const MED_RE=/의예|의학과|치의|한의|약학|수의|약과학/;
-function avgRule(note){if(!note)return null;const r={t1:/탐구\s*(상위|우수|높은)?\s*1\s*과목|(상위|우수)\s*1\s*과목|탐구\s*1\s*영역|높은\s*1\s*과목/.test(note),k:3};
- const two=/(상위|우수)\s*2\s*(개)?\s*(영역|과목)|중\s*2\s*영역|최상위\s*\d+%\s*\+\s*차상위|상위\s*1\s*영역\s*\d+%\s*\+\s*차상위/.test(note),three=/(상위|우수)\s*3\s*(개)?\s*영역/.test(note);
- if(/국어\s*[·\/]\s*수학\s*중\s*(우수|상위)?\s*1\s*영역|국어·수학 중1영역/.test(note))r.k='km1';
- else if(two&&/(국어·수학·영어|국수영|국·수·영)\s*중/.test(note)&&!three)r.k='km1';
- else if(two&&!three)r.k=2;
- return (r.t1||r.k!==3)?r:null}
-const AVG_RULE={},AVG_SKIP=['동아대','성균관대','한양대(ERICA)'];// 요약문의 '상위 1과목·2영역'이 예체능·일부 군에만 해당하는 대학
-function pAvg(s,p){if(!(p.gid in AVG_RULE)){const g=DB.guides[p.gid];AVG_RULE[p.gid]=g&&!AVG_SKIP.includes(g.n)?avgRule(g.note):null}const R=AVG_RULE[p.gid];
- if(!R||MED_RE.test(p.dept))return null;const t=R.t1?Math.max(s.t1.pct,s.t2.pct):(s.t1.pct+s.t2.pct)/2,k=s.k.pct,m=s.m.pct;
- if(R.k==='km1')return r1((Math.max(k,m)+t)/2);if(R.k===2){const a=[k,m,t].sort((x,y)=>y-x);return r1((a[0]+a[1])/2)}return r1((k+m+t)/3)}
-function judgeAll(s){const a=myAvg(s);for(const p of DB.list){if(p.p70==null){p.d=null;p.v='입결 없음';continue}const pa=pAvg(s,p);p.myA=pa??a;p.avgNote=pa==null?'':AVG_NOTE(AVG_RULE[p.gid]);p.d=r1(p.myA-p.p70);p.v=verdict(p.d);p.eWarn=p.e70!=null&&s.e-p.e70>=2}return a}
-const AVG_NOTE=R=>R.k==='km1'?'국어·수학 중 높은 1영역과 탐구'+(R.t1?' 상위 1과목':'')+' 평균':R.k===2?'국·수·탐 중 상위 2영역'+(R.t1?'(탐구 상위 1과목)':'')+' 평균':'국·수·탐'+(R.t1?'(탐구 상위 1과목)':'')+' 평균';
+// ── 백분위 비교: 대학 반영 방식(programs.json의 cmp)에 맞춘 학생 지표 ──
+// 어디가 '평균 백분위'는 70%컷 학생의 '반영 영역' 평균이다. 학생 쪽도 같은 방식으로 평균을 내야 비교가 맞는다.
+// cmp는 2027 요강의 반영 영역 규칙과 2026 입결의 보고 영역을 맞춰 미리 정해 programs.json에 넣어 둔 값이다.
+// c70은 입결이 모든 영역을 담고 있을 때 반영 영역만으로 다시 낸 70%컷. cmp가 X면 영어까지 넣어 고르는 방식 등이라 평균으로 견줄 수 없다.
+// k 국어, m 수학, T 탐구 2과목 평균, t 탐구 상위 1과목, a·b 탐구 각 과목
+const top2=(...v)=>{v.sort((x,y)=>y-x);return(v[0]+v[1])/2};
+const PM={a2:(k,m,T)=>(k+m+T)/3,a1:(k,m,T,t)=>(k+m+t)/3,k2:(k,m,T)=>(k+T)/2,k1:(k,m,T,t)=>(k+t)/2,m2:(k,m,T)=>(m+T)/2,m1:(k,m,T,t)=>(m+t)/2,
+ k:k=>k,km:(k,m)=>(k+m)/2,t1:(k,m,T,t)=>t,x2:(k,m,T)=>(Math.max(k,m)+T)/2,x1:(k,m,T,t)=>(Math.max(k,m)+t)/2,x0:(k,m)=>Math.max(k,m),
+ b2:(k,m,T)=>top2(k,m,T),b1:(k,m,T,t)=>top2(k,m,t),kb2:(k,m,T)=>(k+Math.max(m,T))/2,kb1:(k,m,T,t)=>(k+Math.max(m,t))/2,
+ mb2:(k,m,T)=>(m+Math.max(k,T))/2,mb1:(k,m,T,t)=>(m+Math.max(k,t))/2,o2:(k,m,T)=>Math.max(k,m,T),s4:(k,m,T,t,a,b)=>top2(k,m,a,b)};
+const PM_TXT={a:'국어·수학·탐구 평균',k:'국어·탐구 평균',m:'수학·탐구 평균',x:'국어·수학 중 높은 영역과 탐구의 평균',b:'국어·수학·탐구 중 상위 2영역 평균',kb:'국어, 그리고 수학·탐구 중 높은 영역의 평균',mb:'수학, 그리고 국어·탐구 중 높은 영역의 평균',o:'국어·수학·탐구 중 가장 높은 1영역'};
+const pmNote=c=>c==='k'?'국어':c==='km'?'국어·수학 평균':c==='t1'?'탐구 상위 1과목':c==='x0'?'국어·수학 중 높은 영역':c==='s4'?'국어·수학·탐구 두 과목 중 상위 2개 평균':PM_TXT[c.slice(0,-1)]+(c.endsWith('1')?' (탐구는 상위 1과목)':' (탐구는 2과목 평균)');
+// 백분위 차이를 등수 차이 눈금으로 바꾼다. 백분위 95와 96은 전국 상위 5%와 4%라 등수가 20% 다르지만 60과 61은 거의 같은 자리다.
+// 그래서 같은 1점도 상위권일수록 크게 본다. 눈금 ±3이 안정/상향 경계(백분위 80 근처 약 ±3점, 95 근처 약 ±1.3점, 50~60 근처 약 ±4점).
+const zs=x=>invN(0.98*Math.min(Math.max(x,1),100)/100);
+const rankD=(my,cut)=>r1(30*(zs(my)-zs(cut)));
+// 건국대(글로컬) 일반 모집단위(의예 제외): 국어·수학·영어·탐구(상위 1과목) 중 상위 2영역 각 50%, 1000점 만점(2027 요강 22쪽).
+// 영어는 등급별 환산점수. 자연계열 모집단위는 수학(미적분·기하) 10%, 과탐 8% 가산 후 100점 상한. 가산 뒤에 상위 2영역을 고른다.
+function glScore(s,p){const nat=p.track==='자연',mb=nat&&/미적분|기하/.test(s.m.sub),tv=x=>Math.min(100,x.pct*(nat&&isSci(x)?1.08:1));
+ const A=[['국어',s.k.pct],['수학'+(mb?' (미적분·기하 가산 10%)':''),Math.min(100,s.m.pct*(mb?1.1:1))],['탐구 상위 1과목'+(nat&&(isSci(s.t1)||isSci(s.t2))?' (과탐 가산 8%)':''),Math.max(tv(s.t1),tv(s.t2))],['영어 '+s.e+'등급 환산',[95,90,85,80,75,40,30,20,0][s.e-1]]].sort((x,y)=>y[1]-x[1]);
+ return {tot:Math.round(5*(A[0][1]+A[1][1])*100)/100,all:A}}
+function judgeAll(s){const a=myAvg(s),k=s.k.pct,m=s.m.pct,A=s.t1.pct,B=s.t2.pct,T=(A+B)/2,t=Math.max(A,B);
+ for(const p of DB.list){p.how='';p.myA=p.cut=p.raw=p.d=p.gl=null;p.eWarn=false;
+  if(p.p70==null){p.v='입결 없음';continue}
+  if(p.cmp==='gl'&&p.x70!=null){const g=glScore(s,p);p.gl=g;p.how='gl';p.myA=g.tot;p.cut=p.x70;p.raw=r1(g.tot-p.x70);p.d=rankD(g.tot/10,p.x70/10);p.v=verdict(p.d);continue}
+  const f=PM[p.cmp];if(!f){p.how='X';p.v='확인 필요';continue}
+  p.how='pct';p.myA=r1(f(k,m,T,t,A,B));p.cut=p.c70??p.p70;p.raw=r1(p.myA-p.cut);p.d=rankD(p.myA,p.cut);p.v=verdict(p.d);p.eWarn=p.e70!=null&&s.e-p.e70>=2}
+ return a}
 const REG_GROUP={'서울':'서울','경기':'경기·인천','인천':'경기·인천','인천·경기':'경기·인천','서울·경기':'서울'};
 const regGroup=r=>REG_GROUP[r]||'지방';
 function spark(p,w=64,h=22){const v=[...(p.trend2325||[]),p.p70];const pts=v.map((x,i)=>x==null?null:[4+i*(w-8)/3,x]).filter(Boolean);if(pts.length<2)return '';const ys=pts.map(q=>q[1]),mn=Math.min(...ys)-2,mx=Math.max(...ys)+2;const Y=y=>h-3-(y-mn)/(mx-mn)*(h-6);return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true"><polyline fill="none" stroke="currentColor" stroke-width="1.5" points="${pts.map(q=>q[0]+','+Y(q[1]).toFixed(1)).join(' ')}"/><circle cx="${pts[pts.length-1][0]}" cy="${Y(pts[pts.length-1][1]).toFixed(1)}" r="2.6" fill="currentColor"/></svg>`}
@@ -233,17 +247,40 @@ function vTot(F,q,yr,p,e){const r=F.f(vStu(q,yr,p,e),p);return r?r.reduce((a,b)=
 function toPct(F,x,yr,p,e){let lo=0.5,hi=100;const tl=vTot(F,lo,yr,p,e),th=vTot(F,hi,yr,p,e);if(tl==null)return null;
  if(x>=th){const s=th-vTot(F,99,yr,p,e);return Math.min(100,100+(x-th)/(s||1))}if(x<=tl)return lo;
  for(let i=0;i<40;i++){const md=(lo+hi)/2;if(vTot(F,md,yr,p,e)<x)lo=md;else hi=md}return (lo+hi)/2}
+// 학생 점수를 '작년(2026) 난이도'로 옮긴다. 기준은 입력한 백분위(등수)이고, 표준점수는 같은 백분위 안에서의 위치(±0.5)만 정한다.
+// 이렇게 하면 올해 표준점수 대응표(추정치)가 조금 틀려도, 또 입력한 표준점수와 백분위가 서로 어긋나도 판정이 등수에서 벗어나지 않는다.
+const ipv=(T,x)=>{if(x<=T[0][1])return T[0][0];for(let i=1;i<T.length;i++)if(x<=T[i][1]){const[a,b]=T[i-1],[c,d]=T[i];return d===b?c:a+(c-a)*(x-b)/(d-b)}return 100};
+const qPos=(T,o)=>Math.min(100,Math.max(o.pct-0.5,Math.min(o.pct+0.5,ipv(T,o.std))));
+function to26(s){const tt=x=>({sub:x.sub,pct:x.pct,std:Math.min(72,50+10*invN(Math.min(Math.max(x.pct,0.5),99.95)/100))});
+ return {k:{sub:s.k.sub,pct:s.k.pct,std:ipl(SCALE[2026].k,qPos(SCALE[2027].k,s.k))},m:{sub:s.m.sub,pct:s.m.pct,std:ipl(SCALE[2026].m,qPos(SCALE[2027].m,s.m))},t1:tt(s.t1),t2:tt(s.t2),e:s.e,h:s.h}}
 const RTH={안정:0.8,적정:1,소신:1.25};
-function convAll(s){for(const p of DB.list){p.cv=null;const F=FORM[p.gid];if(!F||p.x70==null||!p.isGen||(p.gid==='S039'&&/사이버국방/.test(p.dept))||(p.gid==='S062'&&/의예/.test(p.dept))||(p.gid==='S057'&&/교육/.test(p.dept)))continue;const parts=F.f(s,p);if(!parts)continue;
- const tot=Math.round(parts.reduce((a,b)=>a+b[1],0)*100)/100,e=p.e70?Math.round(p.e70):2;
- if(p.qc===undefined)p.qc=toPct(F,p.x70,2026,p,e);if(p.qc==null)continue;
- const qs=toPct(F,tot,2027,p,e);const rs=Math.max(0.01,100-qs),rc=Math.max(0.01,100-p.qc),rr=rs/rc;
- const cut27=Math.round(vTot(F,p.qc,2027,p,e)*100)/100;const d=r1(rr<=1?15*(1-rr):-12*(rr-1));
- p.cv={fit:!!F.fit,tot,parts,cut27,rs:Math.round(rs*100)/100,rc:Math.round(rc*100)/100,rr,d,dx:d,near:rr>0.9&&rr<1.12,v:rr<=RTH.안정?'안정':rr<=RTH.적정?'적정':rr<=RTH.소신?'소신':'상향',src:F.src}}}
-
+const sum=P=>P.reduce((a,b)=>a+b[1],0);
+const isNat=p=>p.track==='자연'||p.track==='의약학';
+const cvOK=p=>!!FORM[p.gid]&&p.x70!=null&&p.isGen&&!(p.gid==='S039'&&/사이버국방/.test(p.dept))&&!(p.gid==='S062'&&/의예/.test(p.dept))&&!(p.gid==='S057'&&/교육/.test(p.dept));
+// 환산식 보정. 어디가의 70%컷 학생(국어·수학·평균 백분위, 영어 등급)을 같은 방법으로 작년 난이도 점수로 만들어 환산해 보면
+// 실제 환산 70%컷과 1~2% 어긋난다(탐구 변환표준점수 추정, 표준점수 대응표의 직선 보간 때문). 상위권 대학은 1%가 등수로는 큰 차이라
+// 대학·계열별 중앙값으로 그 어긋남을 없앤다. 값은 자료에서 매번 다시 계산하므로 표나 산식을 바꾸면 따라 바뀐다.
+let CAL=null;
+const calKey=p=>p.gid+(isNat(p)?'n':'h')+(p.gid==='S057'?p.gun:'');
+function calib(){CAL={};const G={},U={},med=a=>{a.sort((x,y)=>x-y);const n=a.length;return n%2?a[(n-1)/2]:(a[n/2-1]+a[n/2])/2};
+ for(const p of DB.list){if(!cvOK(p)||p.k70==null||p.m70==null||p.p70==null||p.track==='예체능')continue;
+  const nat=isNat(p),t=Math.max(1,Math.min(100,3*p.p70-p.k70-p.m70)),tt=sub=>({sub,pct:t,std:Math.min(72,50+10*invN(Math.min(Math.max(t,0.5),99.95)/100))});
+  const s={k:{sub:'언어와 매체',pct:p.k70,std:ipl(SCALE[2026].k,p.k70)},m:{sub:nat?'미적분':'확률과 통계',pct:p.m70,std:ipl(SCALE[2026].m,p.m70)},t1:tt(nat?'물리학Ⅰ':'사회·문화'),t2:tt(nat?'지구과학Ⅰ':'생활과 윤리'),e:p.e70?Math.round(p.e70):2,h:2};
+  const r=FORM[p.gid].f(s,p);if(!r)continue;const R=sum(r)/p.x70;if(!(R>0.9&&R<1.1))continue;(G[calKey(p)]=G[calKey(p)]||[]).push(R);(U[p.gid]=U[p.gid]||[]).push(R)}
+ for(const k in G)if(G[k].length>=3)CAL[k]=med(G[k]);for(const g in U)CAL[g]=U[g].length>=3?med(U[g]):1}
+const calOf=p=>{if(!CAL)calib();return CAL[calKey(p)]??CAL[p.gid]??1};
+function convAll(s){const s6=to26(s);for(const p of DB.list){p.cv=null;if(!cvOK(p))continue;const F=FORM[p.gid],parts=F.f(s,p);if(!parts)continue;
+ const cal=calOf(p),tot=Math.round(sum(parts)*100)/100,tot6=Math.round(sum(F.f(s6,p))/cal*100)/100,e=p.e70?Math.round(p.e70):2;
+ if(p.qc===undefined)p.qc=toPct(F,p.x70*cal,2026,p,e);if(p.qc==null)continue;
+ const qs=toPct(F,tot6*cal,2026,p,e);const rs=Math.max(0.01,100-qs),rc=Math.max(0.01,100-p.qc),rr=rs/rc;
+ const d=r1(Math.max(-10,Math.min(10,rr<=1?15*(1-rr):-12*(rr-1))));
+ p.cv={fit:!!F.fit,cal,tot,tot6,parts,rs:Math.round(rs*100)/100,rc:Math.round(rc*100)/100,rr,d,near:rr>0.9&&rr<1.12,v:rr<=RTH.안정?'안정':rr<=RTH.적정?'적정':rr<=RTH.소신?'소신':'상향',src:F.src,pv:p.v,pd:p.d,pmy:p.myA,pcut:p.cut};
+ // 환산식이 있는 대학은 환산(등수) 판정을 대표 판정으로 쓴다. 백분위 평균 비교는 참고로 남긴다(cv.pv).
+ p.how='cv';p.v=p.cv.v;p.d=d;p.myA=tot6;p.cut=p.x70;p.raw=r1(tot6-p.x70);p.eWarn=false}}
+function judge(s){const a=judgeAll(s);convAll(s);return a}
 
 const KEY='jungsi27-family';
-let st=Object.assign({s:PRESETS.A,pre:'A',reg:'',trk:'',q:''},store.get(KEY)||{});
+let st=Object.assign({s:PRESETS.A,pre:'A',reg:'',trk:'',q:''},store.get(KEY)||{});if(st.pre&&PRESETS[st.pre])st.s=PRESETS[st.pre];
 let show={};
 buildForm($('#form'));fill(st.s);
 $('#pre').innerHTML=Object.entries(PRESETS).map(([k,p])=>`<button data-p="${k}">${p.label.split(' · ')[0]}</button>`).join('');
@@ -254,11 +291,11 @@ const where=p=>`${esc(p.region)} · ${esc(p.track)} · 작년 모집 ${p.seats??
 function pool(){const q=st.q.trim();return DB.list.filter(p=>p.d!=null&&p.isGen&&p.track!=='예체능'&&(!st.trk?['인문','자연','통합'].includes(p.track):p.track===st.trk)&&(!st.reg||regGroup(p.region)===st.reg)&&(!q||(p.univ+p.dept).includes(q)))}
 const near=(L,t)=>L.slice().sort((a,b)=>Math.abs(a.d-t)-Math.abs(b.d-t));
 function render(){
- const s=readForm();if(!s)return;st.s=s;const a=judgeAll(s);convAll(s);for(const p of DB.list){if(p.cv){p.v=p.cv.v;p.d=p.cv.d}}$('#avg').textContent=a.toFixed(1);
+ const s=readForm();if(!s)return;st.s=s;const a=judge(s);$('#avg').textContent=a.toFixed(1);
  const P=pool();
  $('#who').textContent=`조건에 맞는 학과 ${P.length.toLocaleString()}개를 살펴봤어요. 군마다 안정·적정·소신을 하나씩 골라 보여드려요.`;
  $('#cards').innerHTML=GUNS.map(g=>{const L=P.filter(p=>p.gun===g);const pick=[['안정',4.5],['적정',1.5],['소신',-1.5]].map(([v,t])=>[v,near(L.filter(p=>p.v===v),t)[0]]);
-  return `<article class="card"><h3><span class="gun">${g}</span>${g}군</h3><div class="opts">${pick.map(([v,p])=>p?`<div class="o" style="border-color:${col(v)}"><span class="vb" style="color:${col(v)}">${v}</span><span class="un">${esc(p.univ)}<br>${esc(p.dept)}</span><small>${where(p)}</small>${gauge(p)}<p>${say(p)}${p.cv?` 작년 합격선은 전국 상위 ${p.cv.rc}%, 내 점수는 상위 ${p.cv.rs}% 위치예요.`:''}${p.cv&&p.cv.near?' <b style="color:#b45309">합격선 근처라 결과가 달라질 수 있어요.</b>':''}</p></div>`:`<div class="o none" style="border-color:${col(v)}"><span class="vb" style="color:${col(v)}">${v}</span>조건에 맞는 ${v} 학과가 없어요. 지역이나 학과 조건을 넓혀 보세요.</div>`).join('')}</div></article>`}).join('');
+  return `<article class="card"><h3><span class="gun">${g}</span>${g}군</h3><div class="opts">${pick.map(([v,p])=>p?`<div class="o" style="border-color:${col(v)}"><span class="vb" style="color:${col(v)}">${v}</span><span class="un">${esc(p.univ)}<br>${esc(p.dept)}</span><small>${where(p)}</small>${gauge(p)}<p>${say(p)}${p.cv?` 작년 합격선은 전국 상위 ${p.cv.rc}%, 내 점수는 상위 ${p.cv.rs}% 위치예요.`:''}${p.cv&&p.cv.near?' <b style="color:#b45309">합격선 근처라 결과가 달라질 수 있어요.</b>':''}${p.how==='gl'?` 이 대학 계산식으로 내 점수는 ${p.gl.tot}점, 작년 합격선은 ${p.x70}점이에요.`:p.how==='pct'&&p.cmp!=='a2'?` 이 대학이 보는 영역(${esc(pmNote(p.cmp))})으로 비교했어요.`:''}</p></div>`:`<div class="o none" style="border-color:${col(v)}"><span class="vb" style="color:${col(v)}">${v}</span>조건에 맞는 ${v} 학과가 없어요. 지역이나 학과 조건을 넓혀 보세요.</div>`).join('')}</div></article>`}).join('');
  $('#groups').innerHTML=GUNS.map(g=>{const L=near(P.filter(p=>p.gun===g&&p.d>=-6),1);const n=show[g]||12;return `<div class="grp"><h3><span class="gun">${g}</span>${g}군 · ${L.length}개</h3><ul>${L.slice(0,n).map(p=>`<li><span class="chip ${p.v}">${p.v}</span> ${esc(p.univ)} ${esc(p.dept)} <small>${esc(p.region)}</small></li>`).join('')}</ul>${L.length>n?`<button data-g="${g}" style="margin-top:8px">${g}군 더 보기</button>`:''}</div>`}).join('');
  store.set(KEY,st);
 }
