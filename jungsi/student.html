@@ -205,8 +205,28 @@ S057:{n:'성균관대',src:'2027 성균관대 정시요강 25~26쪽',fit:true,f(
  P.push([`영어 ${w.e}% (등급 점수 추정)`,C*w.e*E/100],['한국사 감점',-[0,0,0,0,1,2,5,10,20][s.h-1]]);return P}},
 };
 const HY_C={n:7.251,b:6.921,h:7.297},SK_C={가:7.103,나:9.995,다:6.972};
-const XTH={안정:1,적정:0,소신:-1};
-function convAll(s){for(const p of DB.list){p.cv=null;const F=FORM[p.gid];if(!F||p.x70==null||!p.isGen||(p.gid==='S039'&&/사이버국방/.test(p.dept))||(p.gid==='S062'&&/의예/.test(p.dept))||(p.gid==='S057'&&/교육/.test(p.dept)))continue;const parts=F.f(s,p);if(!parts)continue;const tot=Math.round(parts.reduce((a,b)=>a+b[1],0)*100)/100;const dx=Math.round((tot-p.x70)/p.x70*1000)/10;p.cv={fit:!!F.fit,tot,parts,dx,v:dx>=XTH.안정?'안정':dx>=XTH.적정?'적정':dx>=XTH.소신?'소신':'상향',src:F.src}}}
+// 등수(누적 백분위) 기준 판정. 2026 컷과 학생 점수를 각 해의 표준점수-백분위 대응표로 '전국 상위 몇 %'로 바꿔 비교한다.
+// 대응표: 등급 구분 표준점수(1~8등급 경계 = 백분위 96·89·77·60·40·23·11·4)와 최고점 사이를 직선으로 이음.
+// 2026: 평가원 채점결과 확정값. 2027: EBSi 가채점 예상(1~3등급)과 최고점 추정, 4등급 이하는 2026 값 사용. 12월 11일 성적 발표 후 교체 필요.
+const SCALE={
+ 2026:{k:[[0,45],[4,66],[11,73],[23,83],[40,94],[60,107],[77,117],[89,126],[96,133],[100,147]],m:[[0,50],[4,71],[11,74],[23,79],[40,92],[60,111],[77,119],[89,124],[96,128],[100,139]]},
+ 2027:{k:[[0,45],[4,66],[11,73],[23,83],[40,94],[60,107],[77,117],[89,124],[96,129],[100,139]],m:[[0,50],[4,71],[11,74],[23,79],[40,92],[60,111],[77,118],[89,123],[96,128],[100,140]]}};
+const SCALE_NOTE='2027 표준점수-백분위 대응은 가채점 기반 추정치이며 12월 11일 성적 발표 후 확정값으로 바꿉니다.';
+const ipl=(T,q)=>{for(let i=1;i<T.length;i++)if(q<=T[i][0]){const[a,b]=T[i-1],[c,d]=T[i];return b+(d-b)*(q-a)/(c-a)}return T[T.length-1][1]};
+function vStu(q,yr,p,e){const nat=p.track==='자연'||p.track==='의약학',ts=nat?'물리학Ⅰ':'사회·문화',S=SCALE[yr];
+ const tt={sub:ts,std:Math.min(72,50+10*invN(Math.min(Math.max(q,0.5),99.95)/100)),pct:q};
+ return {k:{sub:'언어와 매체',std:ipl(S.k,q),pct:q},m:{sub:nat?'미적분':'확률과 통계',std:ipl(S.m,q),pct:q},t1:tt,t2:{...tt},e,h:2}}
+function vTot(F,q,yr,p,e){const r=F.f(vStu(q,yr,p,e),p);return r?r.reduce((a,b)=>a+b[1],0):null}
+function toPct(F,x,yr,p,e){let lo=0.5,hi=100;const tl=vTot(F,lo,yr,p,e),th=vTot(F,hi,yr,p,e);if(tl==null)return null;
+ if(x>=th){const s=th-vTot(F,99,yr,p,e);return Math.min(100,100+(x-th)/(s||1))}if(x<=tl)return lo;
+ for(let i=0;i<40;i++){const md=(lo+hi)/2;if(vTot(F,md,yr,p,e)<x)lo=md;else hi=md}return (lo+hi)/2}
+const RTH={안정:0.8,적정:1,소신:1.25};
+function convAll(s){for(const p of DB.list){p.cv=null;const F=FORM[p.gid];if(!F||p.x70==null||!p.isGen||(p.gid==='S039'&&/사이버국방/.test(p.dept))||(p.gid==='S062'&&/의예/.test(p.dept))||(p.gid==='S057'&&/교육/.test(p.dept)))continue;const parts=F.f(s,p);if(!parts)continue;
+ const tot=Math.round(parts.reduce((a,b)=>a+b[1],0)*100)/100,e=p.e70?Math.round(p.e70):2;
+ if(p.qc===undefined)p.qc=toPct(F,p.x70,2026,p,e);if(p.qc==null)continue;
+ const qs=toPct(F,tot,2027,p,e);const rs=Math.max(0.01,100-qs),rc=Math.max(0.01,100-p.qc),rr=rs/rc;
+ const cut27=Math.round(vTot(F,p.qc,2027,p,e)*100)/100;const d=r1(rr<=1?15*(1-rr):-12*(rr-1));
+ p.cv={fit:!!F.fit,tot,parts,cut27,rs:Math.round(rs*100)/100,rc:Math.round(rc*100)/100,rr,d,dx:d,near:rr>0.9&&rr<1.12,v:rr<=RTH.안정?'안정':rr<=RTH.적정?'적정':rr<=RTH.소신?'소신':'상향',src:F.src}}}
 
 
 const KEY='jungsi27-family';
@@ -221,11 +241,11 @@ const where=p=>`${esc(p.region)} · ${esc(p.track)} · 작년 모집 ${p.seats??
 function pool(){const q=st.q.trim();return DB.list.filter(p=>p.d!=null&&p.isGen&&p.track!=='예체능'&&(!st.trk?['인문','자연','통합'].includes(p.track):p.track===st.trk)&&(!st.reg||regGroup(p.region)===st.reg)&&(!q||(p.univ+p.dept).includes(q)))}
 const near=(L,t)=>L.slice().sort((a,b)=>Math.abs(a.d-t)-Math.abs(b.d-t));
 function render(){
- const s=readForm();if(!s)return;st.s=s;const a=judgeAll(s);convAll(s);for(const p of DB.list){if(p.cv){p.v=p.cv.v;p.d=p.cv.dx*3}}$('#avg').textContent=a.toFixed(1);
+ const s=readForm();if(!s)return;st.s=s;const a=judgeAll(s);convAll(s);for(const p of DB.list){if(p.cv){p.v=p.cv.v;p.d=p.cv.d}}$('#avg').textContent=a.toFixed(1);
  const P=pool();
  $('#who').textContent=`조건에 맞는 학과 ${P.length.toLocaleString()}개를 살펴봤어요. 군마다 안정·적정·소신을 하나씩 골라 보여드려요.`;
  $('#cards').innerHTML=GUNS.map(g=>{const L=P.filter(p=>p.gun===g);const pick=[['안정',4.5],['적정',1.5],['소신',-1.5]].map(([v,t])=>[v,near(L.filter(p=>p.v===v),t)[0]]);
-  return `<article class="card"><h3><span class="gun">${g}</span>${g}군</h3><div class="opts">${pick.map(([v,p])=>p?`<div class="o" style="border-color:${col(v)}"><span class="vb" style="color:${col(v)}">${v}</span><span class="un">${esc(p.univ)}<br>${esc(p.dept)}</span><small>${where(p)}</small>${gauge(p)}<p>${say(p)}</p></div>`:`<div class="o none" style="border-color:${col(v)}"><span class="vb" style="color:${col(v)}">${v}</span>조건에 맞는 ${v} 학과가 없어요. 지역이나 학과 조건을 넓혀 보세요.</div>`).join('')}</div></article>`}).join('');
+  return `<article class="card"><h3><span class="gun">${g}</span>${g}군</h3><div class="opts">${pick.map(([v,p])=>p?`<div class="o" style="border-color:${col(v)}"><span class="vb" style="color:${col(v)}">${v}</span><span class="un">${esc(p.univ)}<br>${esc(p.dept)}</span><small>${where(p)}</small>${gauge(p)}<p>${say(p)}${p.cv?` 작년 합격선은 전국 상위 ${p.cv.rc}%, 내 점수는 상위 ${p.cv.rs}% 위치예요.`:''}${p.cv&&p.cv.near?' <b style="color:#b45309">합격선 근처라 결과가 달라질 수 있어요.</b>':''}</p></div>`:`<div class="o none" style="border-color:${col(v)}"><span class="vb" style="color:${col(v)}">${v}</span>조건에 맞는 ${v} 학과가 없어요. 지역이나 학과 조건을 넓혀 보세요.</div>`).join('')}</div></article>`}).join('');
  $('#groups').innerHTML=GUNS.map(g=>{const L=near(P.filter(p=>p.gun===g&&p.d>=-6),1);const n=show[g]||12;return `<div class="grp"><h3><span class="gun">${g}</span>${g}군 · ${L.length}개</h3><ul>${L.slice(0,n).map(p=>`<li><span class="chip ${p.v}">${p.v}</span> ${esc(p.univ)} ${esc(p.dept)} <small>${esc(p.region)}</small></li>`).join('')}</ul>${L.length>n?`<button data-g="${g}" style="margin-top:8px">${g}군 더 보기</button>`:''}</div>`}).join('');
  store.set(KEY,st);
 }
