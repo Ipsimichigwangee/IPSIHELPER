@@ -230,7 +230,7 @@ function fxScore(sp,s,p){const T=sp.T||1,eg=s.e>=1&&s.e<=9?s.e:9,hg=s.h>=1&&s.h<
 const fxNorm=(sp,tot,p)=>{for(const [rx,f] of sp.dsc||[])if(new RegExp(rx).test(p.dept||''))tot/=f;return(tot-(sp.base||0))/(sp.div||10)};
 function fxDesc(sp){const two=(sp.pick||[]).some(x=>x[0].includes('u')),nm=a=>a==='t'?(sp.T===2?'탐구(2과목 평균)':two?'탐구 높은 과목':'탐구(상위 1과목)'):a==='u'?'탐구 낮은 과목':FXA[a],W=[...(sp.req||[]).map(x=>x[1]),...(sp.pick||[]).flatMap(x=>x[2])],S=W.reduce((a,b)=>a+b,0),pc=w=>Math.round(w/S*100)+'%',A=[];
  if((sp.req||[]).length)A.push('필수 반영: '+sp.req.map(([a,w])=>nm(a)+(sp.rw?'':` ${pc(w)}`)).join(', ')+'.');
- for(const [pool,n,ws] of sp.pick||[])A.push(`선택 반영: ${pool.map(nm).join('·')} 가운데 높은 ${n}영역`+(sp.rw?'':ws.every(w=>w===ws[0])?`(각 ${pc(ws[0])})`:`(높은 순서대로 ${ws.map(pc).join('·')})`)+'.');
+ (sp.pick||[]).forEach(([pool,n,ws],i)=>A.push(`선택 반영: ${i?'앞에서 고르고 남은 ':''}${pool.map(nm).join('·')} 가운데 높은 ${n}영역`+(sp.rw?'':n===1?`(${pc(ws[0])})`:ws.every(w=>w===ws[0])?`(각 ${pc(ws[0])})`:`(높은 순서대로 ${ws.map(pc).join('·')})`)+'.'));
  return A.join(' ')+(sp.rw?` 반영하는 영역은 점수가 높은 순서대로 ${sp.rw.map(w=>Math.round(w*100)+'%').join('·')}를 줍니다.`:'')}
 function judgeAll(s){const a=myAvg(s),k=s.k.pct,m=s.m.pct,A=s.t1.pct,B=s.t2.pct,T=(A+B)/2,t=Math.max(A,B);
  for(const p of DB.list){p.how='';p.myA=p.cut=p.raw=p.d=p.gl=p.fx=null;p.eWarn=false;
