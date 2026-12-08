@@ -150,7 +150,7 @@ const verdict=d=>d>=TH.안정?'안정':d>=TH.적정?'적정':d>=TH.소신?'소�
 const GUNS=['가','나','다'];
 let DB=null;
 async function loadDB(onp){
- const res=await fetch('programs.json?v=9');const total=res.headers.get('content-encoding')?0:(Number(res.headers.get('content-length'))||0);const rd=res.body&&res.body.getReader?res.body.getReader():null;
+ const res=await fetch('programs.json?v=10');const total=res.headers.get('content-encoding')?0:(Number(res.headers.get('content-length'))||0);const rd=res.body&&res.body.getReader?res.body.getReader():null;
  let txt;if(rd){const ch=[];let got=0;for(;;){const {done,value}=await rd.read();if(done)break;ch.push(value);got+=value.length;onp&&onp(got,total)}const b=new Uint8Array(got);let o=0;for(const c of ch){b.set(c,o);o+=c.length}txt=new TextDecoder().decode(b)}else txt=await res.text();
  const j=JSON.parse(txt);const C=j.cols;
  j.list=j.rows.map((r,i)=>{const o={i};C.forEach((c,k)=>o[c]=r[k]);o.key=[o.univ,o.gun,o.jt,o.dept].join('|');o.isGen=!o.jt||/일반/.test(o.jt);return o});
@@ -211,7 +211,8 @@ function fxScore(sp,s,p){const T=sp.T||1,eg=s.e>=1&&s.e<=9?s.e:9,hg=s.h>=1&&s.h<
  let m=s.m.pct,sbN='';
  for(const [r,subs,c,cap] of sp.mb?fxL(sp.mb):[])if(new RegExp(subs).test(s.m.sub)&&fxOn(c,p)){m*=1+r;if(cap)m=Math.min(cap,m);lab.m=`수학 백분위 (${s.m.sub} 가산 ${Math.round(r*100)}%)`;break}
  const ts=[s.t1,s.t2].map(x=>{let v=x.pct;if(sp.sb&&isSci(x))for(const [r,c,cap] of fxL(sp.sb))if(fxOn(c,p)){v*=1+r;if(cap)v=Math.min(cap,v);sbN=` (과탐 가산 ${Math.round(r*100)}%)`;break}return v});
- lab.t=(T===1?'탐구 상위 1과목':'탐구 2과목 평균')+sbN;lab.u='탐구 둘째 과목'+sbN;
+ if(sp.E[eg-1]==null)return null; // 이 등급의 영어 점수를 모르는 대학(명세에 null)은 계산하지 않는다
+ const two=(sp.pick||[]).some(x=>x[0].includes('u'));lab.t=(T===2?'탐구 2과목 평균':two?'탐구 높은 과목':'탐구 상위 1과목')+sbN;lab.u='탐구 낮은 과목'+sbN;
  const vals={k:s.k.pct,m,t:T===1?Math.max(ts[0],ts[1]):(ts[0]+ts[1])/2,e:sp.E[eg-1],h:sp.HP?sp.HP[hg-1]:null,u:Math.min(ts[0],ts[1])},used=[];
  for(const [a,w] of sp.req||[]){if(vals[a]==null)return null;used.push([a,vals[a],w])}
  for(const [pool,n,ws] of sp.pick||[]){const c=pool.filter(a=>vals[a]!=null&&!used.some(u=>u[0]===a)).map(a=>[a,vals[a]]).sort((x,y)=>y[1]-x[1]||(x[0]<y[0]?1:-1)).slice(0,n);
@@ -224,10 +225,10 @@ function fxScore(sp,s,p){const T=sp.T||1,eg=s.e>=1&&s.e<=9?s.e:9,hg=s.h>=1&&s.h<
  for(const [pts,code] of sp.flat||[])if(code==='sci2n'&&(p.track==='자연'||p.track==='의약학')&&isSci(s.t1)&&isSci(s.t2)&&used.some(u=>u[0]==='t')){tot+=pts;parts.push(['과탐 2과목 가산점',pts])}
  if(sp.cap&&tot>sp.cap){parts.push(['만점을 넘는 부분',sp.cap-tot]);tot=sp.cap}
  for(const [rx,f] of sp.dsc||[])if(new RegExp(rx).test(p.dept||'')){parts.push([`수능 반영 비율 ${Math.round(f*100)}% 적용`,tot*f-tot]);tot*=f}
- const rest=['k','m','e','t'].filter(a=>!used.some(u=>u[0]===a)).map(a=>`${a==='t'?lab.t:FXA[a]} ${fx2(vals[a])}`).join(', ');
+ const rest=[...new Set([...(sp.req||[]).map(x=>x[0]),...(sp.pick||[]).flatMap(x=>x[0])])].filter(a=>vals[a]!=null&&!used.some(u=>u[0]===a)).map(a=>`${a==='k'||a==='m'?FXA[a]:lab[a]} ${fx2(vals[a])}`).join(', ');
  return {tot:Math.round(tot*100)/100,parts,rest,eng:used.some(u=>u[0]==='e')}}
 const fxNorm=(sp,tot,p)=>{for(const [rx,f] of sp.dsc||[])if(new RegExp(rx).test(p.dept||''))tot/=f;return(tot-(sp.base||0))/(sp.div||10)};
-function fxDesc(sp){const nm=a=>a==='t'?(sp.T===2?'탐구(2과목 평균)':'탐구(상위 1과목)'):FXA[a],W=[...(sp.req||[]).map(x=>x[1]),...(sp.pick||[]).flatMap(x=>x[2])],S=W.reduce((a,b)=>a+b,0),pc=w=>Math.round(w/S*100)+'%',A=[];
+function fxDesc(sp){const two=(sp.pick||[]).some(x=>x[0].includes('u')),nm=a=>a==='t'?(sp.T===2?'탐구(2과목 평균)':two?'탐구 높은 과목':'탐구(상위 1과목)'):a==='u'?'탐구 낮은 과목':FXA[a],W=[...(sp.req||[]).map(x=>x[1]),...(sp.pick||[]).flatMap(x=>x[2])],S=W.reduce((a,b)=>a+b,0),pc=w=>Math.round(w/S*100)+'%',A=[];
  if((sp.req||[]).length)A.push('필수 반영: '+sp.req.map(([a,w])=>nm(a)+(sp.rw?'':` ${pc(w)}`)).join(', ')+'.');
  for(const [pool,n,ws] of sp.pick||[])A.push(`선택 반영: ${pool.map(nm).join('·')} 가운데 높은 ${n}영역`+(sp.rw?'':ws.every(w=>w===ws[0])?`(각 ${pc(ws[0])})`:`(높은 순서대로 ${ws.map(pc).join('·')})`)+'.');
  return A.join(' ')+(sp.rw?` 반영하는 영역은 점수가 높은 순서대로 ${sp.rw.map(w=>Math.round(w*100)+'%').join('·')}를 줍니다.`:'')}
