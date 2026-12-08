@@ -149,7 +149,20 @@ async function loadDB(onp){
  j.list=j.rows.map((r,i)=>{const o={i};C.forEach((c,k)=>o[c]=r[k]);o.key=[o.univ,o.gun,o.jt,o.dept].join('|');o.isGen=!o.jt||/일반/.test(o.jt);return o});
  DB=j;return j;
 }
-function judgeAll(s){const a=myAvg(s);for(const p of DB.list){if(p.p70==null){p.d=null;p.v='입결 없음';continue}p.d=r1(a-p.p70);p.v=verdict(p.d);p.eWarn=p.e70!=null&&s.e-p.e70>=2}return a}
+// 대학별 수능 반영 방식(요강 요약)에 맞춰 학생 백분위 평균을 만든다. 어디가 '평균 백분위'는 반영 영역 기준이라, 상위 2영역·탐구 1과목 대학을 국수탐 3영역 평균과 비교하면 어긋난다.
+const MED_RE=/의예|의학과|치의|한의|약학|수의|약과학/;
+function avgRule(note){if(!note)return null;const r={t1:/탐구\s*(상위|우수|높은)?\s*1\s*과목|(상위|우수)\s*1\s*과목|탐구\s*1\s*영역|높은\s*1\s*과목/.test(note),k:3};
+ const two=/(상위|우수)\s*2\s*(개)?\s*(영역|과목)|중\s*2\s*영역|최상위\s*\d+%\s*\+\s*차상위|상위\s*1\s*영역\s*\d+%\s*\+\s*차상위/.test(note),three=/(상위|우수)\s*3\s*(개)?\s*영역/.test(note);
+ if(/국어\s*[·\/]\s*수학\s*중\s*(우수|상위)?\s*1\s*영역|국어·수학 중1영역/.test(note))r.k='km1';
+ else if(two&&/(국어·수학·영어|국수영|국·수·영)\s*중/.test(note)&&!three)r.k='km1';
+ else if(two&&!three)r.k=2;
+ return (r.t1||r.k!==3)?r:null}
+const AVG_RULE={},AVG_SKIP=['동아대','성균관대','한양대(ERICA)'];// 요약문의 '상위 1과목·2영역'이 예체능·일부 군에만 해당하는 대학
+function pAvg(s,p){if(!(p.gid in AVG_RULE)){const g=DB.guides[p.gid];AVG_RULE[p.gid]=g&&!AVG_SKIP.includes(g.n)?avgRule(g.note):null}const R=AVG_RULE[p.gid];
+ if(!R||MED_RE.test(p.dept))return null;const t=R.t1?Math.max(s.t1.pct,s.t2.pct):(s.t1.pct+s.t2.pct)/2,k=s.k.pct,m=s.m.pct;
+ if(R.k==='km1')return r1((Math.max(k,m)+t)/2);if(R.k===2){const a=[k,m,t].sort((x,y)=>y-x);return r1((a[0]+a[1])/2)}return r1((k+m+t)/3)}
+function judgeAll(s){const a=myAvg(s);for(const p of DB.list){if(p.p70==null){p.d=null;p.v='입결 없음';continue}const pa=pAvg(s,p);p.myA=pa??a;p.avgNote=pa==null?'':AVG_NOTE(AVG_RULE[p.gid]);p.d=r1(p.myA-p.p70);p.v=verdict(p.d);p.eWarn=p.e70!=null&&s.e-p.e70>=2}return a}
+const AVG_NOTE=R=>R.k==='km1'?'국어·수학 중 높은 1영역과 탐구'+(R.t1?' 상위 1과목':'')+' 평균':R.k===2?'국·수·탐 중 상위 2영역'+(R.t1?'(탐구 상위 1과목)':'')+' 평균':'국·수·탐'+(R.t1?'(탐구 상위 1과목)':'')+' 평균';
 const REG_GROUP={'서울':'서울','경기':'경기·인천','인천':'경기·인천','인천·경기':'경기·인천','서울·경기':'서울'};
 const regGroup=r=>REG_GROUP[r]||'지방';
 function spark(p,w=64,h=22){const v=[...(p.trend2325||[]),p.p70];const pts=v.map((x,i)=>x==null?null:[4+i*(w-8)/3,x]).filter(Boolean);if(pts.length<2)return '';const ys=pts.map(q=>q[1]),mn=Math.min(...ys)-2,mx=Math.max(...ys)+2;const Y=y=>h-3-(y-mn)/(mx-mn)*(h-6);return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true"><polyline fill="none" stroke="currentColor" stroke-width="1.5" points="${pts.map(q=>q[0]+','+Y(q[1]).toFixed(1)).join(' ')}"/><circle cx="${pts[pts.length-1][0]}" cy="${Y(pts[pts.length-1][1]).toFixed(1)}" r="2.6" fill="currentColor"/></svg>`}
