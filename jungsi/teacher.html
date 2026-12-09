@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>2027 정시 상담 교사용</title>
-<meta name="claude:search" content="2027 정시 상담용 교사 화면. 주요 8개 대학은 2027 모집요강 수능 환산식으로 환산점수도 계산합니다. 학생 수능 백분위를 입력하면 2026학년도 대학어디가 입결 약 4,900개 모집단위의 70% 컷 국수탐 백분위 평균과 비교해 안정, 적정, 소신, 상향을 판정하고, 지역·군·계열로 거르고, 관심 학과를 담아 가나다군 조합과 상담 메모를 만듭니다. 흰 바탕의 배치표 같은 표 화면입니다.">
+<meta name="claude:search" content="2027 정시 상담용 교사 화면. 주요 8개 대학은 2027 모집요강 수능 환산식으로 환산점수도 계산합니다. 학생 수능 백분위를 입력하면 대학어디가 2023~2026학년도 네 해 입결 약 5,200개 모집단위의 70% 컷과 비교해 안정, 적정, 소신, 상향을 판정하고, 군별·수능 반영 방법별로 묶어 보여 주며, 지역·군·계열로 거르고, 관심 학과를 담아 가나다군 조합과 상담 메모를 만듭니다. 흰 바탕의 배치표 같은 표 화면입니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE work: 교무실 정시 배치 상담, 정확하고 촘촘하게
@@ -94,6 +94,13 @@ table.sc input[type=number]{-moz-appearance:textfield;appearance:textfield;paddi
 .tally .xb.on{color:var(--ink);font-weight:700}
 .vv{display:flex;flex-direction:column;align-items:flex-start;gap:2px}.cvc{font-size:12px;font-weight:700;white-space:nowrap}.cvt{border-collapse:collapse;font-variant-numeric:tabular-nums;margin:6px 0 4px;width:100%}.cvt td{padding:3px 10px 3px 0;border-bottom:1px dotted var(--line)}.cvt td:last-child{text-align:right}.cvt tr.tot td{font-weight:700;border-top:1.5px solid var(--ink)}
 .more{margin:14px auto 0;display:block}
+.mgs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 12px;font-size:14px}
+.mgs button{min-height:36px;font-size:14px;padding:0 10px}.mgs button b{margin-left:4px}
+.hy{grid-column:1/-1}
+.hyt{border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14px;width:100%;min-width:540px;margin-top:4px}
+.hyt th,.hyt td{padding:4px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.hyt th{font-weight:500;color:var(--mute);font-size:13px;border-bottom:1.5px solid var(--ink)}
+.hyt th:first-child,.hyt td:first-child{text-align:left}.hyt tr.cur td{font-weight:700}
 .guns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
 .gc h3{display:flex;gap:10px;align-items:center;margin-bottom:8px}
 .opt{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 6px;border-radius:8px;cursor:pointer;min-height:44px}
@@ -113,9 +120,9 @@ textarea{width:100%;min-height:150px;font:inherit;font-size:16px;padding:10px;bo
 @media(max-width:600px){.rh{grid-template-columns:30px minmax(0,1fr) auto 44px;row-gap:2px}.rh .strip{grid-column:1/-1;grid-row:2}.rh .pt{display:none}.r.open .det{grid-template-columns:minmax(0,1fr);padding-left:4px}}
 </style></head><body>
 <header class="band"><div class="wrap head"><div><h1>2027 정시 상담 · 교사용</h1>
-<p class="mute">학생 성적을 2026학년도 대학어디가 입결의 70%컷과 비교합니다. 대학마다 수능 반영 영역이 달라서, 그 대학이 반영하는 영역으로 학생 평균을 다시 내어 견줍니다. 학과를 누르면 세부 입결과 2027 모집요강 요약이 펼쳐지고, ☆로 담은 학과로 가나다군 조합을 짭니다.</p>
-<div class="warn">판정은 1차 탐색용입니다. 주요 8개 대학(서울대·연세대·고려대·서강대·성균관대·한양대·중앙대·경희대)과 건국대(글로컬), 그리고 잘 본 영역만 골라 반영하는 대학 가운데 31곳(한남대·순천향대·청주대·한국교통대·한밭대 등)은 2027 요강 환산식으로 계산해 작년 환산 컷과 견줍니다. 계산식을 아직 넣지 못한 선택 반영 대학은 평균 백분위로 견줄 수 없어 ‘확인 필요’로 표시합니다. 최종 판단 전에 모집요강으로 확인하세요.</div></div>
-<p class="mute" style="font-size:13px;max-width:36ch">자료: 2027 정시대동여지도(제작 운정고 이재규)에 수록된 대학어디가 2023~2026 정시입결 정리본. 입력값·메모는 이 브라우저에만 저장됩니다.</p></div></header>
+<p class="mute">학생 성적을 대학어디가 입결의 70%컷과 비교합니다. 기준은 작년(2026학년도) 컷이고, 2023~2026 네 해 흐름을 함께 봅니다. 대학마다 수능 반영 영역이 달라서, 그 대학이 반영하는 영역으로 학생 평균을 다시 내어 견줍니다. 추천은 군별로, 수능 반영 방법별로 묶어 보여 줍니다. 학과를 누르면 네 해 입결과 2027 모집요강 요약이 펼쳐지고, ☆로 담은 학과로 가나다군 조합을 짭니다.</p>
+<div class="warn">판정은 1차 탐색용입니다. 주요 8개 대학(서울대·연세대·고려대·서강대·성균관대·한양대·중앙대·경희대)과 건국대(글로컬), 그리고 잘 본 영역만 골라 반영하는 대학 가운데 32곳(한남대·순천향대·청주대·한국교통대·한밭대·가천대 등)은 2027 요강 환산식으로 계산해 작년 환산 컷과 견줍니다. 계산식을 아직 넣지 못한 선택 반영 대학은 평균 백분위로 견줄 수 없어 ‘확인 필요’로 표시합니다. 최종 판단 전에 모집요강으로 확인하세요.</div></div>
+<p class="mute" style="font-size:13px;max-width:36ch">자료: 대학어디가 2023~2026 정시입결 정리본(남악고 김현석 ver0702)과 2027 정시대동여지도(제작 운정고 이재규)의 2027 모집요강 정리. 입력값·메모는 이 브라우저에만 저장됩니다.</p></div></header>
 <main>
 <section class="band" style="padding-top:0"><div class="wrap work">
 <div class="left panel"><h3 style="margin-bottom:10px">수능 성적 입력</h3><div class="presets" id="pre"></div><div id="form"></div>
@@ -126,13 +133,15 @@ textarea{width:100%;min-height:150px;font:inherit;font-size:16px;padding:10px;bo
 <div class="flt"><input id="q" type="search" placeholder="대학·학과 검색 (예: 간호, 경희대)" aria-label="대학·학과 검색">
 <select id="reg" aria-label="지역"></select><select id="gun" aria-label="군"><option value="">전체 군</option><option>가</option><option>나</option><option>다</option></select>
 <select id="trk" aria-label="계열"><option value="noart">예체능 제외</option><option value="">전체 계열</option><option>인문</option><option>자연</option><option>의약학</option><option>통합</option><option>예체능</option></select>
-<select id="srt" aria-label="정렬"><option value="rank">대학 서열순</option><option value="near">내 점수 근처순</option><option value="d">유리한 순</option><option value="cut">70%컷 높은 순</option><option value="name">대학명순</option></select></div>
+<select id="srt" aria-label="보기 방식"><option value="gm">군별 · 반영 방법별</option><option value="rank">대학 서열순</option><option value="near">내 점수 근처순</option><option value="d">유리한 순</option><option value="cut">70%컷 높은 순</option><option value="name">대학명순</option></select></div>
 <div class="flt2"><span style="display:flex;flex-wrap:wrap;gap:0 16px"><label><input type="checkbox" id="lvon" checked> 성적대에 맞는 대학만</label><label><input type="checkbox" id="gen" checked> 일반전형만</label><label><input type="checkbox" id="nowm"> 여대 제외</label><label><input type="checkbox" id="cvo"> 요강 환산식 적용 대학만</label></span><span class="mute" id="cnt"></span></div>
-<div class="lvbox"><p id="lvnote"></p><details><summary>대학 서열 기준 보기</summary><ol id="lvlist"></ol><ul class="mute"><li>일반 학과는 대학의 구간을 그대로 씁니다. 명단에 없는 대학은 ‘그 외 대학’입니다.</li>
+<div class="mgs" id="mgs"></div>
+<div class="lvbox"><p id="lvnote"></p><details><summary>대학 서열 기준 보기</summary><ol id="lvlist"></ol><ul class="mute"><li>일반 학과는 대학의 구간을 그대로 씁니다. 명단에 없는 대학은 ‘그 외 대학’입니다. 다만 그 가운데 국어·수학·영어·탐구 네 영역을 모두 반영하는 대학(한국항공대·가톨릭대·교육대학 등)은 일반 학과의 작년 70%컷 중앙값이 가장 가까운 구간에 넣었습니다(7구간보다 위로는 올리지 않음). 제2캠퍼스와, 잘 본 영역만 골라 반영해 평균 컷으로 수준을 읽기 어려운 대학은 ‘그 외 대학’에 둡니다.</li>
 <li>의·치·약·한·수는 대학과 상관없이, 그 모집단위의 작년 70%컷이 어느 구간 수준인지로 자리를 잡습니다.</li>
 <li>제2캠퍼스(중앙대 다빈치, 강원대 삼척·도계, 경북대 상주, 부산대 밀양, 경상국립대 통영 등)도 본교 구간이 아니라 작년 컷 수준으로 봅니다.</li>
-<li>성적대는 학생의 선택과목에 맞는 계열에서 ‘적정’ 이상인 학과가 20% 이상인 가장 높은 구간입니다. 거기서 두 구간 아래까지 보여 주고, 같은 구간 안에서는 학생 계열의 학과를 먼저 보여 줍니다.</li>
-<li>성적대보다 두 구간 이상 위인 대학에서 소신 이상이 나오면 작년 컷이 유난히 낮았던 곳입니다. 올해 오를 가능성을 꼭 확인하세요.</li>
+<li>성적대는 학생의 선택과목에 맞는 계열에서 ‘적정’ 이상인 학과가 20% 이상인 가장 높은 구간입니다. 거기서 두 구간 아래까지 보여 주고, 같은 구간 안에서는 학생 계열의 학과를 먼저 보여 줍니다. 다만 ‘그 외 대학’은 성적대가 9구간 이하일 때만 보여 줍니다(8구간 이상 성적에는 수준 차이가 너무 큼).</li>
+<li>성적대보다 두 구간 이상 위인 대학에서 소신 이상이 나오면 그 대학 수준보다 컷이 낮은 학과입니다(‘대학 수준보다 컷이 낮은 곳’ 표시). 지원자가 몰리면 컷이 크게 오르기 쉬우니, 세부 화면의 네 해 입결로 꼭 확인하세요.</li>
+<li>합격선이 학생 성적보다 한참 낮은 곳은 ‘하향’으로 표시하고 추천에서 뺍니다(학생 백분위 95에 컷 91 이하, 90에 84 이하, 80에 72 이하, 65에 55 이하쯤). 판정 칸 아래 ‘하향 보기’를 누르면 볼 수 있습니다.</li>
 <li>수학을 확률과 통계로 본 학생에게는 의·치·약·한·수를 기본 목록에서 뺍니다(인문 선발 제외). 계열에서 ‘의약학’을 고르거나 검색하면 보입니다.</li></ul></details></div>
 <div class="tally" id="tally"></div>
 <div class="rows" id="rows"></div><button class="more" id="more">더 보기</button>
@@ -145,10 +154,10 @@ textarea{width:100%;min-height:150px;font:inherit;font-size:16px;padding:10px;bo
 <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center"><button id="copy">상담 요약 복사</button><span id="cmsg" class="mute" style="font-size:14px" aria-live="polite"></span></div></div></div>
 </div></section>
 <section class="band"><div class="wrap notes">
-<div><h3>이 화면의 기준</h3><ul><li>비교 지표: 대학어디가 2026학년도 최종등록자 70%컷의 평균 백분위(원자료 ‘평균70’). 이 값은 70%컷 학생의 ‘반영 영역’ 평균이어서, 학생 쪽도 그 대학의 2027 요강 반영 영역(탐구 1과목·2과목, 국어·수학 중 택1, 상위 2영역 등)에 맞춰 평균을 낸 뒤 견줍니다. 4,959개 모집단위 중 값이 있는 약 4,350개가 대상입니다.</li><li>판정은 점수 차이를 전국 등수 차이로 바꿔서 합니다. 백분위 95와 96은 전국 상위 5%와 4%로 등수가 20% 다르지만, 60과 61은 거의 같은 자리이기 때문입니다. 그래서 상위권일수록 작은 차이도 크게 봅니다.</li><li>영어까지 넣어 잘 본 영역만 골라 반영하는 대학은 낮은 영역이 빠지기 때문에 평균 백분위로 견주면 실제보다 쉬워 보이거나 어려워 보입니다. 이 가운데 한남대·순천향대·청주대·한국교통대·한밭대·한국공학대·강릉원주대·중부대 등 31개 대학(모집단위 약 590곳)은 2027 요강의 계산식으로 환산점수를 내어 작년 환산 70%컷과 비교합니다(‘환산식’ 표시). 작년 합격자 성적으로 계산식을 맞춰 보았을 때 어긋나거나 아직 계산식을 넣지 못한 대학(경남대·호서대·건양대·동국대 WISE 등 약 440개 모집단위)은 ‘확인 필요’로 두었으니, 요강의 계산식과 대학 환산 70%컷으로 확인하세요.</li><li>영어 등급은 올해 받은 등급을 그대로 넣습니다. 올해 영어는 작년보다 쉬웠다는 평가(1등급이 작년 3.11%, 올해는 입시업체 가채점 추정으로 8% 안팎)여서, 영어 등급 점수를 반영하는 대학은 작년 컷보다 올해 컷이 오를 수 있습니다. 영어가 반영된 ‘환산식’ 판정은 경계에 걸렸다면 한 단계 낮춰 보세요.</li><li>서울대·연세대·고려대·서강대·성균관대·한양대·중앙대·경희대는 2027 요강 환산식으로 계산합니다. 입력한 백분위(등수)를 기준으로 내 점수를 작년 난이도로 옮겨 작년 환산 70%컷과 견주고, 둘을 ‘전국 상위 몇 %’로 바꿔 등수로 판정합니다(내 등수가 컷 등수의 80% 이내 안정, 100% 이내 적정, 125% 이내 소신. 최상위권은 한두 문제로 등수가 크게 바뀌므로 컷이 전국 상위 10% 안이면 안정 기준을 더 엄격하게 잡아, 상위 1% 컷은 60% 이내여야 안정). 탐구는 작년 연세대·고려대·경희대의 통합 변환표준점수표로 계산합니다. 의·치·약·한·수는 합격자 성적이 수학 쪽으로 치우쳐 환산식으로 잰 컷 위치가 평균 백분위보다 높게 나오므로, 환산식이 아직 없는 대학의 의약학 컷은 그 차이(8개대 의약학의 중앙값)만큼 높여 잡았습니다. 고려대 사이버국방, 연세대 의예, 성균관대 사범계열은 산식이 달라 제외했습니다.</li><li>건국대(글로컬) 일반 모집단위는 요강대로 국어·수학·영어·탐구 중 높은 2영역(가산점 포함)으로 환산점수를 계산해 작년 환산 70%컷과 비교합니다.</li><li>추이 선은 같은 대학·군·학과의 2023→2026 70%컷 평균입니다. 학과 개편으로 이어지지 않을 수 있습니다. 군은 2026학년도 기준이니 2027 모집군 변경은 요강에서 확인하세요.</li><li>탐구 변환표준점수는 올해 표가 공지되기 전이라, 작년(2026) 정시에 연세대·고려대·경희대가 실제로 쓴 통합 변환표준점수표를 씁니다(공지되면 교체). 성균관대·한양대는 요강에 최고점 기준 환산 척도와 영어 변환점수가 없어, 2026 합격자 70% 성적으로 척도를 보정한 추정치입니다.</li></ul></div>
+<div><h3>이 화면의 기준</h3><ul><li>비교 지표: 대학어디가 2026학년도 최종등록자 70%컷의 평균 백분위(원자료 ‘평균70’). 이 값은 70%컷 학생의 ‘반영 영역’ 평균이어서, 학생 쪽도 그 대학의 2027 요강 반영 영역(탐구 1과목·2과목, 국어·수학 중 택1, 상위 2영역 등)에 맞춰 평균을 낸 뒤 견줍니다. 5,180개 모집단위 중 값이 있는 약 4,700개가 대상입니다.</li><li>네 해 반영: 작년 한 해 컷만 보면 그해만 반짝 내려가거나 올라간 학과에서 크게 틀립니다. 그래서 백분위 평균으로 견주는 모집단위는 2023~2026 네 해 컷을 가중평균(2026 34%, 2025 24%, 2024 22%, 2023 20%)한 값 쪽으로 작년 컷을 옮겨서 견줍니다. 대학이 해마다 발표 기준을 바꾼 경우를 막으려고 대학별로 연도 사이의 눈금 차이를 먼저 맞추고, 가장 최근 값과 15점 넘게 다른 해는 빼며, 옮기는 폭은 등수 눈금 ±4.5(백분위 80 근처 약 4.5점, 95 근처 약 2점)로 묶었습니다. 2023~2025 자료로 2026 컷을 맞혀 보면 직전 해 컷만 쓸 때보다 평균 오차가 약 20% 줄었습니다(1,826개 모집단위). 옮긴 폭은 목록과 세부 화면에 ‘네 해 반영’으로 표시하고, 연도별 원자료는 세부 화면의 ‘네 해 입결’ 표에 그대로 둡니다. 환산식으로 판정하는 대학은 작년 환산 70%컷을 그대로 씁니다.</li><li>원자료에 2026학년도 줄이 없는 곳: 가천대·대진대·홍익대(세종)·경동대 등 10개 대학과 고려대 일반전형 37개 모집단위는 가장 최근 해(대부분 2025학년도) 입결을 썼습니다. 2026 줄은 있지만 평균 70%컷이 비어 있는 약 190곳은 가장 최근 해 컷을 그 대학의 연도 간 차이만큼 옮겨 채웠습니다. 이런 곳은 ‘2025 입결 기준’처럼 표시합니다.</li><li>하향: 학생 위치가 합격선보다 등수 눈금으로 7.5 넘게 위인 곳입니다(학생 백분위 95에 컷 91 이하, 90에 84 이하, 80에 72 이하, 65에 55 이하쯤). 합격은 넉넉하지만 성적에 견줘 한참 낮은 곳이라 추천에서는 빼고 따로 셉니다.</li><li>수능 반영 방법 묶음: 2027 요강의 활용 지표와 반영 영역으로 나눴습니다. ‘표준점수 반영’은 네 영역을 모두 보고 표준점수(탐구는 변환표준점수 포함)로 계산하는 곳, ‘백분위 반영’은 네 영역을 모두 보고 백분위로 계산하는 곳으로 탐구 2과목과 1과목을 나눴습니다. ‘3개 영역 반영’과 ‘2개 영역 반영’은 국어·수학·영어·탐구 가운데 일부만 보는 곳(잘 본 영역을 고르는 곳 포함)이고, 영어 가산·감점과 한국사는 영역 수에 넣지 않았습니다. 등급으로 계산하거나 요강 규칙을 연결하지 못한 곳은 ‘등급·그 밖’입니다.</li><li>판정은 점수 차이를 전국 등수 차이로 바꿔서 합니다. 백분위 95와 96은 전국 상위 5%와 4%로 등수가 20% 다르지만, 60과 61은 거의 같은 자리이기 때문입니다. 그래서 상위권일수록 작은 차이도 크게 봅니다.</li><li>영어까지 넣어 잘 본 영역만 골라 반영하는 대학은 낮은 영역이 빠지기 때문에 평균 백분위로 견주면 실제보다 쉬워 보이거나 어려워 보입니다. 이 가운데 한남대·순천향대·청주대·한국교통대·한밭대·한국공학대·강릉원주대·중부대·가천대 등 32개 대학(모집단위 약 630곳)은 2027 요강의 계산식으로 환산점수를 내어 작년 환산 70%컷과 비교합니다(‘환산식’ 표시). 작년 합격자 성적으로 계산식을 맞춰 보았을 때 어긋나거나 아직 계산식을 넣지 못한 대학(경남대·호서대·건양대·동국대 WISE·대진대 등 약 560개 모집단위. 가천대는 2026 자료가 없어 2025 환산 컷으로 견주며, 합격자 성적으로 대조하지는 못했습니다)은 ‘확인 필요’로 두었으니, 요강의 계산식과 대학 환산 70%컷으로 확인하세요.</li><li>영어 등급은 올해 받은 등급을 그대로 넣습니다. 올해 영어는 작년보다 쉬웠다는 평가(1등급이 작년 3.11%, 올해는 입시업체 가채점 추정으로 8% 안팎)여서, 영어 등급 점수를 반영하는 대학은 작년 컷보다 올해 컷이 오를 수 있습니다. 영어가 반영된 ‘환산식’ 판정은 경계에 걸렸다면 한 단계 낮춰 보세요.</li><li>서울대·연세대·고려대·서강대·성균관대·한양대·중앙대·경희대는 2027 요강 환산식으로 계산합니다. 입력한 백분위(등수)를 기준으로 내 점수를 작년 난이도로 옮겨 작년 환산 70%컷과 견주고, 둘을 ‘전국 상위 몇 %’로 바꿔 등수로 판정합니다(내 등수가 컷 등수의 80% 이내 안정, 100% 이내 적정, 125% 이내 소신. 최상위권은 한두 문제로 등수가 크게 바뀌므로 컷이 전국 상위 10% 안이면 안정 기준을 더 엄격하게 잡아, 상위 1% 컷은 60% 이내여야 안정). 탐구는 작년 연세대·고려대·경희대의 통합 변환표준점수표로 계산합니다. 의·치·약·한·수는 합격자 성적이 수학 쪽으로 치우쳐 환산식으로 잰 컷 위치가 평균 백분위보다 높게 나오므로, 환산식이 아직 없는 대학의 의약학 컷은 그 차이(8개대 의약학의 중앙값)만큼 높여 잡았습니다. 고려대 사이버국방, 연세대 의예, 성균관대 사범계열은 산식이 달라 제외했습니다.</li><li>건국대(글로컬) 일반 모집단위는 요강대로 국어·수학·영어·탐구 중 높은 2영역(가산점 포함)으로 환산점수를 계산해 작년 환산 70%컷과 비교합니다.</li><li>추이 선과 ‘네 해 입결’ 표는 같은 대학·학과의 2023→2026 입결입니다(군이나 전형 이름이 바뀐 해는 표에 적어 둠). 학과 개편으로 이어지지 않을 수 있습니다. 군은 2026학년도 기준이니 2027 모집군 변경은 요강에서 확인하세요.</li><li>탐구 변환표준점수는 올해 표가 공지되기 전이라, 작년(2026) 정시에 연세대·고려대·경희대가 실제로 쓴 통합 변환표준점수표를 씁니다(공지되면 교체). 성균관대·한양대는 요강에 최고점 기준 환산 척도와 영어 변환점수가 없어, 2026 합격자 70% 성적으로 척도를 보정한 추정치입니다.</li></ul></div>
 <div><h3>한계</h3><ul><li>평균 백분위 비교는 영역별 반영 비율, 영어·한국사 점수, 가산점을 반영하지 못합니다. 표준점수·변환표준점수 반영 대학과 영어 비중이 큰 대학은 실제 환산 순위와 다를 수 있습니다.</li><li>2026 입결을 2027 반영 방식에 맞춰 읽기 때문에, 올해 반영 방식이 바뀐 모집단위는 어긋날 수 있습니다. 작년 자료와 올해 요강이 맞지 않는 곳은 ‘확인 필요’로 두었습니다.</li><li>모집 인원이 적은 학과는 합격자 한두 명의 성적으로 70%컷이 크게 달라집니다.</li><li>예체능은 실기 비중이 커서 참고용입니다.</li><li>원자료의 단위가 불분명한 값(9 이하 등)은 판정에서 뺐습니다.</li></ul></div>
 </div></section></main>
-<footer class="band foot"><div class="wrap">2027 정시 상담 교사용 · 자료 출처 표시: 2027 정시대동여지도(운정고 이재규), 대학어디가 정시입결 정리본(남악고 김현석). <a href="student.html" style="color:var(--ac)">학생·학부모용 화면 열기</a></div></footer>
+<footer class="band foot"><div class="wrap">2027 정시 상담 교사용 · 자료 출처 표시: 대학어디가 2023~2026 정시입결 정리본(남악고 김현석 ver0702), 2027 정시대동여지도(운정고 이재규). <a href="student.html" style="color:var(--ac)">학생·학부모용 화면 열기</a></div></footer>
 <script>{
 const $=q=>document.querySelector(q);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -182,10 +191,21 @@ const r1=x=>Math.round(x*10)/10;
 const myAvg=s=>r1((s.k.pct+s.m.pct+(s.t1.pct+s.t2.pct)/2)/3);
 const TH={안정:3,적정:0,소신:-3};
 const verdict=d=>d>=TH.안정?'안정':d>=TH.적정?'적정':d>=TH.소신?'소신':'상향';
+// 하향: 내 위치가 합격선보다 등수 눈금으로 LOW 넘게 위인 곳. 합격은 넉넉하지만 성적에 견줘 한참 낮은 곳이라 추천에서는 뺀다.
+// 눈금 7.5는 내 백분위가 95일 때 컷 91, 90일 때 84, 80일 때 72, 65일 때 55쯤에 해당한다. p.g 는 판정 방식과 상관없이 같은 눈금으로 잰 여유.
+const LOW=7.5;
+// 다만 그 군에서 가장 높은 구간의 대학은 하향으로 빼지 않는다(서울대 성적대의 가군 연세대·고려대처럼, 그 군에 더 높은 선택지가 없는 곳).
+// low 는 후보 표시(p.lo)만 하고, 성적대를 정한 뒤 markLow 가 군별 최고 구간(top)을 보고 판정을 바꾼다.
+const low=p=>{p.lo=p.v==='안정'&&p.g!=null&&p.g>LOW};
+function markLow(top){for(const p of DB.list)if(p.lo){p.v=p.lv>(top[p.gun]??0)?'하향':'안정';if(p.cv)p.cv.v=p.v}}
+// 수능 반영 방법 묶음(programs.json 의 mg): S 표준점수, P2·P1 백분위(탐구 2과목·1과목), C3·C2 세 영역·두 영역만 반영, E 등급·그 밖.
+const MG=['S','P2','P1','C3','C2','E'];
+const mgOf=p=>DB.methods[p.mg]?p.mg:'E';
+const mgName=k=>(DB.methods[k]||DB.methods.E)[0];
 const GUNS=['가','나','다'];
 let DB=null;
 async function loadDB(onp){
- const res=await fetch('programs.json?v=11');const total=res.headers.get('content-encoding')?0:(Number(res.headers.get('content-length'))||0);const rd=res.body&&res.body.getReader?res.body.getReader():null;
+ const res=await fetch('programs.json?v=12');const total=res.headers.get('content-encoding')?0:(Number(res.headers.get('content-length'))||0);const rd=res.body&&res.body.getReader?res.body.getReader():null;
  let txt;if(rd){const ch=[];let got=0;for(;;){const {done,value}=await rd.read();if(done)break;ch.push(value);got+=value.length;onp&&onp(got,total)}const b=new Uint8Array(got);let o=0;for(const c of ch){b.set(c,o);o+=c.length}txt=new TextDecoder().decode(b)}else txt=await res.text();
  const j=JSON.parse(txt);const C=j.cols;
  j.list=j.rows.map((r,i)=>{const o={i};C.forEach((c,k)=>o[c]=r[k]);o.key=[o.univ,o.gun,o.jt,o.dept].join('|');o.isGen=!o.jt||/일반/.test(o.jt);return o});
@@ -197,7 +217,8 @@ async function loadDB(onp){
 function tierInit(j){const T=j.tiers,m={};let o=10;T.groups.forEach((g,i)=>g.forEach(u=>{m[u]={lv:i+2,ord:++o}}));const last=T.groups.length+2;j.maxLv=last;
  const br=T.branch.map(([u,c])=>[u,new RegExp(c)]),md=T.med.map(([r,k])=>[new RegExp(r),k]);
  const byCut=c=>{let i=0;while(i<T.cuts.length&&c<T.cuts[i])i++;return i+1},gen={};
- for(const p of j.list){const t=m[p.univ],c=p.c70??p.p70;p.lv=t?t.lv:last;p.ord=t?t.ord:999;p.wm=/여대/.test(p.univ);
+ // 서열 명단에 없는 대학 가운데 네 영역을 모두 반영하는 곳(한국항공대·가톨릭대·교대 등)은 작년 70%컷 중앙값이 가장 가까운 구간(tiers.auto)에 넣는다. 구간 안에서는 명단에 있는 대학 다음 순서.
+  for(const p of j.list){const t=m[p.univ]||(T.auto&&T.auto[p.univ]?{lv:T.auto[p.univ],ord:500}:null),c=p.c70??p.p70;p.lv=t?t.lv:last;p.ord=t?t.ord:999;p.wm=/여대/.test(p.univ);
   // 제2캠퍼스(tiers.branch)는 본교 구간이 아니라 그 모집단위의 작년 컷 수준으로 본다(본교보다 위로는 가지 않음).
   if(t&&br.some(([u,r])=>u===p.univ&&r.test(p.campus||''))){p.lv=c==null?last:Math.max(t.lv,byCut(c));p.ord=999}
   if(p.track==='의약학'){const k=md.find(([r])=>r.test(p.dept));p.uo=p.ord;p.ord=k?k[1]:9;p.med=1;p.lv=c==null?0:byCut(c);
@@ -209,8 +230,9 @@ const lvName=t=>DB.tiers.short[t-1];
 const sType=s=>/미적분|기하/.test(s.m.sub)&&(isSci(s.t1)||isSci(s.t2))?'자연':s.m.sub==='확률과 통계'&&!isSci(s.t1)&&!isSci(s.t2)?'인문':'';
 const mis=(p,ty)=>!ty||!['인문','자연','의약학'].includes(p.track)||p.track===ty||(p.med&&(ty==='자연'||/인문/.test(p.dept)))?0:1;
 // 학생의 성적대: 일반 학과(예체능·의약학 제외)에서 '적정' 이상이 그 구간 모집단위의 20% 이상(3곳 이상)인 가장 높은 구간.
-function myLevel(ok){const n={},a={};for(const p of DB.list){if(!p.isGen||p.med||p.track==='예체능'||p.d==null||(ok&&!ok(p)))continue;n[p.lv]=(n[p.lv]||0)+1;if(p.v==='안정'||p.v==='적정')a[p.lv]=(a[p.lv]||0)+1}
- for(let t=2;t<DB.maxLv;t++)if((a[t]||0)>=3&&a[t]/n[t]>=0.2)return t;return DB.maxLv}
+// 성적대를 정하면서 군마다 이 학생 계열의 일반 학과가 있는 가장 높은 구간(top)도 함께 구해 '하향'을 표시한다.
+function myLevel(ok){const n={},a={},top={};for(const p of DB.list){if(!p.isGen||p.med||p.track==='예체능'||p.d==null||(ok&&!ok(p)))continue;n[p.lv]=(n[p.lv]||0)+1;if(top[p.gun]==null||p.lv<top[p.gun])top[p.gun]=p.lv;if(p.v==='안정'||p.v==='적정'||p.v==='하향')a[p.lv]=(a[p.lv]||0)+1}
+ markLow(top);for(let t=2;t<DB.maxLv;t++)if((a[t]||0)>=3&&a[t]/n[t]>=0.2)return t;return DB.maxLv}
 // ── 백분위 비교: 대학 반영 방식(programs.json의 cmp)에 맞춘 학생 지표 ──
 // 어디가 '평균 백분위'는 70%컷 학생의 '반영 영역' 평균이다. 학생 쪽도 같은 방식으로 평균을 내야 비교가 맞는다.
 // cmp는 2027 요강의 반영 영역 규칙과 2026 입결의 보고 영역을 맞춰 미리 정해 programs.json에 넣어 둔 값이다.
@@ -268,16 +290,18 @@ function fxDesc(sp){const two=(sp.pick||[]).some(x=>x[0].includes('u')),nm=a=>a=
  (sp.pick||[]).forEach(([pool,n,ws],i)=>A.push(`선택 반영: ${i&&pool.some(a=>sp.pick.slice(0,i).some(q=>q[0].includes(a)))?'앞에서 고르고 남은 ':''}${pool.map(nm).join('·')} 가운데 높은 ${n}영역`+(sp.rw?'':n===1?`(${pc(ws[0])})`:ws.every(w=>w===ws[0])?`(각 ${pc(ws[0])})`:`(높은 순서대로 ${ws.map(pc).join('·')})`)+'.'));
  return A.join(' ')+(sp.rw?` 반영하는 영역은 점수가 높은 순서대로 ${sp.rw.map(w=>Math.round(w*100)+'%').join('·')}를 줍니다.`:'')}
 function judgeAll(s){const a=myAvg(s),k=s.k.pct,m=s.m.pct,A=s.t1.pct,B=s.t2.pct,T=(A+B)/2,t=Math.max(A,B);
- for(const p of DB.list){p.how='';p.myA=p.cut=p.raw=p.d=p.gl=p.fx=null;p.eWarn=false;
+ for(const p of DB.list){p.how='';p.myA=p.cut=p.cut0=p.raw=p.d=p.g=p.gl=p.fx=null;p.eWarn=p.lo=false;p.by=p.ay||2026;
   if(p.p70==null){p.v='입결 없음';continue}
-  if(p.cmp==='gl'&&p.x70!=null){const g=glScore(s,p);p.gl=g;p.how='gl';p.myA=g.tot;p.cut=p.x70;p.raw=r1(g.tot-p.x70);p.d=rankD(g.tot/10,p.x70/10);p.v=verdict(p.d);continue}
-  if(p.cmp&&p.cmp[0]==='f'&&p.cmp[1]===':'&&p.x70!=null&&DB.fx&&DB.fx[p.cmp.slice(2)]){const sp=DB.fx[p.cmp.slice(2)],g=fxScore(sp,s,p);if(g){p.fx=g;p.sp=sp;p.how='fx';p.myA=g.tot;p.cut=p.x70;p.raw=r1(g.tot-p.x70);p.d=rankD(fxNorm(sp,g.tot,p),fxNorm(sp,p.x70,p));p.v=verdict(p.d);continue}}
+  if(p.cmp==='gl'&&p.x70!=null){const g=glScore(s,p);p.gl=g;p.how='gl';p.myA=g.tot;p.cut=p.x70;p.raw=r1(g.tot-p.x70);p.d=rankD(g.tot/10,p.x70/10);p.g=p.d;p.v=verdict(p.d);low(p);continue}
+  if(p.cmp&&p.cmp[0]==='f'&&p.cmp[1]===':'&&p.x70!=null&&DB.fx&&DB.fx[p.cmp.slice(2)]){const sp=DB.fx[p.cmp.slice(2)],g=fxScore(sp,s,p);if(g){p.fx=g;p.sp=sp;p.how='fx';p.myA=g.tot;p.cut=p.x70;p.raw=r1(g.tot-p.x70);p.d=rankD(fxNorm(sp,g.tot,p),fxNorm(sp,p.x70,p));p.g=p.d;p.v=verdict(p.d);low(p);continue}}
   const f=PM[p.cmp];if(!f){p.how='X';p.v='확인 필요';continue}
-  p.how='pct';p.myA=r1(f(k,m,T,t,A,B));p.cut=p.c70??p.p70;p.mo=p.track==='의약학'&&!cvOK(p)?medOff():0;if(p.mo)p.cut=Math.min(100,r1(p.cut+p.mo));p.raw=r1(p.myA-p.cut);p.d=rankD(p.myA,p.cut);p.v=verdict(p.d);p.eWarn=p.e70!=null&&s.e-p.e70>=2}
+  // 네 해 반영(adj): 작년 한 해 컷은 반짝 내려가거나 올라간 학과에서 크게 틀린다. 2023~2026 네 해 컷을 대학별 연도 눈금에 맞춰 가중평균한 값 쪽으로
+   // 작년 컷을 옮긴 만큼이 programs.json 의 adj 다(등수 눈금 ±4.5 이내, 반 점 미만은 0). yr 은 평균 70%컷의 기준 연도(2026 자료가 없을 때만 값이 있음).
+   p.how='pct';p.by=p.yr||2026;p.myA=r1(f(k,m,T,t,A,B));p.cut0=p.c70??p.p70;p.cut=p.adj?Math.max(1,Math.min(100,r1(p.cut0+p.adj))):p.cut0;p.mo=p.track==='의약학'&&!cvOK(p)?medOff():0;if(p.mo)p.cut=Math.min(100,r1(p.cut+p.mo));p.raw=r1(p.myA-p.cut);p.d=rankD(p.myA,p.cut);p.g=p.d;p.v=verdict(p.d);low(p);p.eWarn=p.e70!=null&&s.e-p.e70>=2}
  return a}
 const REG_GROUP={'서울':'서울','경기':'경기·인천','인천':'경기·인천','인천·경기':'경기·인천','서울·경기':'서울'};
 const regGroup=r=>REG_GROUP[r]||'지방';
-function spark(p,w=64,h=22){const v=[...(p.trend2325||[]),p.p70];const pts=v.map((x,i)=>x==null?null:[4+i*(w-8)/3,x]).filter(Boolean);if(pts.length<2)return '';const ys=pts.map(q=>q[1]),mn=Math.min(...ys)-2,mx=Math.max(...ys)+2;const Y=y=>h-3-(y-mn)/(mx-mn)*(h-6);return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true"><polyline fill="none" stroke="currentColor" stroke-width="1.5" points="${pts.map(q=>q[0]+','+Y(q[1]).toFixed(1)).join(' ')}"/><circle cx="${pts[pts.length-1][0]}" cy="${Y(pts[pts.length-1][1]).toFixed(1)}" r="2.6" fill="currentColor"/></svg>`}
+function spark(p,w=64,h=22){const v=p.yr?[...(p.trend2325||[])]:[...(p.trend2325||[]),p.p70];const pts=v.map((x,i)=>x==null?null:[4+i*(w-8)/3,x]).filter(Boolean);if(pts.length<2)return '';const ys=pts.map(q=>q[1]),mn=Math.min(...ys)-2,mx=Math.max(...ys)+2;const Y=y=>h-3-(y-mn)/(mx-mn)*(h-6);return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true"><polyline fill="none" stroke="currentColor" stroke-width="1.5" points="${pts.map(q=>q[0]+','+Y(q[1]).toFixed(1)).join(' ')}"/><circle cx="${pts[pts.length-1][0]}" cy="${Y(pts[pts.length-1][1]).toFixed(1)}" r="2.6" fill="currentColor"/></svg>`}
 const col=v=>({안정:'var(--v1)',적정:'var(--v2)',소신:'var(--v3)',상향:'var(--v4)'}[v]||'var(--v0)');
 
 // 2027 모집요강(정시대동여지도 수록 원문) 기준 대학별 수능 환산식. 탐구 변환표준점수는 2027 공지 전이라 2026 통합 변환표준점수표(TV26)를 쓴다.
@@ -383,7 +407,7 @@ function convAll(s){const s6=to26(s);for(const p of DB.list){p.cv=null;if(!cvOK(
  const th=safeTh(rc),d=r1(Math.max(-10,Math.min(10,rr<=1?3*(1-rr)/(1-th):-12*(rr-1))));
  p.cv={fit:!!F.fit,cal,tot,tot6,parts,rs:Math.round(rs*100)/100,rc:Math.round(rc*100)/100,rr,d,near:rr>0.9&&rr<1.12,th,v:rr<=th?'안정':rr<=RTH.적정?'적정':rr<=RTH.소신?'소신':'상향',src:F.src,pv:p.v,pd:p.d,pmy:p.myA,pcut:p.cut};
  // 환산식이 있는 대학은 환산(등수) 판정을 대표 판정으로 쓴다. 백분위 평균 비교는 참고로 남긴다(cv.pv).
- p.how='cv';p.v=p.cv.v;p.d=d;p.myA=tot6;p.cut=p.x70;p.raw=r1(tot6-p.x70);p.eWarn=false}}
+ p.how='cv';p.by=2026;p.v=p.cv.v;p.d=d;p.g=rankD(qs,p.qc);low(p);p.cv.v=p.v;p.myA=tot6;p.cut=p.x70;p.raw=r1(tot6-p.x70);p.eWarn=false}}
 // 의·치·약·한·수 보정. 이 계열의 70%컷 합격자는 수학 쪽으로 치우친 경우가 많아, 환산식으로 잰 실제 컷 위치가 평균 백분위보다 높다.
 // 환산식을 넣은 8개대의 의약학 모집단위에서 (환산 컷의 전국 위치 − 평균 백분위)의 중앙값을 재서, 환산식이 아직 없는 대학의 의약학 컷에 더한다(0~1점).
 let MEDOFF=null;
@@ -393,10 +417,13 @@ function medOff(){if(MEDOFF!=null)return MEDOFF;const a=[];for(const p of DB.lis
 function judge(s){const a=judgeAll(s);convAll(s);return a}
 
 const KEY='jungsi27-teacher';
-let st=Object.assign({s:PRESETS.A,pre:'A',fav:[],picks:{},memo:'',q:'',reg:'',gun:'',trk:'noart',srt:'rank',gen:true,vf:''},store.get(KEY)||{});if(st.pre&&PRESETS[st.pre])st.s=PRESETS[st.pre];
+let st=Object.assign({s:PRESETS.A,pre:'A',fav:[],picks:{},memo:'',q:'',reg:'',gun:'',trk:'noart',srt:'gm',gen:true,vf:'',mg:''},store.get(KEY)||{});if(st.pre&&PRESETS[st.pre])st.s=PRESETS[st.pre];
 if(st.lvOn===undefined){st.lvOn=true;st.srt='rank'}
+if(st.v12===undefined){st.v12=1;st.srt='gm';st.mg='';if(st.vf==='하향')st.vf=''} // 군별·반영 방법별 보기를 처음 한 번 기본으로 바꾼다
 let lim=60,avg=0,open=new Set(),LV=0,TY='';
 const DOWN=2,UP=1; // 성적대에서 몇 구간 아래까지 보여 줄지 / 몇 구간 위까지를 정상적인 소신 지원으로 볼지
+// 다만 '그 외 대학'(마지막 구간)은 성적대가 바로 위 구간이거나 그 구간일 때만 보여 준다. 그보다 높은 성적대에서는 수준 차이가 너무 크기 때문이다.
+const lvMax=()=>Math.min(LV+DOWN,LV>=DB.maxLv-1?DB.maxLv:DB.maxLv-1);
 // 성적대보다 UP 구간 넘게 위인 대학에서 소신 이상이 나오면, 작년 컷이 그 대학 수준보다 유난히 낮았던 곳이다(올해 오르기 쉬움) → 주의 표시.
 const isOdd=p=>p.d!=null&&p.v!=='상향'&&p.lv<LV-UP;
 buildForm($('#form'));fill(st.s);$('#memo').value=st.memo||'';
@@ -406,71 +433,96 @@ const zoneHtml=[['상향',-10,-3],['소신',-3,0],['적정',0,3],['안정',3,10]
 const save=()=>{st.memo=$('#memo').value;store.set(KEY,st)};
 const byKey=k=>DB.list.find(p=>p.key===k);
 // 서열 필터: 성적대보다 DOWN 구간 넘게 아래인 대학은 기본으로 숨긴다. 검색어가 있으면 구간과 상관없이 모두 찾는다.
-const lvCut=()=>st.lvOn&&!st.q.trim()?LV+DOWN:99;
-function filtered(noLv){const q=st.q.trim().toLowerCase(),mx=noLv?99:lvCut(),med=q||st.trk==='의약학'||/미적분|기하/.test(st.s.m.sub);return DB.list.filter(p=>p.lv<=mx&&(med||!p.med||/인문/.test(p.dept))&&(!st.nowm||!p.wm)&&(!st.gen||p.isGen)&&(!st.gun||p.gun===st.gun)&&(st.trk==='noart'?p.track!=='예체능':!st.trk||p.track===st.trk)&&(!st.reg||(st.reg.startsWith('@')?regGroup(p.region)===st.reg.slice(1):p.region===st.reg))&&(!q||(p.univ+' '+p.dept+' '+p.campus).toLowerCase().includes(q))&&(!st.cvOnly||p.how==='cv'||p.how==='gl'||p.how==='fx'))}
+const lvCut=()=>st.lvOn&&!st.q.trim()?lvMax():99;
+function filtered(noLv,noMg){const q=st.q.trim().toLowerCase(),mx=noLv?99:lvCut(),med=q||st.trk==='의약학'||/미적분|기하/.test(st.s.m.sub);return DB.list.filter(p=>p.lv<=mx&&(med||!p.med||/인문/.test(p.dept))&&(!st.nowm||!p.wm)&&(!st.gen||p.isGen)&&(!st.gun||p.gun===st.gun)&&(st.trk==='noart'?p.track!=='예체능':!st.trk||p.track===st.trk)&&(!st.reg||(st.reg.startsWith('@')?regGroup(p.region)===st.reg.slice(1):p.region===st.reg))&&(!q||(p.univ+' '+p.dept+' '+p.campus).toLowerCase().includes(q))&&(!st.cvOnly||p.how==='cv'||p.how==='gl'||p.how==='fx')&&(noMg||!st.mg||mgOf(p)===st.mg))}
 function render(){
  const s=readForm();if(!s)return;st.s=s;avg=judge(s);$('#avg').textContent=avg.toFixed(1);
  TY=sType(s);LV=myLevel(st.trk==='인문'||st.trk==='자연'?p=>p.track===st.trk:TY?p=>!mis(p,TY):null);
- const f=filtered(),hid=lvCut()<DB.maxLv?filtered(true).length-f.length:0;const cnt=v=>f.filter(p=>p.v===v).length,nx=cnt('확인 필요');
- $('#lvnote').innerHTML=`이 성적대는 <b>${esc(lvName(LV))}</b> 선으로 봤습니다. `+(st.q.trim()?'검색 중에는 서열과 상관없이 모두 찾습니다.':!st.lvOn?'서열과 상관없이 모든 대학을 보여 주는 중입니다.':hid?`${esc(lvName(Math.min(DB.maxLv,LV+DOWN)))}까지만 보여 주고, 그보다 아래 ${hid.toLocaleString()}개는 숨겼습니다.`:'이 성적대에서는 모든 대학이 대상입니다.');
- $('#lvlist').innerHTML=DB.tiers.names.map((n,i)=>`<li class="${i+1===LV?'me':i+1>lvCut()?'off':''}">${esc(n)}${i+1===LV?' ← 이 학생의 성적대':i+1>lvCut()?' (숨김)':''}</li>`).join('');
- $('#tally').innerHTML=['안정','적정','소신','상향'].map(v=>`<button data-v="${v}" class="${st.vf===v?'on':''}" style="border-color:${col(v)}"><b>${cnt(v).toLocaleString()}</b><span>${v}</span></button>`).join('')+(nx||st.vf==='확인 필요'?`<button data-v="확인 필요" class="xb${st.vf==='확인 필요'?' on':''}">${st.vf==='확인 필요'?`확인 필요 ${nx.toLocaleString()}개만 보는 중 · 다시 누르면 전체 보기`:`반영 방식이 달라 평균으로 견주지 못한 ‘확인 필요’ ${nx.toLocaleString()}개 보기`}</button>`:'');
+ const f0=filtered(false,true),f=st.mg?f0.filter(p=>mgOf(p)===st.mg):f0,hid=lvCut()<DB.maxLv?filtered(true).length-f.length:0;const cnt=v=>f.filter(p=>p.v===v).length,nx=cnt('확인 필요'),nl=cnt('하향');
+ // 반영 방법 단추: 지금 조건에서 지원해 볼 만한 곳(소신·적정·안정)이 묶음마다 몇 개인지 함께 보여 준다.
+ $('#mgs').innerHTML='<span class="mute">수능 반영 방법</span>'+[['','전체']].concat(MG.map(k=>[k,DB.methods[k][2]])).map(([k,n])=>{const c=f0.filter(p=>(!k||mgOf(p)===k)&&gq(p)===0).length;return k&&!c&&st.mg!==k?'':`<button data-m="${k}" class="${st.mg===k?'on':''}" title="${k?esc(DB.methods[k][1]):'모든 반영 방법'}">${esc(n)}<b>${c.toLocaleString()}</b></button>`}).join('');
+ $('#lvnote').innerHTML=`이 성적대는 <b>${esc(lvName(LV))}</b> 선으로 봤습니다. `+(st.q.trim()?'검색 중에는 서열과 상관없이 모두 찾습니다.':!st.lvOn?'서열과 상관없이 모든 대학을 보여 주는 중입니다.':hid?`${esc(lvName(lvMax()))}까지만 보여 주고, 그보다 아래 ${hid.toLocaleString()}개는 숨겼습니다.`:'이 성적대에서는 모든 대학이 대상입니다.');
+ const au=t=>{const a=Object.entries(DB.tiers.auto||{}).filter(x=>x[1]===t).map(x=>x[0]);return a.length?` <span class="mute" style="font-weight:400">+ 명단 밖이라 입결로 넣은 ${esc(a.join('·'))}</span>`:''};
+ $('#lvlist').innerHTML=DB.tiers.names.map((n,i)=>`<li class="${i+1===LV?'me':i+1>lvCut()?'off':''}">${esc(n)}${au(i+1)}${i+1===LV?' ← 이 학생의 성적대':i+1>lvCut()?' (숨김)':''}</li>`).join('');
+ $('#tally').innerHTML=['안정','적정','소신','상향'].map(v=>`<button data-v="${v}" class="${st.vf===v?'on':''}" style="border-color:${col(v)}"><b>${cnt(v).toLocaleString()}</b><span>${v}</span></button>`).join('')+(nx||st.vf==='확인 필요'?`<button data-v="확인 필요" class="xb${st.vf==='확인 필요'?' on':''}">${st.vf==='확인 필요'?`확인 필요 ${nx.toLocaleString()}개만 보는 중 · 다시 누르면 전체 보기`:`반영 방식이 달라 평균으로 견주지 못한 ‘확인 필요’ ${nx.toLocaleString()}개 보기`}</button>`:'')+(nl||st.vf==='하향'?`<button data-v="하향" class="xb${st.vf==='하향'?' on':''}">${st.vf==='하향'?`하향 ${nl.toLocaleString()}개만 보는 중 · 다시 누르면 전체 보기`:`합격선이 성적보다 한참 낮아 추천에서 뺀 ‘하향’ ${nl.toLocaleString()}개 보기`}</button>`:'');
  let L=f.filter(p=>!st.vf||p.v===st.vf);
  const so={near:(a,b)=>grp(a)-grp(b)||Math.abs(a.d-1)-Math.abs(b.d-1),d:(a,b)=>grp(a)-grp(b)||b.d-a.d,cut:(a,b)=>(b.p70??-1)-(a.p70??-1),name:(a,b)=>a.univ.localeCompare(b.univ,'ko')||a.dept.localeCompare(b.dept,'ko')}[st.srt];
- const rk=st.srt==='rank';if(!rk)L.sort(so);$('#cnt').textContent=`${L.length.toLocaleString()}개 모집단위${st.vf?' · '+st.vf+'만':''}`;
- $('#rows').innerHTML=(rk?rankHtml(L):L.slice(0,lim).map(rowHtml).join(''))||'<p class="mute" style="padding:20px 4px">조건에 맞는 모집단위가 없습니다. 검색어나 필터를 바꿔 보세요.</p>';
- $('#more').hidden=rk||L.length<=lim;$('#more').textContent=`더 보기 (${(L.length-lim).toLocaleString()}개 남음)`;
+ const rk=st.srt==='rank',gm=st.srt==='gm';if(!rk&&!gm)L.sort(so);$('#cnt').textContent=`${L.length.toLocaleString()}개 모집단위${st.vf?' · '+st.vf+'만':''}`;
+ $('#rows').innerHTML=(rk?rankHtml(L):gm?gmHtml(L):L.slice(0,lim).map(rowHtml).join(''))||'<p class="mute" style="padding:20px 4px">조건에 맞는 모집단위가 없습니다. 검색어나 필터를 바꿔 보세요.</p>';
+ $('#more').hidden=rk||gm||L.length<=lim;$('#more').textContent=`더 보기 (${(L.length-lim).toLocaleString()}개 남음)`;
  renderGuns();save();
 }
 const sg=x=>(x>0?'+':'')+x;
 const f1=v=>v==null?'–':String(Math.round(v*10)/10);
 const dlab=p=>p.raw==null?'–':sg(p.raw)+(p.how==='pct'?'':'점');
 const grp=p=>p.d!=null?0:p.how==='X'?1:2;
-const gq=p=>p.d==null?(p.how==='X'?2:3):p.v==='상향'?1:0; // 0 = 소신 이상(지원해 볼 만한 곳), 1 = 상향, 2·3 = 판정 없음
+const gq=p=>p.d==null?(p.how==='X'?2:3):p.v==='상향'||p.v==='하향'?1:0; // 0 = 소신·적정·안정(지원해 볼 만한 곳), 1 = 상향·하향, 2·3 = 판정 없음
+const STN={S:'표준점수',V:'표준점수',B:'표준점수·백분위',P:'백분위',G:'등급'};
+const mtag=p=>{const r=p.rid&&DB.rules[p.rid];return ((STN[p.st]||'')+(r?' '+r[0]:'')).trim()}; // 예: 백분위 국수영탐(1)
+const oldY=p=>p.d!=null?(p.by!==2026?p.by:0):(p.yr||0); // 2026 자료가 없어 예전 해 입결을 쓴 곳이면 그 해
 // 서열순 보기: 구간마다 묶는다. 구간 안에서는 지원해 볼 만한 곳(소신 이상)을 내 점수와 가까운 것부터 고르고, 화면에는 어려운 순서로 놓는다.
 // 상향과 판정 없는 곳은 구간마다 버튼을 눌러야 보인다(판정 필터를 켜면 그 판정만 모두 보여 줌).
-let lvN={},lvUp=new Set();
-const rst=()=>{lim=60;lvN={};lvUp.clear()};
+let lvN={},lvUp=new Set(),gmN={},gmUp=new Set();
+const rst=()=>{lim=60;lvN={};lvUp.clear();gmN={};gmUp.clear()};
 function rankHtml(L){const by={};for(const p of L)(by[p.lv]=by[p.lv]||[]).push(p);
  return Object.keys(by).map(Number).sort((a,b)=>a-b).map(t=>{const A=by[t],c=v=>A.filter(p=>p.v===v).length,ok=A.filter(p=>gq(p)===0).length,up=A.length-ok,all=!!st.vf||lvUp.has(t);
   const C=(all?A:A.filter(p=>gq(p)===0)).slice().sort((a,b)=>gq(a)-gq(b)||mis(a,TY)-mis(b,TY)||Math.abs((a.d??99)-1)-Math.abs((b.d??99)-1)||a.ord-b.ord),n=lvN[t]||10;
   const S=C.slice(0,n).sort((a,b)=>gq(a)-gq(b)||(a.d??0)-(b.d??0)||a.ord-b.ord||(a.uo||0)-(b.uo||0));
-  return `<div class="lvh${t===LV?' me':''}"><b>${t}구간 · ${esc(lvName(t))}</b><span class="mute">${['안정','적정','소신','상향'].map(v=>`${v} ${c(v).toLocaleString()}`).join(' · ')}${t===LV?' · 이 학생의 성적대':''}</span></div>`+S.map(rowHtml).join('')+
-   `<div class="lvf">${!C.length?'<span class="mute">지원해 볼 만한 곳(소신 이상)이 없습니다.</span>':''}${C.length>n?`<button data-lv="${t}" data-a="more">이 구간 ${(C.length-n).toLocaleString()}개 더 보기</button>`:''}${!st.vf&&up?`<button data-lv="${t}" data-a="up">${lvUp.has(t)?'상향·판정 없는 곳 숨기기':`상향·판정 없는 곳 ${up.toLocaleString()}개도 보기`}</button>`:''}</div>`}).join('')}
+  return `<div class="lvh${t===LV?' me':''}"><b>${t}구간 · ${esc(lvName(t))}</b><span class="mute">${['안정','적정','소신','상향','하향'].filter(v=>v!=='하향'||c(v)).map(v=>`${v} ${c(v).toLocaleString()}`).join(' · ')}${t===LV?' · 이 학생의 성적대':''}</span></div>`+S.map(rowHtml).join('')+
+   `<div class="lvf">${!C.length?'<span class="mute">지원해 볼 만한 곳(소신 이상)이 없습니다.</span>':''}${C.length>n?`<button data-lv="${t}" data-a="more">이 구간 ${(C.length-n).toLocaleString()}개 더 보기</button>`:''}${!st.vf&&up?`<button data-lv="${t}" data-a="up">${lvUp.has(t)?'상향·하향·판정 없는 곳 숨기기':`상향·하향·판정 없는 곳 ${up.toLocaleString()}개도 보기`}</button>`:''}</div>`}).join('')}
+// 군별·반영 방법별 보기: 군마다 수능 반영 방법 묶음으로 나눠, 지원해 볼 만한 곳(소신·적정·안정)을 대학 서열이 높은 순서로 놓는다.
+// 처음에는 대학마다 내 점수와 가까운 두 학과까지만 보여 주고, '더 보기'를 누르면 그 묶음의 학과를 모두 차례로 보여 준다.
+function gmHtml(L){const by={};for(const p of L){const k=p.gun+'|'+mgOf(p);(by[k]=by[k]||[]).push(p)}
+ const near=(a,b)=>Math.abs((a.d??99)-1)-Math.abs((b.d??99)-1);
+ return GUNS.map(g=>MG.map(m=>{const key=g+'|'+m,ku=key+'#u',A=by[key];if(!A)return '';const c=v=>A.filter(p=>p.v===v).length,all=!!st.vf||gmUp.has(key);
+  const C=A.filter(p=>gq(p)===0).sort((a,b)=>mis(a,TY)-mis(b,TY)||a.lv-b.lv||a.ord-b.ord||(a.uo||0)-(b.uo||0)||near(a,b)),up=A.length-C.length;
+  if(!C.length&&!all&&!st.mg)return ''; // 지원해 볼 만한 곳이 없는 묶음은 감춘다(반영 방법을 골라 보거나 판정으로 거를 때는 보임)
+  // 상향·하향·판정 없는 곳은 따로 누르거나 판정으로 거를 때만, 지원해 볼 만한 곳 아래에 합격선과 가까운 순서로 보여 준다.
+  const U=all?A.filter(p=>gq(p)!==0).sort((a,b)=>gq(a)-gq(b)||mis(a,TY)-mis(b,TY)||near(a,b)||a.ord-b.ord):[];
+  const seen={},S=gmN[key]?C.slice(0,gmN[key]):C.filter(p=>(seen[p.univ]=(seen[p.univ]||0)+1)<=2).slice(0,8),SU=U.slice(0,gmN[ku]||20);
+  const foot=(!C.length&&!U.length?'<span class="mute">지원해 볼 만한 곳(소신·적정·안정)이 없습니다.</span>':'')+(C.length>S.length?`<button data-gm="${key}" data-a="more">이 묶음 ${(C.length-S.length).toLocaleString()}개 더 보기</button>`:'')+(!st.vf&&up?`<button data-gm="${key}" data-a="up">${gmUp.has(key)?'상향·하향·판정 없는 곳 숨기기':`상향·하향·판정 없는 곳 ${up.toLocaleString()}개도 보기`}</button>`:'');
+  return `<div class="lvh"><b>${g}군 · ${esc(mgName(m))}</b><span class="mute">${['소신','적정','안정'].map(v=>`${v} ${c(v).toLocaleString()}`).join(' · ')}${c('하향')?` · 하향 ${c('하향').toLocaleString()}`:''} · 서열이 높은 대학부터</span></div>`+S.map(rowHtml).join('')+(foot?`<div class="lvf">${foot}</div>`:'')+
+   (U.length?(C.length?`<div class="lvf mute">${g}군 · ${esc(mgName(m))}의 상향·하향·판정 없는 곳 ${U.length.toLocaleString()}개 · 합격선과 가까운 순서</div>`:'')+SU.map(rowHtml).join('')+(U.length>SU.length?`<div class="lvf"><button data-gm="${ku}" data-a="more">${(U.length-SU.length).toLocaleString()}개 더 보기</button></div>`:''):'')}).join('')).join('')}
 const chip=p=>`<span class="chip ${p.how==='X'?'chk':esc(p.v)}">${esc(p.v==='입결 없음'?'없음':p.v)}</span>`;
 function rowHtml(p){const fav=st.fav.includes(p.key),x=p.d==null?null:pos(p.d);
- const sub=p.how==='cv'?` · 작년 기준 환산 ${p.cv.tot6.toFixed(1)} / 컷 ${p.x70} · 상위 ${p.cv.rs}% vs 컷 ${p.cv.rc}%${p.cv.near?' · <span class="ew">변동 큼</span>':''}`:p.how==='gl'||p.how==='fx'?` · 환산 ${p.myA} / 컷 ${p.x70}`:p.how==='pct'&&(p.cmp!=='a2'||p.c70!=null||p.mo)?` · 반영 영역 기준 ${p.myA} / 컷 ${f1(p.cut)}${p.mo?` (의약학 보정 +${p.mo})`:''}`:'';
- return `<div class="r${open.has(p.key)?' open':''}" data-k="${esc(p.key)}"><div class="rh"><span class="gun">${esc(p.gun)}</span><span class="nm" role="button" tabindex="0" aria-expanded="${open.has(p.key)}"><b>${esc(p.univ)} ${esc(p.dept)}</b><small>${esc(p.region)}${p.campus&&p.campus!==p.region?' '+esc(p.campus):''} · ${esc(p.track||'계열 미상')}${p.jt?' · '+esc(p.jt):''} ${st.srt==='rank'?'':` · ${p.lv}구간`}${isOdd(p)?' · <span class="ew">작년 컷이 유난히 낮았던 곳</span>':''}${p.eWarn?' · <span class="ew">영어 주의</span>':''}${sub}</small></span>
+ const sub=p.how==='cv'?` · 작년 기준 환산 ${p.cv.tot6.toFixed(1)} / 컷 ${p.x70} · 상위 ${p.cv.rs}% vs 컷 ${p.cv.rc}%${p.cv.near?' · <span class="ew">변동 큼</span>':''}`:p.how==='gl'||p.how==='fx'?` · 환산 ${p.myA} / 컷 ${p.x70}`:p.how==='pct'&&(p.cmp!=='a2'||p.c70!=null||p.mo||p.adj)?` · 반영 영역 기준 ${p.myA} / 컷 ${f1(p.cut)}${p.adj?` (네 해 반영 ${sg(p.adj)})`:''}${p.mo?` (의약학 보정 +${p.mo})`:''}`:'';
+ return `<div class="r${open.has(p.key)?' open':''}" data-k="${esc(p.key)}"><div class="rh"><span class="gun">${esc(p.gun)}</span><span class="nm" role="button" tabindex="0" aria-expanded="${open.has(p.key)}"><b>${esc(p.univ)} ${esc(p.dept)}</b><small>${esc(p.region)}${p.campus&&p.campus!==p.region?' '+esc(p.campus):''} · ${esc(p.track||'계열 미상')}${p.jt?' · '+esc(p.jt):''}${mtag(p)?' · '+esc(mtag(p)):''} ${st.srt==='rank'?'':` · ${p.lv}구간`}${isOdd(p)?' · <span class="ew">대학 수준보다 컷이 낮은 곳</span>':p.how==='pct'&&p.adj>=2?' · <span class="ew">작년 컷이 예년보다 낮았던 곳</span>':p.how==='pct'&&p.adj<=-2?' · 작년 컷이 예년보다 높았던 곳':''}${oldY(p)?` · <span class="ew">${oldY(p)} 입결 기준</span>`:''}${p.eWarn?' · <span class="ew">영어 주의</span>':''}${sub}</small></span>
  <span class="pt"><b>${f1(p.p70)}</b>${spark(p)}</span>
  <span class="strip">${p.d==null?`<span class="mute" style="font-size:13px">${p.how==='X'?'잘 본 영역만 골라 반영 · 평균으로 비교 불가':'70%컷 평균 없음'}</span>`:`${zoneHtml}<span class="cut"></span><span class="dot" style="left:${x}%;background:${col(p.v)}"></span><span class="dv" style="left:${Math.min(90,Math.max(10,x))}%;color:${col(p.v)}">${dlab(p)}</span>`}</span>
  <span class="vv">${chip(p)}${p.how==='cv'||p.how==='gl'||p.how==='fx'?'<span class="cvc mute">환산식</span>':''}</span><button class="star${fav?' on':''}" aria-label="${fav?'담기 취소':'조합에 담기'}" aria-pressed="${fav}">${fav?'★':'☆'}</button></div>
  <div class="det">${open.has(p.key)?detHtml(p):''}</div></div>`}
 function detHtml(p){const g=DB.guides[p.gid];const t=p.trend2325||[];const f=f1;
- const cmpRows=p.how==='pct'?`<dt>비교 기준</dt><dd>${esc(pmNote(p.cmp))}</dd><dt>내 값 / 70%컷</dt><dd>${p.myA} / ${f(p.cut)} · 차이 ${sg(p.raw)}${p.mo?` <span class="mute">(의약학 보정: 이 계열은 합격자 성적이 수학 쪽으로 치우쳐, 환산식으로 잰 컷 위치가 평균 백분위보다 약 ${p.mo}점 높습니다. 그만큼 컷을 높여 잡았습니다. 최상위권은 한두 문제로 갈리니 대학 환산점수로 꼭 확인하세요.)</span>`:''}${p.c70!=null?` <span class="mute">(원자료 평균 ${f(p.p70)}은 반영하지 않는 영역까지 든 값이라, 반영 영역만으로 다시 계산)</span>`:''}</dd>`
+ const cmpRows=p.how==='pct'?`<dt>비교 기준</dt><dd>${esc(pmNote(p.cmp))}</dd><dt>내 값 / 70%컷</dt><dd>${p.myA} / ${f(p.cut)} · 차이 ${sg(p.raw)}${p.adj?` <span class="mute">(네 해 반영: ${p.by}학년도 컷 ${f(p.cut0)}에 ${sg(p.adj)}점. ${p.adj>0?'그해 컷이 이 학과의 예년 수준보다 낮았던 곳이라, 올해는 오를 것으로 보고 높여 잡았습니다':'그해 컷이 이 학과의 예년 수준보다 높았던 곳이라, 올해는 내릴 것으로 보고 낮춰 잡았습니다'}.)</span>`:''}${p.mo?` <span class="mute">(의약학 보정: 이 계열은 합격자 성적이 수학 쪽으로 치우쳐, 환산식으로 잰 컷 위치가 평균 백분위보다 약 ${p.mo}점 높습니다. 그만큼 컷을 높여 잡았습니다. 최상위권은 한두 문제로 갈리니 대학 환산점수로 꼭 확인하세요.)</span>`:''}${p.c70!=null?` <span class="mute">(원자료 평균 ${f(p.p70)}은 반영하지 않는 영역까지 든 값이라, 반영 영역만으로 다시 계산)</span>`:''}</dd>`
   :p.how==='X'?`<dd style="grid-column:1/-1;margin-top:6px"><b>확인 필요</b> · 이 모집단위는 잘 본 영역만 골라 반영하거나(영어 포함) 올해 반영 방식이 작년 입결 자료와 달라, 백분위 평균으로는 견줄 수 없습니다. 요강의 계산식으로 환산점수를 내어 대학 환산 70%컷${p.x70!=null?'('+p.x70+')':''}과 비교하세요.</dd>`
   :p.how==='cv'&&p.cv.pv&&p.cv.pmy!=null?`<dt>백분위 평균 비교(참고)</dt><dd>${p.cv.pmy} / ${f(p.cv.pcut)} · ${esc(p.cv.pv)}</dd>`:'';
- const cvT=p.how==='cv'?`<b>2027 요강 환산식 적용</b><table class="cvt">${p.cv.parts.map(([a,b])=>`<tr><td>${esc(a)}</td><td>${b.toFixed(2)}</td></tr>`).join('')}<tr class="tot"><td>내 환산점수 (2027 요강식, 입력한 점수 그대로)</td><td>${p.cv.tot.toFixed(2)}</td></tr><tr><td>작년(2026) 난이도로 옮긴 내 환산점수${Math.abs(p.cv.cal-1)>0.0005?` <span class="mute">(합격자 재계산 보정 ${((1/p.cv.cal-1)*100>0?'+':'')+((1/p.cv.cal-1)*100).toFixed(1)}%)</span>`:''}</td><td>${p.cv.tot6.toFixed(2)}</td></tr><tr><td>2026 환산 70%컷 (어디가)</td><td>${p.x70}</td></tr><tr><td>내 점수의 전국 위치</td><td>상위 ${p.cv.rs}%</td></tr><tr><td>70%컷의 전국 위치</td><td>상위 ${p.cv.rc}%</td></tr><tr><td>등수 비교</td><td>컷 대비 ${(p.cv.rr*100).toFixed(0)}% 위치 · ${p.cv.v}${p.cv.near?' · <span class="ew">변동 큼</span>':''}</td></tr></table><p class="mute" style="font-size:13px">${esc(p.cv.src)}. ${p.gid==='S052'?'서울대는 탐구 표준점수를 그대로 씁니다.':'탐구는 2026 정시에 연세대·고려대·경희대가 쓴 통합 변환표준점수표로 계산했습니다(올해 표는 대학 공지 후 교체).'}${p.cv.fit?' 척도는 2026 합격자 성적으로 보정한 추정치입니다.':''} 판정은 점수 차이가 아니라 등수(전국 누적 백분위) 비교입니다. 올해와 작년은 시험 난이도가 달라 표준점수를 그대로 견줄 수 없으므로, 입력한 백분위를 기준으로 내 점수를 작년 난이도로 옮긴 뒤 작년 컷과 비교합니다(표준점수는 같은 백분위 안에서의 위치만 반영). 같은 방법으로 작년 70%컷 합격자의 점수를 다시 계산했을 때 실제 컷과 어긋나는 만큼은 대학·계열별로 보정했습니다. 내 등수가 컷 등수의 ${Math.round(p.cv.th*100)}% 이내면 안정(컷이 높을수록 엄격: 상위 10% 밖 80%, 상위 1% 60%, 상위 0.3% 안 50%), 100% 이내 적정, 125% 이내 소신. 컷 등수의 ±10% 안은 '변동 큼'. ${SCALE_NOTE}</p>`
-  :p.how==='fx'?`<b>2027 요강 환산식 적용 · ${esc(p.univ)}</b><table class="cvt">${p.fx.parts.map(([a,b])=>`<tr><td>${a}</td><td>${fx2(b)}</td></tr>`).join('')}<tr class="tot"><td>내 환산점수</td><td>${p.fx.tot}</td></tr><tr><td>2026 환산 70%컷 (어디가)</td><td>${p.x70}</td></tr><tr><td>차이</td><td>${sg(p.raw)}점 · ${p.v}</td></tr></table><p class="mute" style="font-size:13px">${esc(p.sp.src)}. ${esc(fxDesc(p.sp))}${p.fx.rest?` 이 학생에게서 빠진 영역: ${esc(p.fx.rest)}.`:''} 영어는 등급별 점수(1등급부터 ${p.sp.E.filter(x=>x!=null).join('·')})로 넣습니다.${p.sp.HP?` 한국사도 등급별 점수(1등급부터 ${p.sp.HP.join('·')})로 바꿔, 고를 수 있는 영역에 넣습니다.`:''} 잘 본 영역만 골라 반영하는 대학이라 원자료의 평균 백분위로는 견줄 수 없어, 요강 계산식으로 낸 환산점수를 작년 환산 70%컷과 비교합니다. 작년 70%컷 합격자의 성적을 같은 식으로 다시 계산해 실제 컷과 맞는지 확인한 대학만 이렇게 판정합니다. ${p.fx.eng?ENG_NOTE:''}</p>`
-  :p.how==='gl'?`<b>2027 요강 환산식 적용 · 건국대(글로컬)</b><table class="cvt">${p.gl.all.map(([a,b],i)=>`<tr><td>${esc(a)}${i<2?' <b>· 반영</b>':''}</td><td>${Math.round(b*100)/100}</td></tr>`).join('')}<tr class="tot"><td>내 환산점수 = 높은 2영역 합 × 5</td><td>${p.gl.tot}</td></tr><tr><td>2026 환산 70%컷 (어디가)</td><td>${p.x70}</td></tr><tr><td>차이</td><td>${sg(p.raw)}점 · ${p.v}</td></tr></table><p class="mute" style="font-size:13px">2027 건국대 글로컬캠퍼스 정시요강 22쪽. 국어·수학·영어·탐구(상위 1과목) 가운데 높은 2영역을 50%씩 반영합니다(1000점 만점). 영어는 등급별 환산점수(1등급 95, 2등급 90, 3등급 85, 4등급 80, 5등급 75, 6등급 40), 자연계열 모집단위는 미적분·기하 10%와 과탐 8%를 더한 뒤 100점을 넘지 않게 합니다. 원자료의 평균 백분위는 영어를 고른 합격자가 섞여 있어 그대로 견줄 수 없으므로 환산점수로 비교합니다.</p>`:'';
- return `<dl class="kv"><dt>모집 · 경쟁률 · 충원</dt><dd>${p.seats??'–'}명 · ${p.rate??'–'}:1 · ${p.extra??'–'}명</dd><dt>평균 백분위 50% / 70%</dt><dd>${f(p.p50)} / ${f(p.p70)}</dd><dt>70% 국·수·탐</dt><dd>${f(p.k70)} · ${f(p.m70)} · ${f(p.t70)}</dd><dt>70% 영어 등급</dt><dd>${p.e70??'–'}${p.eWarn?' <span class="ew">(학생 '+st.s.e+'등급)</span>':''}</dd><dt>대학 환산 70%컷</dt><dd>${p.x70??'–'}${p.max?' / '+p.max:''}</dd><dt>70%컷 추이</dt><dd>2023 ${f(t[0])} → 2024 ${f(t[1])} → 2025 ${f(t[2])} → 2026 ${f(p.p70)}</dd>${cmpRows}</dl>
- <div>${cvT}${g?`<b>2027 모집요강 · ${esc(g.n)}</b><p class="mute" style="margin:4px 0">수능 지표: ${esc(g.cls)} · 모집군: ${esc((g.grp||[]).join('·'))}</p><p>${esc(g.note)}</p><p class="mute" style="font-size:13px">원문: ${esc(g.pdf)}</p>`:'<p class="mute">이 대학은 2027 모집요강 정리 대상과 연결되어 있지 않습니다.</p>'}</div>`}
+ const cvT=p.how==='cv'?`<b>2027 요강 환산식 적용</b><table class="cvt">${p.cv.parts.map(([a,b])=>`<tr><td>${esc(a)}</td><td>${b.toFixed(2)}</td></tr>`).join('')}<tr class="tot"><td>내 환산점수 (2027 요강식, 입력한 점수 그대로)</td><td>${p.cv.tot.toFixed(2)}</td></tr><tr><td>작년(2026) 난이도로 옮긴 내 환산점수${Math.abs(p.cv.cal-1)>0.0005?` <span class="mute">(합격자 재계산 보정 ${((1/p.cv.cal-1)*100>0?'+':'')+((1/p.cv.cal-1)*100).toFixed(1)}%)</span>`:''}</td><td>${p.cv.tot6.toFixed(2)}</td></tr><tr><td>${p.by} 환산 70%컷 (어디가)</td><td>${p.x70}</td></tr><tr><td>내 점수의 전국 위치</td><td>상위 ${p.cv.rs}%</td></tr><tr><td>70%컷의 전국 위치</td><td>상위 ${p.cv.rc}%</td></tr><tr><td>등수 비교</td><td>컷 대비 ${(p.cv.rr*100).toFixed(0)}% 위치 · ${p.cv.v}${p.cv.near?' · <span class="ew">변동 큼</span>':''}</td></tr></table><p class="mute" style="font-size:13px">${esc(p.cv.src)}. ${p.gid==='S052'?'서울대는 탐구 표준점수를 그대로 씁니다.':'탐구는 2026 정시에 연세대·고려대·경희대가 쓴 통합 변환표준점수표로 계산했습니다(올해 표는 대학 공지 후 교체).'}${p.cv.fit?' 척도는 2026 합격자 성적으로 보정한 추정치입니다.':''} 판정은 점수 차이가 아니라 등수(전국 누적 백분위) 비교입니다. 올해와 작년은 시험 난이도가 달라 표준점수를 그대로 견줄 수 없으므로, 입력한 백분위를 기준으로 내 점수를 작년 난이도로 옮긴 뒤 작년 컷과 비교합니다(표준점수는 같은 백분위 안에서의 위치만 반영). 같은 방법으로 작년 70%컷 합격자의 점수를 다시 계산했을 때 실제 컷과 어긋나는 만큼은 대학·계열별로 보정했습니다. 내 등수가 컷 등수의 ${Math.round(p.cv.th*100)}% 이내면 안정(컷이 높을수록 엄격: 상위 10% 밖 80%, 상위 1% 60%, 상위 0.3% 안 50%), 100% 이내 적정, 125% 이내 소신. 컷 등수의 ±10% 안은 '변동 큼'. ${SCALE_NOTE}</p>`
+  :p.how==='fx'?`<b>2027 요강 환산식 적용 · ${esc(p.univ)}</b><table class="cvt">${p.fx.parts.map(([a,b])=>`<tr><td>${a}</td><td>${fx2(b)}</td></tr>`).join('')}<tr class="tot"><td>내 환산점수</td><td>${p.fx.tot}</td></tr><tr><td>${p.by} 환산 70%컷 (어디가)</td><td>${p.x70}</td></tr><tr><td>차이</td><td>${sg(p.raw)}점 · ${p.v}</td></tr></table><p class="mute" style="font-size:13px">${esc(p.sp.src)}. ${esc(fxDesc(p.sp))}${p.fx.rest?` 이 학생에게서 빠진 영역: ${esc(p.fx.rest)}.`:''} 영어는 등급별 점수(1등급부터 ${p.sp.E.filter(x=>x!=null).join('·')})로 넣습니다.${p.sp.HP?` 한국사도 등급별 점수(1등급부터 ${p.sp.HP.join('·')})로 바꿔, 고를 수 있는 영역에 넣습니다.`:''} 잘 본 영역만 골라 반영하는 대학이라 원자료의 평균 백분위로는 견줄 수 없어, 요강 계산식으로 낸 환산점수를 작년 환산 70%컷과 비교합니다. 작년 70%컷 합격자의 성적을 같은 식으로 다시 계산해 실제 컷과 맞는지 확인한 대학만 이렇게 판정합니다. ${p.fx.eng?ENG_NOTE:''}</p>`
+  :p.how==='gl'?`<b>2027 요강 환산식 적용 · 건국대(글로컬)</b><table class="cvt">${p.gl.all.map(([a,b],i)=>`<tr><td>${esc(a)}${i<2?' <b>· 반영</b>':''}</td><td>${Math.round(b*100)/100}</td></tr>`).join('')}<tr class="tot"><td>내 환산점수 = 높은 2영역 합 × 5</td><td>${p.gl.tot}</td></tr><tr><td>${p.by} 환산 70%컷 (어디가)</td><td>${p.x70}</td></tr><tr><td>차이</td><td>${sg(p.raw)}점 · ${p.v}</td></tr></table><p class="mute" style="font-size:13px">2027 건국대 글로컬캠퍼스 정시요강 22쪽. 국어·수학·영어·탐구(상위 1과목) 가운데 높은 2영역을 50%씩 반영합니다(1000점 만점). 영어는 등급별 환산점수(1등급 95, 2등급 90, 3등급 85, 4등급 80, 5등급 75, 6등급 40), 자연계열 모집단위는 미적분·기하 10%와 과탐 8%를 더한 뒤 100점을 넘지 않게 합니다. 원자료의 평균 백분위는 영어를 고른 합격자가 섞여 있어 그대로 견줄 수 없으므로 환산점수로 비교합니다.</p>`:'';
+ return `<dl class="kv">${oldY(p)?`<dd style="grid-column:1/-1;margin-bottom:4px"><b class="ew">${oldY(p)} 입결 기준</b> · ${p.ay?`원자료에 이 모집단위의 2026학년도 줄이 없어 ${p.ay}학년도 입결을 썼습니다.`:`2026학년도 평균 70%컷이 비어 있어, ${p.yr}학년도 컷을 이 대학의 연도 간 차이만큼 옮겨 ${f(p.p70)}쯤으로 잡았습니다.`}</dd>`:p.yr?`<dd style="grid-column:1/-1;margin-bottom:4px" class="mute">평균 70%컷은 2026학년도 값이 비어 있어 ${p.yr}학년도 컷을 옮겨 적은 것입니다. 판정은 2026학년도 환산 70%컷으로 했습니다.</dd>`:''}<dt>모집 · 경쟁률 · 충원</dt><dd>${p.seats??'–'}명 · ${p.rate??'–'}:1${p.rr!=null?` (실질 ${p.rr}:1)`:''} · ${p.extra??'–'}명</dd><dt>수능 반영 방법</dt><dd>${esc(mgName(mgOf(p)))}${p.rid&&DB.rules[p.rid]?` · ${esc(DB.rules[p.rid][0])}${DB.rules[p.rid][1]?' · '+esc(DB.rules[p.rid][1]):''}${DB.rules[p.rid][2]?` <span class="mute">(${esc(DB.rules[p.rid][2])})</span>`:''}`:''}</dd><dt>평균 백분위 50% / 70%</dt><dd>${f(p.p50)} / ${f(p.p70)}</dd><dt>70% 국·수·탐</dt><dd>${f(p.k70)} · ${f(p.m70)} · ${f(p.t70)}</dd><dt>70% 영어 등급</dt><dd>${p.e70??'–'}${p.eWarn?' <span class="ew">(학생 '+st.s.e+'등급)</span>':''}</dd><dt>대학 환산 70%컷</dt><dd>${p.x70??'–'}${p.max?' / '+p.max:''}</dd>${cmpRows}</dl>
+ <div>${cvT}${g?`<b>2027 모집요강 · ${esc(g.n)}</b><p class="mute" style="margin:4px 0">수능 지표: ${esc(g.cls)} · 모집군: ${esc((g.grp||[]).join('·'))}</p><p>${esc(g.note)}</p><p class="mute" style="font-size:13px">원문: ${esc(g.pdf)}</p>`:'<p class="mute">이 대학은 2027 모집요강 정리 대상과 연결되어 있지 않습니다.</p>'}</div>${histHtml(p)}`}
+// 네 해 입결표: history.json(모집단위 순서가 programs.json 과 같다)을 뒤에서 따로 불러와, 세부 화면을 열면 보여 준다.
+const HY={rows:null,err:false};
+function loadHist(){fetch('history.json?v=12').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(j=>{HY.rows=j.rows;for(const r of document.querySelectorAll('#rows .r.open')){const p=byKey(r.dataset.k);if(p)r.querySelector('.det').innerHTML=detHtml(p)}}).catch(()=>{HY.err=true})}
+function histHtml(p){if(!HY.rows)return `<div class="hy mute" style="font-size:13px">${HY.err?'네 해 입결표를 불러오지 못했습니다. 새로고침해 주세요.':'네 해 입결표를 불러오는 중입니다.'}</div>`;
+ const H=HY.rows[p.i]||[];if(!H.length)return '';const f=v=>v==null?'–':String(v),by=p.yr||2026;
+ return `<div class="hy"><b>네 해 입결 · 대학어디가 2023~2026</b><div class="scroll"><table class="hyt"><thead><tr><th>학년도</th><th>모집</th><th>경쟁률</th><th>실질 경쟁률</th><th>충원</th><th>환산 50%</th><th>환산 70%</th><th>평균 70%</th></tr></thead><tbody>${H.map(h=>`<tr class="${h[0]===by?'cur':''}"><td>${h[0]}${h[1]?` <span class="mute">${esc(h[1])}</span>`:''}</td><td>${f(h[2])}</td><td>${f(h[3])}</td><td>${f(h[4])}</td><td>${f(h[5])}</td><td>${f(h[6])}</td><td>${f(h[7])}</td><td>${f(h[8])}</td></tr>`).join('')}</tbody></table></div><p class="mute" style="font-size:13px;margin:4px 0 0">굵은 줄이 판정의 기준으로 삼은 해입니다. 평균 70%는 대학이 발표한 영역의 백분위 평균이라 대학과 해에 따라 기준이 조금씩 다르고, 환산 점수는 그해 요강의 만점 기준입니다.${p.how==='pct'&&p.adj?` 이 모집단위는 네 해 흐름을 반영해 컷을 ${f1(p.cut0)}에서 ${f1(p.cut0+p.adj)}쯤으로 옮겨 견줬습니다.`:''}</p></div>`}
 function renderGuns(){
  const favs=st.fav.map(byKey).filter(Boolean);
  for(const g of GUNS){const c=favs.filter(p=>p.gun===g);if(!c.some(p=>p.key===st.picks[g]))st.picks[g]=c.length?c.slice().sort((a,b)=>Math.abs((a.d??-99)-1)-Math.abs((b.d??-99)-1))[0].key:''}
- $('#guns').innerHTML=GUNS.map(g=>{const c=favs.filter(p=>p.gun===g).sort((a,b)=>(b.d??-99)-(a.d??-99));return `<div class="gc panel" style="background:var(--bg)"><h3><span class="gun">${g}</span>${g}군 · 담은 학과 ${c.length}개</h3>${c.length?c.map(p=>`<label class="opt"><input type="radio" name="g${g}" value="${esc(p.key)}"${st.picks[g]===p.key?' checked':''}><span>${esc(p.univ)} ${esc(p.dept)}<small>${esc(p.track)} · 70%컷 ${f1(p.p70)} · ${dlab(p)}</small></span>${chip(p)}</label>`).join(''):'<p class="mute" style="font-size:15px">목록에서 ☆를 눌러 담으세요.</p>'}</div>`}).join('');
+ $('#guns').innerHTML=GUNS.map(g=>{const c=favs.filter(p=>p.gun===g).sort((a,b)=>(b.d??-99)-(a.d??-99));return `<div class="gc panel" style="background:var(--bg)"><h3><span class="gun">${g}</span>${g}군 · 담은 학과 ${c.length}개</h3>${c.length?c.map(p=>`<label class="opt"><input type="radio" name="g${g}" value="${esc(p.key)}"${st.picks[g]===p.key?' checked':''}><span>${esc(p.univ)} ${esc(p.dept)}<small>${esc(p.track)} · ${esc(DB.methods[mgOf(p)][2])} · 70%컷 ${f1(p.p70)} · ${dlab(p)}</small></span>${chip(p)}</label>`).join(''):'<p class="mute" style="font-size:15px">목록에서 ☆를 눌러 담으세요.</p>'}</div>`}).join('');
  const pk=GUNS.map(g=>byKey(st.picks[g]));
  $('#fin').innerHTML=pk.map((p,i)=>`<li><b>${GUNS[i]}군</b> ${p?`${esc(p.univ)} ${esc(p.dept)} ${chip(p)}`:'<span class="mute">선택 없음</span>'}</li>`).join('');
- const vs=pk.filter(Boolean).map(p=>p.v),safe=vs.filter(v=>v==='안정'||v==='적정').length,unk=vs.filter(v=>v==='확인 필요'||v==='입결 없음').length;
- $('#mix').textContent=!vs.length?'아직 고른 학과가 없습니다.':safe===0?'안정·적정 카드가 없습니다. 한 군은 합격 가능성이 높은 곳을 권합니다.':safe===vs.length&&vs.length===3?'세 곳 모두 안정·적정입니다. 한 군은 소신 지원을 검토해 볼 만합니다.':`안정·적정 ${safe}곳, 소신·상향 ${vs.length-safe-unk}곳${unk?`, 판정 없음 ${unk}곳`:''}의 조합입니다.`;
+ const vs=pk.filter(Boolean).map(p=>p.v),dn=vs.filter(v=>v==='하향').length,safe=vs.filter(v=>v==='안정'||v==='적정'||v==='하향').length,unk=vs.filter(v=>v==='확인 필요'||v==='입결 없음').length;
+ $('#mix').textContent=(dn?`고른 곳 가운데 ${dn}곳은 합격선이 성적보다 한참 낮은 ‘하향’입니다. `:'')+(!vs.length?'아직 고른 학과가 없습니다.':safe===0?'안정·적정 카드가 없습니다. 한 군은 합격 가능성이 높은 곳을 권합니다.':safe===vs.length&&vs.length===3?'세 곳 모두 안정·적정입니다. 한 군은 소신 지원을 검토해 볼 만합니다.':`안정·적정 ${safe}곳, 소신·상향 ${vs.length-safe-unk}곳${unk?`, 판정 없음 ${unk}곳`:''}의 조합입니다.`);
 }
 function summary(){const s=st.s,pk=GUNS.map(g=>byKey(st.picks[g]));
- return `[2027 정시 상담 요약]\n성적(백분위): 국어 ${s.k.pct}, 수학(${s.m.sub}) ${s.m.pct}, ${s.t1.sub} ${s.t1.pct}, ${s.t2.sub} ${s.t2.pct} · 평균 ${avg.toFixed(1)} · 영어 ${s.e}등급 · 한국사 ${s.h}등급\n`+pk.map((p,i)=>`${GUNS[i]}군: ${p?`${p.univ} ${p.dept} (${p.v}, 2026 70%컷 평균 ${f1(p.p70)}, ${p.how==='cv'||p.how==='gl'||p.how==='fx'?'환산점수 ':p.how==='pct'?'반영 영역 평균 ':''}차이 ${dlab(p)})`:'미정'}`).join('\n')+`\n메모: ${$('#memo').value||'-'}\n※ 어디가 2026 입결 기준 1차 판단(대학별 반영 영역 평균 또는 요강 환산식 비교, 등수 눈금 판정)`}
+ return `[2027 정시 상담 요약]\n성적(백분위): 국어 ${s.k.pct}, 수학(${s.m.sub}) ${s.m.pct}, ${s.t1.sub} ${s.t1.pct}, ${s.t2.sub} ${s.t2.pct} · 평균 ${avg.toFixed(1)} · 영어 ${s.e}등급 · 한국사 ${s.h}등급\n`+pk.map((p,i)=>`${GUNS[i]}군: ${p?`${p.univ} ${p.dept} (${p.v}, ${mgName(mgOf(p))}, ${p.yr||2026} 70%컷 평균 ${f1(p.p70)}, ${p.how==='cv'||p.how==='gl'||p.how==='fx'?'환산점수 ':p.how==='pct'?'반영 영역 평균 ':''}차이 ${dlab(p)})`:'미정'}`).join('\n')+`\n메모: ${$('#memo').value||'-'}\n※ 어디가 2023~2026 입결 기준 1차 판단(대학별 반영 영역 평균 또는 요강 환산식 비교, 등수 눈금 판정, 네 해 흐름 반영)`}
 const mark=()=>{for(const b of document.querySelectorAll('#pre button'))b.classList.toggle('on',b.dataset.p===st.pre)};
 function boot(){
  const regs=[...new Set(DB.list.map(p=>p.region))].filter(Boolean).sort((a,b)=>a.localeCompare(b,'ko'));
  $('#reg').innerHTML='<option value="">전체 지역</option><option value="@서울">서울</option><option value="@경기·인천">경기·인천</option><option value="@지방">지방 전체</option>'+regs.filter(r=>!['서울'].includes(r)).map(r=>`<option value="${esc(r)}">${esc(r)}</option>`).join('');
  for(const id of['q','reg','gun','trk','srt'])$('#'+id).value=st[id];$('#gen').checked=st.gen;$('#cvo').checked=!!st.cvOnly;$('#lvon').checked=!!st.lvOn;$('#nowm').checked=!!st.nowm;
- $('#loading').hidden=true;$('#app').hidden=false;mark();render();
+ $('#loading').hidden=true;$('#app').hidden=false;mark();render();loadHist();
 }
 $('#pre').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.pre=b.dataset.p;fill(PRESETS[b.dataset.p]);mark();rst();DB&&render()});
 $('#form').addEventListener('input',()=>{st.pre='';mark();DB&&render()});
@@ -480,13 +532,15 @@ $('#cvo').addEventListener('change',()=>{st.cvOnly=$('#cvo').checked;rst();rende
 $('#lvon').addEventListener('change',()=>{st.lvOn=$('#lvon').checked;rst();render()});
 $('#nowm').addEventListener('change',()=>{st.nowm=$('#nowm').checked;rst();render()});
 $('#tally').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.vf=st.vf===b.dataset.v?'':b.dataset.v;rst();render()});
+$('#mgs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.mg=st.mg===b.dataset.m?'':b.dataset.m;rst();render()});
 $('#more').addEventListener('click',()=>{lim+=100;render()});
 const toggle=r=>{const k=r.dataset.k;if(open.has(k)){open.delete(k);r.classList.remove('open')}else{open.add(k);r.classList.add('open');r.querySelector('.det').innerHTML=detHtml(byKey(k))}r.querySelector('.nm').setAttribute('aria-expanded',open.has(k))};
-$('#rows').addEventListener('click',e=>{const lb=e.target.closest('button[data-lv]');if(lb){const t=Number(lb.dataset.lv);if(lb.dataset.a==='more')lvN[t]=(lvN[t]||10)+30;else{lvUp.has(t)?lvUp.delete(t):lvUp.add(t)}render();return}
+$('#rows').addEventListener('click',e=>{const gb=e.target.closest('button[data-gm]');if(gb){const k=gb.dataset.gm;if(gb.dataset.a==='more')gmN[k]=(gmN[k]||(k.endsWith('#u')?20:8))+30;else{gmUp.has(k)?gmUp.delete(k):gmUp.add(k)}render();return}
+ const lb=e.target.closest('button[data-lv]');if(lb){const t=Number(lb.dataset.lv);if(lb.dataset.a==='more')lvN[t]=(lvN[t]||10)+30;else{lvUp.has(t)?lvUp.delete(t):lvUp.add(t)}render();return}
  const r=e.target.closest('.r');if(!r)return;if(e.target.closest('.star')){const k=r.dataset.k,i=st.fav.indexOf(k);i<0?st.fav.push(k):st.fav.splice(i,1);const b=e.target.closest('.star'),on=i<0;b.classList.toggle('on',on);b.textContent=on?'★':'☆';b.setAttribute('aria-pressed',on);renderGuns();save();return}if(e.target.closest('.nm'))toggle(r)});
 $('#rows').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('nm')){e.preventDefault();toggle(e.target.closest('.r'))}});
 $('#guns').addEventListener('change',e=>{st.picks[e.target.name.slice(1)]=e.target.value;renderGuns();save()});
 $('#memo').addEventListener('input',save);
 $('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(summary());$('#cmsg').textContent='복사했습니다.'}catch(err){$('#cmsg').textContent='복사가 막혀 있습니다. 메모 칸 내용을 직접 복사해 주세요.'}});
-loadDB((g,t)=>{$('#bar').style.width=t?Math.min(100,g/t*100)+'%':'60%';$('#loading').firstChild.textContent=`입결 자료를 불러오는 중 (${Math.round(g/1024)}KB${t?' / '+Math.round(t/1024)+'KB':''})`}).then(()=>{if(!st.fav.length){judge(st.s);TY=sType(st.s);LV=myLevel(TY?p=>!mis(p,TY):null);const pick=g=>[['적정',1.5],['안정',4.5]].map(([v,t])=>DB.list.filter(p=>p.gun===g&&p.isGen&&!p.med&&p.v===v&&p.track!=='예체능'&&p.lv<=LV+DOWN&&p.lv>=LV-UP).sort((a,b)=>mis(a,TY)-mis(b,TY)||a.lv-b.lv||a.ord-b.ord||Math.abs(a.d-t)-Math.abs(b.d-t))[0]).filter(Boolean).map(p=>p.key);st.fav=[...pick('가'),...pick('나'),...pick('다')]}boot()}).catch(err=>{$('#loading').textContent='입결 자료를 불러오지 못했습니다. 새로고침해 주세요. ('+err.message+')'});
+loadDB((g,t)=>{$('#bar').style.width=t?Math.min(100,g/t*100)+'%':'60%';$('#loading').firstChild.textContent=`입결 자료를 불러오는 중 (${Math.round(g/1024)}KB${t?' / '+Math.round(t/1024)+'KB':''})`}).then(()=>{if(!st.fav.length){judge(st.s);TY=sType(st.s);LV=myLevel(TY?p=>!mis(p,TY):null);const pick=g=>[['적정',1.5],['안정',4.5]].map(([v,t])=>DB.list.filter(p=>p.gun===g&&p.isGen&&!p.med&&p.v===v&&p.track!=='예체능'&&p.lv<=lvMax()&&p.lv>=LV-UP).sort((a,b)=>mis(a,TY)-mis(b,TY)||a.lv-b.lv||a.ord-b.ord||Math.abs(a.d-t)-Math.abs(b.d-t))[0]).filter(Boolean).map(p=>p.key);st.fav=[...pick('가'),...pick('나'),...pick('다')]}boot()}).catch(err=>{$('#loading').textContent='입결 자료를 불러오지 못했습니다. 새로고침해 주세요. ('+err.message+')'});
 }</script></body></html>
