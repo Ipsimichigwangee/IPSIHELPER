@@ -125,7 +125,7 @@ const SCI=['물리학Ⅰ','화학Ⅰ','생명과학Ⅰ','지구과학Ⅰ','물�
 const SOC=['생활과 윤리','윤리와 사상','한국지리','세계지리','동아시아사','세계사','경제','정치와 법','사회·문화'];
 const SUBS={k:['화법과 작문','언어와 매체'],m:['확률과 통계','미적분','기하']};
 const PRESETS={
-A:{label:'예시 A · 인문 상위',k:{sub:'언어와 매체',std:129,pct:96,gr:1},m:{sub:'확률과 통계',std:127,pct:95,gr:2},e:2,h:2,t1:{sub:'사회·문화',std:67,pct:96,gr:1},t2:{sub:'생활과 윤리',std:65,pct:92,gr:2}},
+A:{label:'예시 A · 인문 상위',k:{sub:'언어와 매체',std:130,pct:96,gr:1},m:{sub:'확률과 통계',std:127,pct:95,gr:1},e:2,h:2,t1:{sub:'사회·문화',std:65,pct:96,gr:1},t2:{sub:'생활과 윤리',std:63,pct:92,gr:1}},
 B:{label:'예시 B · 자연 중상위',k:{sub:'언어와 매체',std:120,pct:82,gr:3},m:{sub:'미적분',std:122,pct:86,gr:3},e:3,h:3,t1:{sub:'물리학Ⅰ',std:61,pct:80,gr:3},t2:{sub:'화학Ⅰ',std:63,pct:84,gr:3}},
 C:{label:'예시 C · 중위권',k:{sub:'화법과 작문',std:112,pct:68,gr:4},m:{sub:'확률과 통계',std:112,pct:62,gr:4},e:4,h:4,t1:{sub:'생활과 윤리',std:56,pct:70,gr:4},t2:{sub:'한국지리',std:57,pct:66,gr:4}}};
 const tamOpts='<optgroup label="사회탐구">'+SOC.map(x=>`<option>${x}</option>`).join('')+'</optgroup><optgroup label="과학탐구">'+SCI.map(x=>`<option>${x}</option>`).join('')+'</optgroup>';
@@ -219,8 +219,25 @@ function glScore(s,p){const nat=p.track==='자연',mb=nat&&/미적분|기하/.te
 // 명세: E 영어 등급 점수, T 탐구 과목 수, req 필수 영역, pick 고르는 영역(높은 순), rw 순위별 비율, mul·add 배율·기본점수,
 //       HA 한국사 가산, mb·sb 수학·과탐 가산, flat 과탐 2과목 가산, cap 만점 상한, dsc 학과별 수능 비율, base·div 판정용 눈금.
 const FXA={k:'국어',m:'수학',e:'영어',t:'탐구',u:'탐구 둘째 과목',h:'한국사'};
-// 영어는 절대평가라 해마다 등급 받기 쉬운 정도가 다르다. 2026 수능 1등급 3.11%(평가원 채점 결과), 2027 수능은 입시업체 가채점 추정 8% 안팎. 성적 발표(12월 11일) 뒤 확정 분포로 바꿀 것.
-const ENG_NOTE=' 영어는 절대평가라 시험이 쉬우면 높은 등급이 늘어 대학 컷도 함께 오릅니다. 올해 영어는 작년보다 쉬웠다는 평가(1등급이 작년 3.11%, 올해는 입시업체 가채점 추정으로 8% 안팎)여서, 영어 점수가 들어간 이 판정은 실제보다 후하게 나올 수 있습니다. 경계에 걸린 판정은 한 단계 낮춰 보세요.';
+// 영어는 절대평가라 해마다 등급 받기 쉬운 정도가 다르다. 1등급 비율이 2026 수능 3.11%, 2027 수능 9.76%(둘 다 평가원 채점 결과).
+// 올해 등급을 그대로 작년 컷과 견주면 후하게 나오므로, 영어 점수가 들어가는 환산식에서는 올해 등급을 '작년(2026) 난이도의 등급'으로 옮겨 계산한다.
+// ENG_CUM: 등급별 누적 비율(%). 2026은 평가원 채점 결과. 2027은 1~3등급(9.76·20.60·27.51%)이 평가원 채점 결과이고, 4등급 아래는 공식 표를 넣기 전이라
+//          작년 4~9등급 비율을 같은 비례로 줄인 추정값이다. 공식 표를 받으면 이 줄의 2027 값만 바꾸면 된다.
+// 같은 등급 안에서도 성적이 높은 학생일수록 영어 등수가 앞쪽이다. 작년 70%컷 합격자 3,800여 명의 영어 등급을 평균 백분위별로 보면
+// '영어의 전국 위치(z)가 평균 mu(평균 백분위), 표준편차 0.6인 정규분포'로 잘 맞는다(ENG_MU·ENG_SD). 이 분포에서 올해 g등급 구간이 작년 각 등급 구간과 겹치는 비율을 낸다.
+const ENG_CUM={2026:[3.11,17.46,43.76,68.29,81.57,89.59,95.23,98.88,100],2027:[9.76,30.36,57.87,76.25,86.2,92.21,96.43,99.16,100]};
+const ENG_SD=0.6,ENG_MU=[[0,-0.36],[30.9,-0.36],[48.4,-0.03],[54.5,-0.03],[58.9,0.11],[62.4,0.19],[65.3,0.27],[67.9,0.27],[70.6,0.39],[73,0.43],[75.5,0.46],[77.4,0.65],[79.3,0.71],[82.7,0.71],[84.6,0.82],[86.6,0.91],[89,1.09],[91.4,1.15],[93.9,1.33],[96.9,1.44],[100,1.55]];
+const Phi=z=>{const t=1/(1+0.3275911*Math.abs(z)/Math.SQRT2),e=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-z*z/2);return z>=0?(1+e)/2:(1-e)/2};
+const ENG_Z={};for(const y in ENG_CUM)ENG_Z[y]=ENG_CUM[y].map(c=>c>=100?-9:invN(1-c/100)); // 등급별 아래 경계의 z
+// engW(g,a): 평균 백분위가 a인 학생의 올해 g등급이 작년 난이도라면 몇 등급이었을지 [[작년 등급, 비율],…] (좋은 등급부터).
+// 그 성적대에서 거의 나오지 않는 등급(10만 명에 1명꼴 아래)은 계산이 불안정하므로, 그 학생의 평균에 가까운 쪽 등급 하나로 본다.
+function engW(g,a){g=g>=1&&g<=9?Math.round(g):9;const Z7=ENG_Z[2027],Z6=ENG_Z[2026],lo=Z7[g-1],hi=g>1?Z7[g-2]:9,mu=ipl(ENG_MU,Math.max(0,Math.min(100,a))),C=z=>Phi((z-mu)/ENG_SD),tot=C(hi)-C(lo),w=[];
+ for(let j=1;j<=9;j++){const l=Math.max(lo,Z6[j-1]),h=Math.min(hi,j>1?Z6[j-2]:9);if(h>l+1e-9)w.push([j,(C(h)-C(l))/tot])}
+ return tot>1e-5?w:[[w[mu>hi?0:w.length-1][0],1]]}
+// 올해 g등급인 학생의 점수를 작년 영어 난이도로 옮긴 기대값: 작년 등급 j마다 f(j)를 계산해 비율대로 평균한다. 계산할 수 없는 등급(null)은 빼고 평균한다.
+function engAvg(g,a,f){let t=0,w=0;for(const [j,x] of engW(g,a)){const v=f(j);if(v==null)continue;t+=x*v;w+=x}return w?t/w:null}
+const engTxt=(g,a)=>`평균 백분위 ${r1(a)}인 학생의 올해 영어 ${g}등급은 작년 난이도라면 `+engW(g,a).filter(x=>x[1]>=0.005).map(([j,x])=>`${j}등급 ${Math.round(x*100)}%`).join(' · ');
+const engNote=(g,a,by)=>' 영어는 절대평가라 시험이 쉬우면 높은 등급이 늘어 대학 컷도 함께 오릅니다. '+(by===2026?`올해 영어는 작년보다 쉬워(1등급 비율 작년 3.11% → 올해 9.76%, 평가원 채점 결과) 같은 등급이라도 전국 등수는 작년보다 낮습니다. 그래서 영어 점수는 올해 등급을 작년 난이도의 등급으로 옮겨 넣었습니다(${engTxt(g,a)}. 이 비율은 작년 합격자의 영어 등급이 성적대별로 나뉜 모양에 맞춘 것입니다${g>=4?'. 올해 4등급 아래의 전국 비율은 공식 표를 넣기 전이라 추정값입니다':''}).`:`이 모집단위는 ${by}학년도 컷과 견주는데, 그해 영어 등급 분포를 넣지 못해 영어 점수를 옮기지 않았습니다. 올해 영어는 쉬웠으므로(1등급 9.76%) 판정이 실제보다 후하게 나올 수 있습니다. 경계에 걸린 판정은 한 단계 낮춰 보세요.`);
 const fx2=v=>String(Math.round(v*100)/100);
 const fxL=x=>Array.isArray(x[0])?x:[x];
 const fxOn=(c,p)=>c==='a'||(c==='n'?p.track==='자연'||p.track==='의약학':new RegExp(c).test(p.dept||''));
@@ -252,8 +269,8 @@ function fxDesc(sp){const two=(sp.pick||[]).some(x=>x[0].includes('u')),nm=a=>a=
 function judgeAll(s){const a=myAvg(s),k=s.k.pct,m=s.m.pct,A=s.t1.pct,B=s.t2.pct,T=(A+B)/2,t=Math.max(A,B);
  for(const p of DB.list){p.how='';p.myA=p.cut=p.cut0=p.raw=p.d=p.g=p.gl=p.fx=null;p.eWarn=p.lo=false;p.by=p.ay||2026;
   if(p.p70==null){p.v='입결 없음';continue}
-  if(p.cmp==='gl'&&p.x70!=null){const g=glScore(s,p);p.gl=g;p.how='gl';p.myA=g.tot;p.cut=p.x70;p.raw=r1(g.tot-p.x70);p.d=rankD(g.tot/10,p.x70/10);p.g=p.d;p.v=verdict(p.d);low(p);continue}
-  if(p.cmp&&p.cmp[0]==='f'&&p.cmp[1]===':'&&p.x70!=null&&DB.fx&&DB.fx[p.cmp.slice(2)]){const sp=DB.fx[p.cmp.slice(2)],g=fxScore(sp,s,p);if(g){p.fx=g;p.sp=sp;p.how='fx';p.myA=g.tot;p.cut=p.x70;p.raw=r1(g.tot-p.x70);p.d=rankD(fxNorm(sp,g.tot,p),fxNorm(sp,p.x70,p));p.g=p.d;p.v=verdict(p.d);low(p);continue}}
+  if(p.cmp==='gl'&&p.x70!=null){const g=glScore(s,p);g.tot6=p.by===2026?Math.round(engAvg(s.e,a,j=>glScore({...s,e:j},p).tot)*100)/100:g.tot;p.gl=g;p.how='gl';p.myA=g.tot6;p.cut=p.x70;p.raw=r1(g.tot6-p.x70);p.d=rankD(g.tot6/10,p.x70/10);p.g=p.d;p.v=verdict(p.d);low(p);continue}
+  if(p.cmp&&p.cmp[0]==='f'&&p.cmp[1]===':'&&p.x70!=null&&DB.fx&&DB.fx[p.cmp.slice(2)]){const sp=DB.fx[p.cmp.slice(2)],g=fxScore(sp,s,p);if(g){const t6=p.by===2026?engAvg(s.e,a,j=>{const x=fxScore(sp,{...s,e:j},p);return x&&x.tot}):null;g.tot6=t6==null?g.tot:Math.round(t6*100)/100;g.eskip=p.by===2026&&engW(s.e,a).some(x=>sp.E[x[0]-1]==null);p.fx=g;p.sp=sp;p.how='fx';p.myA=g.tot6;p.cut=p.x70;p.raw=r1(g.tot6-p.x70);p.d=rankD(fxNorm(sp,g.tot6,p),fxNorm(sp,p.x70,p));p.g=p.d;p.v=verdict(p.d);low(p);continue}}
   const f=PM[p.cmp];if(!f){p.how='X';p.v='확인 필요';continue}
   // 네 해 반영(adj): 작년 한 해 컷은 반짝 내려가거나 올라간 학과에서 크게 틀린다. 2023~2026 네 해 컷을 대학별 연도 눈금에 맞춰 가중평균한 값 쪽으로
    // 작년 컷을 옮긴 만큼이 programs.json 의 adj 다(등수 눈금 ±4.5 이내, 반 점 미만은 0). yr 은 평균 70%컷의 기준 연도(2026 자료가 없을 때만 값이 있음).
@@ -320,13 +337,18 @@ S057:{n:'성균관대',src:'2027 성균관대 정시요강 25~26쪽',fit:true,f(
 };
 const HY_C={n:7.251,b:6.921,h:7.297},SK_C={가:7.103,나:9.995,다:6.972};
 // 등수(누적 백분위) 기준 판정. 2026 컷과 학생 점수를 각 해의 표준점수-백분위 대응표로 '전국 상위 몇 %'로 바꿔 비교한다.
-// 대응표: 등급 구분 표준점수(1~8등급 경계 = 백분위 96·89·77·60·40·23·11·4)와 최고점 사이를 직선으로 이음.
-// 2026: 평가원 채점결과 확정값. 백분위 99·99.5 지점(국어 141·142.5, 수학 135·136.5)은 '화법과 작문 만점 142점이 백분위 99, 확률과 통계 만점 137점이 백분위 100'에 맞춘 추정.
-// 2027: EBSi 가채점 예상(1~3등급)과 최고점 추정, 4등급 이하는 2026 값 사용. 12월 11일 성적 발표 후 교체 필요.
+// 대응표: 표준점수와 백분위가 만나는 점을 넣고 사이는 직선으로 잇는다.
+// 2026: 평가원이 공개한 표준점수 도수분포에서 점수마다 백분위((그 점수 미만 + 동점자의 절반) ÷ 응시자)를 내고, 직선으로 이어도 0.12점 안으로 맞는 점만 남겼다(백분위 1 아래는 생략).
+// 2027: 평가원 채점 결과(2026-12-10 발표). 최고점 139·139(만점자 208명·605명)와 1~3등급 구분 점수(국어 130·125·118, 수학 127·123·118), 등급별 누적 비율(국어 4.75·11.63·23.07%, 수학 5.49·11.80·24.81%)이 공식 값이다.
+//       구분 점수의 백분위는 누적 비율에 동점자 절반(추정)을 더해 잡았고, 1등급 안쪽(백분위 97~99.8)은 2026 모양을 구간에 맞춰 옮긴 추정, 백분위 60 아래는 2026 구분 점수를 그대로 둔 추정이다.
+//       도수분포와 등급 구분 표준점수 표를 받으면 2026처럼 정확한 값으로 바꿀 것. 판정은 입력한 백분위가 기준이라 이 표가 주는 영향은 백분위 ±0.5 안이다.
 const SCALE={
- 2026:{k:[[0,45],[4,66],[11,73],[23,83],[40,94],[60,107],[77,117],[89,126],[96,133],[99,141],[99.5,142.5],[100,147]],m:[[0,50],[4,71],[11,74],[23,79],[40,92],[60,111],[77,119],[89,124],[96,128],[99,135],[99.5,136.5],[100,139]]},
- 2027:{k:[[0,45],[4,66],[11,73],[23,83],[40,94],[60,107],[77,117],[89,124],[96,129],[100,139]],m:[[0,50],[4,71],[11,74],[23,79],[40,92],[60,111],[77,118],[89,123],[96,128],[100,140]]}};
-const SCALE_NOTE='2027 표준점수-백분위 대응은 가채점 기반 추정치이며 12월 11일 성적 발표 후 확정값으로 바꿉니다.';
+ 2026:{k:[[0,46],[1.09,62],[1.41,63],[2.02,64],[4.42,67],[13.27,75],[20.81,81],[26.18,85],[36.47,92],[47.41,99],[68.94,112],[76.92,117],[82.93,121],[88.13,125],[91.44,128],[93.33,130],[95.69,133],[96.94,135],[97.48,136],[98.37,138],[98.74,139],[99.03,140],[99.28,141],[99.65,143],[99.89,145],[99.97,147],[100,147]],m:[[0,60],[1.68,68],[3.34,70],[4.83,71],[6.79,72],[8.17,73],[15.45,75],[16.96,76],[21.81,78],[26.85,81],[27.93,82],[31.02,84],[32.03,85],[34.82,87],[35.84,88],[38.35,90],[41.55,93],[42.4,94],[44.49,96],[45.23,97],[47.19,99],[48.83,101],[51,103],[51.76,104],[54.2,106],[54.92,107],[57.85,109],[58.62,110],[62.14,112],[63.19,113],[65.4,114],[69.04,116],[81.25,121],[84.35,122],[88.48,124],[91.25,125],[92.39,126],[95.8,128],[96.24,129],[98.28,131],[98.39,132],[99.39,134],[99.42,135],[99.83,137],[99.92,139],[100,139]]},
+ 2027:{k:[[0,45],[4,66],[11,73],[23,83],[40,94],[60,107],[77.7,118],[89.1,125],[95.8,130],[97,131.3],[98,132.6],[99,134.4],[99.5,135.8],[99.8,137.2],[99.98,139],[100,139]],m:[[0,50],[4,71],[11,74],[23,79],[40,92],[60,111],[76.5,118],[89.2,123],[95,127],[97,129.5],[98,130.6],[99,133],[99.5,135.4],[99.8,136.7],[99.94,139],[100,139]]}};
+// R26: 2026 수능에서 '성적표의 백분위(정수)가 q인 학생들의 평균 표준점수'(같은 도수분포에서 계산). 어디가의 70%컷 학생 성적은 정수 백분위라,
+//      그 학생의 표준점수를 되살릴 때(calib)는 곡선보다 이 표가 정확하다(곡선을 정수 백분위에서 읽으면 0.3~0.6점 낮게 나오는 구간이 있다). 백분위 60 아래는 성기게 넣었다.
+const R26={k:[[0,60.77],[4,66.5],[14,76],[20,80],[23,83],[31,88],[36,92],[59,106],[61,107],[62,108],[64,109],[66,110],[67,111],[69,112],[71,113],[72,114],[74,115],[75,116],[77,117],[78,118],[80,119],[81,120],[83,121],[84,122],[86,123],[87,124],[88,125],[89,126],[90,127],[91,128],[92,129],[93,130],[94,131],[95,132],[96,133.46],[97,135.5],[98,137.54],[99,140.3],[100,144.34]],m:[[0,65.58],[3,69.48],[8,73],[22,78],[35,87],[42,93.37],[43,95],[56,108],[60,111],[62,112],[63,113],[65,114],[67,115],[69,116],[72,117],[74,118],[76,119],[79,120],[81,121],[84,122],[86,123],[88,124],[91,125],[92,126],[94,127],[96,128.05],[97,130],[98,131.03],[99,133.06],[100,136.88]]};
+const SCALE_NOTE='2027 표준점수-백분위 대응은 평가원 채점 결과(최고점과 1~3등급 구분 점수)를 넣었고, 4등급 아래는 공식 표를 넣기 전이라 추정값입니다. 판정은 입력한 백분위가 기준이라 이 표의 영향은 작습니다.';
 const ipl=(T,q)=>{for(let i=1;i<T.length;i++)if(q<=T[i][0]){const[a,b]=T[i-1],[c,d]=T[i];return b+(d-b)*(q-a)/(c-a)}return T[T.length-1][1]};
 function vStu(q,yr,p,e){const nat=p.track==='자연'||p.track==='의약학',ts=nat?'물리학Ⅰ':'사회·문화',S=SCALE[yr];
  const tt={sub:ts,std:tvs(q),pct:q};
@@ -336,7 +358,8 @@ function toPct(F,x,yr,p,e){let lo=0.5,hi=100;const tl=vTot(F,lo,yr,p,e),th=vTot(
  if(x>=th){const s=th-vTot(F,99,yr,p,e);return Math.min(100,100+(x-th)/(s||1))}if(x<=tl)return lo;
  for(let i=0;i<40;i++){const md=(lo+hi)/2;if(vTot(F,md,yr,p,e)<x)lo=md;else hi=md}return (lo+hi)/2}
 // 학생 점수를 '작년(2026) 난이도'로 옮긴다. 기준은 입력한 백분위(등수)이고, 표준점수는 같은 백분위 안에서의 위치(±0.5)만 정한다.
-// 이렇게 하면 올해 표준점수 대응표(추정치)가 조금 틀려도, 또 입력한 표준점수와 백분위가 서로 어긋나도 판정이 등수에서 벗어나지 않는다.
+// 이렇게 하면 올해 표준점수 대응표(일부는 추정치)가 조금 틀려도, 또 입력한 표준점수와 백분위가 서로 어긋나도 판정이 등수에서 벗어나지 않는다.
+// 영어는 convAll 에서 따로 옮긴다(engAvg).
 const ipv=(T,x)=>{if(x<=T[0][1])return T[0][0];for(let i=1;i<T.length;i++)if(x<=T[i][1]){const[a,b]=T[i-1],[c,d]=T[i];return d===b?c:a+(c-a)*(x-b)/(d-b)}return 100};
 const qPos=(T,o)=>Math.min(100,Math.max(o.pct-0.5,Math.min(o.pct+0.5,ipv(T,o.std))));
 function to26(s){const tt=x=>({sub:x.sub,pct:x.pct,std:tvs(x.pct)});
@@ -349,23 +372,24 @@ const sum=P=>P.reduce((a,b)=>a+b[1],0);
 const isNat=p=>p.track==='자연'||p.track==='의약학';
 const cvOK=p=>!!FORM[p.gid]&&p.x70!=null&&p.isGen&&!(p.gid==='S039'&&/사이버국방/.test(p.dept))&&!(p.gid==='S062'&&/의예/.test(p.dept))&&!(p.gid==='S057'&&/교육/.test(p.dept));
 // 환산식 보정. 어디가의 70%컷 학생(국어·수학·평균 백분위, 영어 등급)을 같은 방법으로 작년 난이도 점수로 만들어 환산해 보면
-// 실제 환산 70%컷과 1~2% 어긋난다(탐구 변환표준점수 추정, 표준점수 대응표의 직선 보간 때문). 상위권 대학은 1%가 등수로는 큰 차이라
+// 실제 환산 70%컷과 1~2% 어긋난다(탐구 변환표준점수 추정, 컷 학생의 백분위가 정수로만 공개되는 점 때문). 상위권 대학은 1%가 등수로는 큰 차이라
 // 대학·계열별 중앙값으로 그 어긋남을 없앤다. 값은 자료에서 매번 다시 계산하므로 표나 산식을 바꾸면 따라 바뀐다.
 let CAL=null;
 const calKey=p=>p.gid+(isNat(p)?'n':'h')+(p.gid==='S057'?p.gun:'');
 function calib(){CAL={};const G={},U={},med=a=>{a.sort((x,y)=>x-y);const n=a.length;return n%2?a[(n-1)/2]:(a[n/2-1]+a[n/2])/2};
  for(const p of DB.list){if(!cvOK(p)||p.k70==null||p.m70==null||p.p70==null||p.track==='예체능')continue;
   const nat=isNat(p),t=Math.max(1,Math.min(100,3*p.p70-p.k70-p.m70)),tt=sub=>({sub,pct:t,std:tvs(t)});
-  const s={k:{sub:'언어와 매체',pct:p.k70,std:ipl(SCALE[2026].k,Math.min(p.k70,99.75))},m:{sub:nat?'미적분':'확률과 통계',pct:p.m70,std:ipl(SCALE[2026].m,Math.min(p.m70,99.75))},t1:tt(nat?'물리학Ⅰ':'사회·문화'),t2:tt(nat?'지구과학Ⅰ':'생활과 윤리'),e:p.e70?Math.round(p.e70):2,h:2};
+  const s={k:{sub:'언어와 매체',pct:p.k70,std:ipl(R26.k,p.k70)},m:{sub:nat?'미적분':'확률과 통계',pct:p.m70,std:ipl(R26.m,p.m70)},t1:tt(nat?'물리학Ⅰ':'사회·문화'),t2:tt(nat?'지구과학Ⅰ':'생활과 윤리'),e:p.e70?Math.round(p.e70):2,h:2};
   const r=FORM[p.gid].f(s,p);if(!r)continue;const R=sum(r)/p.x70;if(!(R>0.9&&R<1.1))continue;(G[calKey(p)]=G[calKey(p)]||[]).push(R);(U[p.gid]=U[p.gid]||[]).push(R)}
  for(const k in G)if(G[k].length>=3)CAL[k]=med(G[k]);for(const g in U)CAL[g]=U[g].length>=3?med(U[g]):1}
 const calOf=p=>{if(!CAL)calib();return CAL[calKey(p)]??CAL[p.gid]??1};
-function convAll(s){const s6=to26(s);for(const p of DB.list){p.cv=null;if(!cvOK(p))continue;const F=FORM[p.gid],parts=F.f(s,p);if(!parts)continue;
- const cal=calOf(p),tot=Math.round(sum(parts)*100)/100,tot6=Math.round(sum(F.f(s6,p))/cal*100)/100,e=p.e70?Math.round(p.e70):2;
+function convAll(s){const s6=to26(s),a=myAvg(s);for(const p of DB.list){p.cv=null;if(!cvOK(p))continue;const F=FORM[p.gid],parts=F.f(s,p);if(!parts)continue;
+ // 작년 난이도로 옮긴 점수(s6)에 영어도 작년 난이도의 등급으로 옮겨 넣는다. de 는 영어를 옮겨서 달라진 점수.
+ const cal=calOf(p),tot=Math.round(sum(parts)*100)/100,raw6=sum(F.f(s6,p)),adj6=engAvg(s.e,a,j=>sum(F.f({...s6,e:j},p))),tot6=Math.round(adj6/cal*100)/100,e=p.e70?Math.round(p.e70):2;
  if(p.qc===undefined)p.qc=toPct(F,p.x70*cal,2026,p,e);if(p.qc==null)continue;
  const qs=toPct(F,tot6*cal,2026,p,e);const rs=Math.max(0.01,100-qs),rc=Math.max(0.01,100-p.qc),rr=rs/rc;
  const th=safeTh(rc),d=r1(Math.max(-10,Math.min(10,rr<=1?3*(1-rr)/(1-th):-12*(rr-1))));
- p.cv={fit:!!F.fit,cal,tot,tot6,parts,rs:Math.round(rs*100)/100,rc:Math.round(rc*100)/100,rr,d,near:rr>0.9&&rr<1.12,th,v:rr<=th?'안정':rr<=RTH.적정?'적정':rr<=RTH.소신?'소신':'상향',src:F.src,pv:p.v,pd:p.d,pmy:p.myA,pcut:p.cut};
+ p.cv={fit:!!F.fit,cal,tot,tot6,de:Math.round((adj6-raw6)/cal*100)/100,parts,rs:Math.round(rs*100)/100,rc:Math.round(rc*100)/100,rr,d,near:rr>0.9&&rr<1.12,th,v:rr<=th?'안정':rr<=RTH.적정?'적정':rr<=RTH.소신?'소신':'상향',src:F.src,pv:p.v,pd:p.d,pmy:p.myA,pcut:p.cut};
  // 환산식이 있는 대학은 환산(등수) 판정을 대표 판정으로 쓴다. 백분위 평균 비교는 참고로 남긴다(cv.pv).
  p.how='cv';p.by=2026;p.v=p.cv.v;p.d=d;p.g=rankD(qs,p.qc);low(p);p.cv.v=p.v;p.myA=tot6;p.cut=p.x70;p.raw=r1(tot6-p.x70);p.eWarn=false}}
 // 의·치·약·한·수 보정. 이 계열의 70%컷 합격자는 수학 쪽으로 치우친 경우가 많아, 환산식으로 잰 실제 컷 위치가 평균 백분위보다 높다.
@@ -392,7 +416,7 @@ const ie=x=>/[2459]$/.test(String(x))?'예요':'이에요'; // 숫자 뒤 말끝
 const where=p=>`${esc(p.region)} · ${esc(p.track)} · ${p.ay?p.ay+'학년도':'작년'} 모집 ${p.seats??'–'}명`;
 // 추천 칸에 붙이는 설명: 무엇과 무엇을 견줬는지 숫자로 보여 준다.
 const why=p=>say(p)+' '+(p.cv?`작년 합격선은 전국 상위 ${p.cv.rc}%, 내 점수는 상위 ${p.cv.rs}% 위치예요.${p.cv.near?' <b style="color:#b45309">합격선 근처라 결과가 달라질 수 있어요.</b>':''}`
-  :p.how==='gl'||p.how==='fx'?`이 대학 계산식으로 내 점수는 ${p.myA}점, 합격선은 ${p.x70}점이에요.${p.fx&&p.fx.eng?' 영어 점수가 들어간 계산인데, 올해 영어가 작년보다 쉬워서 합격선이 조금 오를 수 있어요.':''}`
+  :p.how==='gl'||p.how==='fx'?`이 대학 계산식으로 내 점수는 ${p.myA}점, 합격선은 ${p.x70}점이에요.${(p.fx||p.gl).tot6!==(p.fx||p.gl).tot?' 올해 영어가 작년보다 쉬웠던 만큼, 영어 점수는 작년 기준으로 낮춰서 계산했어요.':p.fx&&p.fx.eng&&p.by!==2026?' 영어 점수가 들어간 계산인데, 올해 영어가 쉬워서 합격선이 조금 오를 수 있어요.':''}`
   :`${p.cmp==='a2'?'내 국·수·탐 평균':'이 대학이 보는 영역('+esc(pmNote(p.cmp))+')으로 낸 내 평균'}은 ${p.myA}, 합격선은 ${f1(p.cut)}${p.adj?'(네 해 흐름 반영)이에요':ie(f1(p.cut))}.`)
   +(p.by!==2026?` 2026학년도 자료가 없어 ${p.by}학년도 합격선으로 봤어요.`:'');
 const box=(v,p,none)=>p?`<div class="o" style="border-color:${col(v)}"><span class="vb" style="color:${col(v)}">${v}</span><span class="un">${esc(p.univ)}<br>${esc(p.dept)}</span><small>${where(p)}${p.wm?' · 여자대학':''}</small><p>${why(p)}</p></div>`:`<div class="o none" style="border-color:${col(v)}"><span class="vb" style="color:${col(v)}">${v}</span>${none}</div>`;
