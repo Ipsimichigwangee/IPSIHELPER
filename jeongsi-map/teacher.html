@@ -285,6 +285,91 @@ dialog#cs-hist table{min-width:900px}
 .cs-agency-tools{display:flex;gap:10px;align-items:center;margin:8px 0}
 .cs-agency-tools input{width:260px;min-height:36px;margin:0}
 
+/* ---------- ⑥ 정시 상담카드 ---------- */
+#cs-panel .cd-stu{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:#fff}
+#cs-panel .cd-title{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:10px}
+#cs-panel .cd-title h3{margin:0;font-size:19px}
+#cs-panel .cd-who b{font-size:17px;margin-right:8px}#cs-panel .cd-who span{color:var(--muted);font-size:13px}
+#cs-panel .cd-date{margin-left:auto;font-size:12.5px;color:var(--muted);white-space:pre}
+#cs-panel .cd-date .line{display:inline-block;width:90px;border-bottom:1px solid #9aa4ad;vertical-align:-2px}
+#cs-panel .cd-stuGrid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:14px;align-items:start}
+#cs-panel .cd-tbl{border-collapse:collapse;width:100%;font-size:12.5px;min-width:0}
+#cs-panel .cd-tbl th,#cs-panel .cd-tbl td{border:1px solid #d9dfe5;padding:4px 7px;text-align:left;vertical-align:top;line-height:1.45;white-space:normal}
+#cs-panel .cd-tbl th{background:#f1f4f7;font-weight:700;white-space:nowrap;width:1%}
+#cs-panel .cd-unit .cd-tbl:not(.hist){table-layout:fixed}#cs-panel .cd-unit .cd-tbl:not(.hist) th{width:66px;white-space:normal}#cs-panel .cd-unit .cd-tbl:not(.hist) td{overflow-wrap:anywhere;word-break:break-all;white-space:normal}
+#cs-panel .cd-tbl.score th,#cs-panel .cd-tbl.hist th{width:auto;text-align:center}
+#cs-panel .cd-tbl td.num{text-align:right;font-variant-numeric:tabular-nums}
+#cs-panel .cd-tbl.hist td{white-space:nowrap}
+#cs-panel .cd-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0}
+#cs-panel .cd-kpis.stu{grid-template-columns:1fr;margin:0}
+#cs-panel .cd-kpi{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:#fafbfd}
+#cs-panel .cd-kpi small{display:block;color:var(--muted);font-size:11.5px}#cs-panel .cd-kpi b{font-size:17px}#cs-panel .cd-kpi span{display:block;font-size:11px;color:var(--muted);margin-top:2px}
+#cs-panel .cd-tools-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}
+#cs-panel .cd-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}
+#cs-panel .cd-col{border:1px solid var(--line);border-radius:12px;padding:10px;background:#fafbfd;min-width:0}
+#cs-panel .cd-colhead{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+#cs-panel .cd-colhead h4{margin:0;font-size:16px;color:var(--cs-accent)}
+#cs-panel .cd-search{position:relative;margin-bottom:8px}
+#cs-panel .cd-search input{width:100%;box-sizing:border-box;padding:8px 10px;border:1px solid #b9cbd1;border-radius:8px;font-size:13px}
+#cs-panel .cd-list{display:flex;flex-direction:column;gap:3px;max-height:260px;overflow:auto;border:1px solid var(--line);border-radius:8px;background:#fff;padding:4px;margin-top:4px}
+#cs-panel .cd-list button{text-align:left;background:#fff;border:1px solid transparent;border-radius:6px;padding:5px 8px;font-size:12.5px;line-height:1.4;cursor:pointer}
+#cs-panel .cd-list button:hover{background:#eef5f3;border-color:#b9cbd1}#cs-panel .cd-list button.on{background:#e3f1ec;border-color:var(--cs-accent)}
+#cs-panel .cd-empty{color:var(--muted);font-size:13px;padding:14px 6px;text-align:center}
+#cs-panel .cd-unit{border:1px solid var(--line);border-radius:10px;background:#fff;padding:10px;margin-top:8px;min-width:0;overflow-wrap:anywhere}
+#cs-panel .cd-unit.first{border-color:var(--cs-accent);box-shadow:0 0 0 1px var(--cs-accent) inset}
+#cs-panel .cd-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#cs-panel .cd-head b{font-size:15px}
+#cs-panel .cd-rank{font-size:11px;font-weight:700;color:#fff;background:var(--cs-accent);border-radius:999px;padding:2px 8px}
+#cs-panel .cd-unit.first .cd-rank{background:#b7791f}
+#cs-panel .cd-tools{margin-left:auto;display:flex;gap:4px}
+#cs-panel .cd-pos{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0}
+#cs-panel .cd-pos .b{font-size:12px;padding:2px 8px;border-radius:999px;font-weight:700}
+#cs-panel .cd-unit .cd-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:6px 0}
+#cs-panel .cd-unit .cd-kpi b{font-size:15px}
+#cs-panel .cd-sec{margin-top:8px}#cs-panel .cd-sec h5{margin:0 0 4px;font-size:12.5px;color:var(--muted);font-weight:700}
+#cs-panel .cd-sec .hist{display:block;overflow:auto}
+#cs-panel .cd-memo,#cs-panel .cd-note{width:100%;box-sizing:border-box;min-height:54px;border:1px dashed #b9cbd1;border-radius:8px;padding:7px 9px;font:inherit;font-size:12.5px;margin-top:8px;resize:vertical;background:#fffdf5}
+#cs-panel .cd-note{min-height:80px;margin-top:0}
+#cs-panel .printed{white-space:pre-wrap;min-height:40px}
+@media(max-width:1100px){#cs-panel .cd-cols{grid-template-columns:1fr}#cs-panel .cd-stuGrid{grid-template-columns:1fr}}
+#cs-print-root{display:none}
+@media print{
+ body.cs-printing>*:not(#cs-print-root){display:none!important}
+ body.cs-printing #cs-print-root{display:block;font:11px/1.45 Pretendard,"Pretendard Variable","Noto Sans KR","Malgun Gothic",sans-serif;color:#000}
+ #cs-print-root .cd-stu{border:1px solid #000;border-radius:0;padding:8px 10px}
+ #cs-print-root .cd-title h3{font-size:17px}#cs-print-root .cd-date{color:#000}
+ #cs-print-root .cd-stuGrid{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:10px;align-items:start}
+ #cs-print-root .cd-tbl{border-collapse:collapse;width:100%;font-size:10px}
+ #cs-print-root .cd-tbl th,#cs-print-root .cd-tbl td{border:1px solid #777;padding:2px 5px;text-align:left;vertical-align:top}
+ #cs-print-root .cd-tbl th{background:#eee;white-space:nowrap;width:1%}
+ #cs-print-root .cd-unit .cd-tbl:not(.hist){table-layout:fixed}#cs-print-root .cd-unit .cd-tbl:not(.hist) th{width:60px}#cs-print-root .cd-unit .cd-tbl:not(.hist) td{overflow-wrap:anywhere;white-space:normal}
+ #cs-print-root .cd-tbl.score th,#cs-print-root .cd-tbl.hist th{width:auto;text-align:center}
+ #cs-print-root .cd-tbl td.num{text-align:right}
+ #cs-print-root .cd-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:6px 0}
+ #cs-print-root .cd-kpis.stu{grid-template-columns:1fr;margin:0}
+ #cs-print-root .cd-kpi{border:1px solid #999;padding:4px 6px}
+ #cs-print-root .cd-kpi small{display:block;color:#444;font-size:9.5px}#cs-print-root .cd-kpi b{font-size:13px}#cs-print-root .cd-kpi span{display:block;font-size:9px;color:#444}
+ #cs-print-root .cd-cols{display:block;margin-top:8px}
+ #cs-print-root .cd-col{border:0;padding:0;margin-top:8px;break-inside:auto}
+ #cs-print-root .cd-colhead{display:flex;gap:8px;align-items:baseline;border-bottom:2px solid #000;margin-bottom:4px;break-after:avoid}
+ #cs-print-root .cd-stu{break-inside:avoid}
+ #cs-print-root .cd-colhead h4{margin:0;font-size:14px}
+ #cs-print-root .cd-empty{color:#555;font-size:10px;padding:4px 0}
+ #cs-print-root .cd-unit{border:1px solid #000;padding:6px 8px;margin-top:6px;break-inside:avoid}
+ #cs-print-root .cd-unit.first{border-width:2px}
+ #cs-print-root .cd-head{display:flex;gap:8px;align-items:center}#cs-print-root .cd-head b{font-size:13px}
+ #cs-print-root .cd-rank{font-size:9.5px;font-weight:700;border:1px solid #000;border-radius:999px;padding:0 6px}
+ #cs-print-root .cd-pos{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:4px 0}
+ #cs-print-root .cd-pos .gauge{display:none}#cs-print-root .cd-pos .gword,#cs-print-root .cd-pos .b{border:1px solid #000;border-radius:999px;padding:0 6px;font-weight:700;background:none!important;color:#000!important}
+ #cs-print-root .cd-unit .cd-kpis{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #cs-print-root .cd-sec{margin-top:5px}#cs-print-root .cd-sec h5{margin:0 0 2px;font-size:10.5px}
+ #cs-print-root .cd-memo,#cs-print-root .cd-note{border:1px dashed #777;padding:4px 6px;min-height:34px;margin-top:5px;white-space:pre-wrap;font-size:10.5px}
+ #cs-print-root .cd-note{min-height:60px}
+ #cs-print-root .note{font-size:9px;color:#333;margin-top:8px}
+ #cs-print-root .sm{font-size:9.5px;color:#333}
+ @page{size:A4;margin:12mm}
+}
+
 .score-auto-grid{display:grid;gap:6px;margin:8px 0}
 .score-auto-head,.score-auto-row{display:grid;grid-template-columns:64px 1.5fr 1fr 1fr 1fr 1.8fr;gap:8px;align-items:center}
 .score-auto-head span{font-size:12px;font-weight:700;color:var(--muted)}
@@ -436,6 +521,7 @@ dialog#cs-hist table{min-width:900px}
      <button data-tab="all">③ 대학·학과별 종합</button>
      <button data-tab="rec">④ 학생용 추천</button>
      <button data-tab="pick">⑤ 지원선 선택·합격 가능성</button>
+     <button data-tab="card">⑥ 정시 상담카드</button>
     </div>
 
     <section class="cs-card" id="cs-tab-graph">
@@ -532,6 +618,10 @@ dialog#cs-hist table{min-width:900px}
      <div id="cs-pkDetail"></div>
      <p class="note">줄을 누르면 근거가 열리고, “담기”를 누르면 그 군의 지원선으로 선택됩니다(군마다 한 곳). 속도계는 합격지수(10~100, 10단계)이고 단어는 100 합격 유력 · 90 매우 안정 · 80 안정 · 70 적정 우세 · 60 적정 · 50 경합 · 40 소신 · 30 도전 · 20 모험 · 10 상향입니다. 지수는 배치점수 기준 추정 가능성을 10단위로 내림한 값(95% 이상은 100, 20% 미만은 10)이며, 정확한 수치는 줄을 눌러 근거에서 확인합니다. 선택은 이 브라우저에만 저장됩니다.</p>
      <details style="margin-top:8px"><summary class="note" style="cursor:pointer">가능성 계산 방법 · 한계</summary><p class="note">① 대성 배치표의 모집단위 배치점수를 합격 가능성 50% 지점, 배치점수 +폭을 80%, −폭을 20% 지점으로 놓고(폭 = ①탭의 구간 폭, 기본 5점), 내 점수(배치표와 같은 방식으로 합산한 표준점수 합 또는 백분위 합)가 그 사이 어디인지를 정규분포 곡선으로 이어 연속된 값으로 계산합니다. 대성 자료가 없는 모집단위만 이투스를 쓰며, 이투스는 높게 잡힌 경향이 있어 그 경우 가능성이 낮게 나올 수 있습니다. ② 모집인원이 적을수록 곡선의 폭을 넓혀 가능성을 낮추고, 배치표가 가산점·반영비율을 반영하지 않은 단순 합이라는 점을 감안해 폭을 15% 더 넓힙니다. 이 보정은 배치점수보다 위에 있을 때만 적용하고(가능성을 낮추는 방향으로만), 아래에서는 가능성을 올리지 않습니다. ③ “한 곳 이상 합격”은 세 곳의 결과가 서로 독립이라고 가정한 값이라 실제보다 조금 높게 나올 수 있습니다.<br><b>이 수치는 배치표 점수만으로 만든 간이 추정값이며 실제 합격·불합격 결과로 검증(보정)하지 않았습니다.</b> 대학별 환산점수, 올해 경쟁률, 수시 이월 인원, 지원 쏠림은 반영하지 못합니다. 목록의 “추합 n%”는 종로 자료집의 2026 정시 대학·계열별 추가합격률(추가합격 ÷ 모집)로, 가능성 계산에는 넣지 않은 참고 수치입니다. 근거 화면의 2026 수시 이월 인원은 메가스터디 정시전략자료집의 군별 선발 규모 표(계획→최종)에서 뽑은 대학·계열 합계입니다. 근거 화면의 종로 지원가능 예측점수(12/13)는 주요대·의약학 일부 모집단위만 있으며 표준점수 단순합 기준이라 참고로만 보여 줍니다. 내 누적백분위는 자체 추정표(2027 수능 채점결과 공개 자료에 맞춘 모의 모집단) 기준이며 대학별 환산 누적백분위가 아닙니다.</p></details>
+    </section>
+    <section class="cs-card hidden" id="cs-tab-card">
+     <p class="note" style="margin:0 0 10px">가·나·다군마다 지원할 대학·학과를 검색해 누르면(군당 최대 3곳) 2027 모집인원, 2026 경쟁률, 성적반영방법, 어디가 기준 전년도 입결이 학생 성적·판정과 함께 한 장으로 정리됩니다. ⑤ 탭에서 담은 지원선도 가져올 수 있고, 선택과 메모는 이 브라우저에 저장됩니다. 「상담카드 인쇄 · PDF 저장」을 누르면 카드만 A4로 출력됩니다.</p>
+     <div id="cs-cardBody"></div>
     </section>
    </div>
   </section>
@@ -2799,6 +2889,7 @@ function unitScheme(k) {
   // 비율이 없는 영역이 고정 반영에 들어 있으면(예: 대성 패턴엔 영어가 있는데 비율 자료가 감점) 제외
   fixed = [...new Set(fixed)].filter(a => a === '탐' || a === '국' || a === '수' ? true : w[a] != null);
   groups = groups.map(g => ({ as: g.as.filter(a => a !== '영' || w.영 != null), k: g.k })).filter(g => g.as.length);
+  if (/영/.test(label) && w.영 == null) label = [fixed.length ? fixed.join('') + (fixed.includes('탐') ? '(' + N + ')' : '') : '', ...groups.map(g => g.as.join('') + (g.as.includes('탐') ? '(' + N + ')' : '') + ' 중 택' + g.k)].filter(Boolean).join('+') + (engMode ? ' · 영어 ' + engMode : '');
   const wt = ['국', '수', '영', '탐'].map(a => w[a] == null ? '-' : (sel[a] ? '[' + w[a] + ']' : String(w[a]))).join(':');
   return { fixed, groups, N, label: label || '조합 미상', wt, w, src, engMode, key: label + '|' + wt + '|' + N };
 }
@@ -3012,11 +3103,12 @@ function renderTable() {
 }
 
 /* ---------- 공통 ---------- */
-function renderAll() { pkOpen = null; pkLimit.가 = pkLimit.나 = pkLimit.다 = 15; renderPick(); renderRange(); renderAdv(); renderTable(); renderRec(); gLimit = 20; gUniversity = null; $c('gDetail').replaceChildren(); renderGraph(); }
+function renderAll() { cardSearchGun = null; cardSearchQ = ''; pkOpen = null; pkLimit.가 = pkLimit.나 = pkLimit.다 = 15; renderPick(); renderRange(); renderAdv(); renderTable(); renderRec(); gLimit = 20; gUniversity = null; $c('gDetail').replaceChildren(); renderGraph(); if (!$c('tab-card').classList.contains('hidden')) renderCard(); }
 function showTab(name) {
   document.querySelectorAll('#cs-panel .cs-tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === name));
-  ['graph', 'range', 'adv', 'all', 'rec', 'pick'].forEach(n => $c('tab-' + n).classList.toggle('hidden', n !== name));
+  ['graph', 'range', 'adv', 'all', 'rec', 'pick', 'card'].forEach(n => $c('tab-' + n).classList.toggle('hidden', n !== name));
   if (name === 'all') { shown = 200; renderTable(); }
+  if (name === 'card') renderCard();
   $c('panel').scrollIntoView({ block: 'start', behavior: 'smooth' });
 }
 document.querySelectorAll('#cs-panel .cs-tabs button').forEach(b => b.addEventListener('click', () => showTab(b.dataset.tab)));
@@ -3466,6 +3558,140 @@ window.csMegaSpecialHTML = function () {
 
 /* ---------- 외부에서 쓰는 함수 ---------- */
 window.csSetStudent = setStudent; window.CS_HROW_UNITS = HU;
+/* ---------- ⑥ 정시 상담카드 — 가·나·다군 지원 대학·학과를 고르면 모집인원·경쟁률·반영방법·어디가 입결을 한 장에 ---------- */
+let cardStore = {};
+try { cardStore = JSON.parse(localStorage.getItem('jdCardV1') || '{}') || {}; } catch (e) { cardStore = {}; }
+const cardSave = () => { try { localStorage.setItem('jdCardV1', JSON.stringify(cardStore)); } catch (e) {} };
+const myCard = () => { const c = cardStore[cur.key] || (cardStore[cur.key] = {}); ['가', '나', '다'].forEach(g => { if (!Array.isArray(c[g])) c[g] = []; }); c.memo = c.memo || {}; c.note = c.note || ''; return c; };
+const CARD_MAX = 3;
+let cardSearchGun = null;
+function cardAdd(g, k) { const c = myCard(); if (c[g].includes(k)) return; if (c[g].length >= CARD_MAX) c[g].pop(); c[g].push(k); cardSave(); renderCard(); }
+function cardRemove(g, k) { const c = myCard(); c[g] = c[g].filter(x => x !== k); delete c.memo[k]; cardSave(); renderCard(); }
+function cardMoveFirst(g, k) { const c = myCard(); c[g] = [k, ...c[g].filter(x => x !== k)]; cardSave(); renderCard(); }
+function cardImportPick() { const m = myPick(), c = myCard(); let n = 0; ['가', '나', '다'].forEach(g => { if (m[g] != null && !c[g].includes(m[g])) { c[g].unshift(m[g]); if (c[g].length > CARD_MAX) c[g].length = CARD_MAX; n++; } }); cardSave(); renderCard(); return n; }
+function cardSearchList(g, q) {
+  const terms = q.trim().split(/\s+/).filter(Boolean); if (!terms.length) return [];
+  const out = [];
+  U.forEach((u, k) => { if (u[2] !== g) return; if (!terms.every(t => u[0].indexOf(t) >= 0 || u[1].indexOf(t) >= 0 || (u[0] + u[1]).indexOf(t) >= 0)) return; out.push(k); });
+  out.sort((a, b) => U[a][0].localeCompare(U[b][0], 'ko') || U[a][1].localeCompare(U[b][1], 'ko'));
+  return out.slice(0, 40);
+}
+function cardNvText(k) {
+  const nv = NN[k], u = U[k]; if (!nv) return null;
+  const ratio = nv[6] ? AREA.map((a, i) => nv[6][i] ? a + ' ' + String(nv[6][i]).replace(/[\[\]]/g, '') + (/\[/.test(String(nv[6][i])) ? '(택)' : '') : null).filter(Boolean).join(' · ') : '-';
+  const desig = [nv[7] && nv[7][0] && nv[7][0] !== '수' ? '수학 ' + nv[7][0] + ' 필수' : '', nv[7] && nv[7][1] && !/^탐/.test(nv[7][1]) ? '탐구 ' + nv[7][1] + ' 필수' : (nv[7] && nv[7][1] ? '탐구 ' + nv[7][1] : ''), nv[7] && nv[7][2] && nv[7][2] !== '없음' ? nv[7][2] : ''].filter(Boolean).join(' · ');
+  const sc = unitScheme(k);
+  return { ratio, desig, sc, method: nv[3] || '-', index: '국·수 ' + (nv[4] || '-') + ' / 탐구 ' + (nv[5] || '-'), bonus: nv[8] ? (nv[9] ? nv[9] + ' ' : '') + nv[8] : '', eng: nv[11] ? nv[11] + (nv[12] != null ? ' ' + nv[12] + '%' : '') : '', engTable: nv[10] || null, comp: nv[14], extra: nv[15], a50: nv[16], a70: nv[17], total: nv[18], memo: typeof nv[21] === 'string' ? nv[21] : '' };
+}
+function cardHistRows(k, limit = 5) {
+  const idx = UH[k] || []; if (!idx.length || typeof hrows === 'undefined') return [];
+  const rows = idx.map(i => hrows[i]).sort((a, b) => b.year - a.year || a.source.localeCompare(b.source) || a.track.localeCompare(b.track, 'ko'));
+  return rows.slice(0, limit);
+}
+function cardUnitBlock(g, k, idx) {
+  const u = U[k], c = chance(u, k), t = cardNvText(k), j = J[k], jw = JUDGE[j] || JUDGE[0];
+  const box = el('div', { className: 'cd-unit' + (idx === 0 ? ' first' : '') });
+  const rm = el('button', { className: 'cs-mini noprint', textContent: '빼기' }); rm.onclick = () => cardRemove(g, k);
+  const up = el('button', { className: 'cs-mini noprint', textContent: '1순위로' }); up.onclick = () => cardMoveFirst(g, k); if (idx === 0) up.disabled = true;
+  const gb = el('button', { className: 'cs-mini noprint', textContent: '요강·반영 보기' }); gb.dataset.csGuide = k; if (!UG[k]) gb.disabled = true;
+  box.append(el('div', { className: 'cd-head' }, [el('span', { className: 'cd-rank', textContent: (idx + 1) + '순위' }), el('b', { textContent: u[0] + ' ' + u[1] }), el('span', { className: 'sm', textContent: (u[4] || '') + ' · ' + (u[3] || '') }), el('span', { className: 'cd-tools' }, [up, gb, rm])]));
+  // 학생 위치
+  const pos = el('div', { className: 'cd-pos' });
+  if (c && !c.bar) { pos.append(battery(c.p, false), wordTag(c.p), el('span', { className: 'b ' + jw[1], textContent: jw[0] + ' (대성 기준)' })); }
+  else pos.append(el('span', { className: 'b ' + jw[1], textContent: jw[0] }));
+  const lines = c && !c.bar ? [c.d ? '대성 ' + fmt(c.d.cut, 1) + (c.d.unit === '표' ? '점(표)' : '점(백)') + ' · 내 점수 ' + fmt(c.d.my, 1) + ' (' + (c.d.diff >= 0 ? '+' : '') + fmt(c.d.diff, 1) + ')' : null, c.e ? '이투스 ' + fmt(c.e.cut, 1) + (c.e.unit === '표' ? '점(표)' : '점(백)') + ' · 내 점수 ' + fmt(c.e.my, 1) + ' (' + (c.e.diff >= 0 ? '+' : '') + fmt(c.e.diff, 1) + ')' : null].filter(Boolean) : [];
+  if (t && t.sc) { const r = schemeScore(t.sc); if (r) lines.push('내 반영 백분위 ' + fmt(r.r, 2) + ' (' + t.sc.label + (r.hasW ? ', 비율 가중' : '') + ')'); }
+  pos.append(el('span', { className: 'sm', textContent: lines.join(' · ') }));
+  box.append(pos);
+  // 핵심 수치 4칸
+  const iw = IWOL[String(k)];
+  const kp = [['2027 모집인원', u[5] != null ? u[5] + '명' : '-', iw ? '2026: 최초 ' + iw[0] + ' → 이월 후 ' + iw[2] + '명(종로)' : (u[8] === 'G' ? '모집요강 기준' : '경기도교육청 자료')],
+    ['2026 경쟁률', t && t.comp != null ? fmt(t.comp, 2) + ' : 1' : '-', t && t.extra ? '충원합격 순위 ' + t.extra : ''],
+    ['어디가 2026 입결 50%', t && t.a50 != null ? fmt(t.a50, 1) + (t.total ? ' / ' + t.total : '') : '-', '대학 환산점(경기도교육청 자료)'],
+    ['어디가 2026 입결 70%', t && t.a70 != null ? fmt(t.a70, 1) + (t.total ? ' / ' + t.total : '') : '-', '대학 환산점(경기도교육청 자료)']];
+  box.append(el('div', { className: 'cd-kpis' }, kp.map(([l, v, s]) => el('div', { className: 'cd-kpi' }, [el('small', { textContent: l }), el('b', { textContent: v }), s ? el('span', { textContent: s }) : null]))));
+  // 반영방법
+  if (t) {
+    const rows = [['수능 반영', t.method], ['반영 조합', t.sc ? t.sc.label + ' · 탐구 ' + t.sc.N + '과목' : '-'], ['영역 비율', t.ratio], ['활용 지표', t.index]];
+    if (t.desig) rows.push(['지정 과목', t.desig]); if (t.bonus) rows.push(['가산점', t.bonus]);
+    if (t.eng) rows.push(['영어', t.eng + (t.engTable ? ' · 등급별 ' + t.engTable.map((v, i) => (i + 1) + '등급 ' + (v == null ? '-' : fmt(v, 1))).filter((_, i) => i < 5).join(', ') + (cur.e ? ' (내 ' + cur.e + '등급: ' + (t.engTable[cur.e - 1] == null ? '-' : fmt(t.engTable[cur.e - 1], 1)) + ')' : '') : '')]);
+    if (t.memo) rows.push(['비고', t.memo]);
+    const mt = el('table', { className: 'cd-tbl' }); rows.forEach(r => mt.append(el('tr', {}, [el('th', { textContent: r[0] }), el('td', { textContent: r[1] })])));
+    box.append(el('div', { className: 'cd-sec' }, [el('h5', { textContent: '2027 성적반영방법' }), mt]));
+  } else box.append(el('div', { className: 'cd-sec sm', textContent: '이 모집단위는 경기도교육청 자료(반영방법·경쟁률·어디가 입결)에 연결된 항목이 없습니다. 요강 탭에서 확인하세요.' }));
+  // 어디가 기준 전년도 입결(원자료)
+  const hr = cardHistRows(k);
+  if (hr.length) {
+    const ht = el('table', { className: 'cd-tbl hist' });
+    ht.append(el('tr', {}, ['연도', '출처', '모집단위(당시)', '전형', '모집', '경쟁률', '충원', '환산 50%', '환산 70%', '평백 50%', '평백 70%'].map(h => el('th', { textContent: h }))));
+    hr.forEach(r => ht.append(el('tr', {}, [r.year, hsources[r.source].label.replace(/\(.*\)/, ''), r.department, r.track, hformat(hvalue(r, 'recruit')), hformat(hvalue(r, 'competition')), hformat(hvalue(r, 'extra')), hformat(hvalue(r, 'converted50')), hformat(hvalue(r, 'converted70')), hvalue(r, 'score50') == null ? '-' : hformat(hvalue(r, 'score50')) + (r.schema.score_type === '백분위' ? '' : '*'), hvalue(r, 'score70') == null ? '-' : hformat(hvalue(r, 'score70')) + (r.schema.score_type === '백분위' ? '' : '*')].map((v, i) => el('td', { textContent: v == null ? '-' : v, className: i >= 4 ? 'num' : '' })))));
+    box.append(el('div', { className: 'cd-sec' }, [el('h5', { textContent: '어디가 기준 전년도 입결 (2021~2026)' }), ht]));
+  }
+  // 모집단위 메모
+  const mm = myCard().memo, ta = el('textarea', { className: 'cd-memo', placeholder: '이 지원 건에 대한 상담 메모 (저장됨)', value: mm[k] || '' });
+  ta.addEventListener('input', () => { myCard().memo[k] = ta.value; cardSave(); });
+  box.append(ta);
+  return box;
+}
+function cardGunCol(g) {
+  const c = myCard(), col = el('div', { className: 'cd-col' });
+  const head = el('div', { className: 'cd-colhead' }, [el('h4', { textContent: g + '군' }), el('span', { className: 'sm', textContent: c[g].length + '/' + CARD_MAX + '곳' })]);
+  col.append(head);
+  const srch = el('div', { className: 'cd-search noprint' });
+  const inp = el('input', { type: 'text', placeholder: '대학·학과 검색 후 눌러서 담기 (예: 경희 경영)', value: cardSearchGun === g ? (cardSearchQ || '') : '' });
+  const list = el('div', { className: 'cd-list' });
+  const draw = () => {
+    const ks = cardSearchList(g, inp.value); list.replaceChildren();
+    if (!inp.value.trim()) { list.classList.add('hidden'); return; }
+    list.classList.remove('hidden');
+    if (!ks.length) { list.append(el('div', { className: 'sm', textContent: '해당 군에서 찾지 못했습니다.' })); return; }
+    ks.forEach(k => { const u = U[k], ch = chance(u, k), b = el('button', { type: 'button' }, [el('b', { textContent: u[0] }), ' ' + u[1], el('span', { className: 'sm', textContent: ' · ' + (u[4] || '') + ' · 2027 ' + (u[5] ?? '-') + '명' + (ch && !ch.bar ? ' · ' + PK_WORD[pkIdx(ch.p)] : ch && ch.bar ? ' · ' + (JUDGE[ch.j] || JUDGE[0])[0] : '') })]); if (c[g].includes(k)) b.classList.add('on'); b.onclick = () => { cardSearchGun = g; cardSearchQ = inp.value; cardAdd(g, k); }; list.append(b); });
+  };
+  inp.addEventListener('input', () => { cardSearchGun = g; cardSearchQ = inp.value; draw(); });
+  srch.append(inp, list); col.append(srch); draw();
+  if (!c[g].length) col.append(el('div', { className: 'cd-empty' }, ['위 검색창에서 ' + g + '군 지원 대학·학과를 고르세요.']));
+  c[g].forEach((k, i) => col.append(cardUnitBlock(g, k, i)));
+  return col;
+}
+let cardSearchQ = '';
+function renderCard() {
+  if (!cur) return;
+  const box = $c('cardBody'), c = myCard(), s = cur;
+  // 머리: 학생 정보 + 성적표
+  const rows = [['국어', s.k[0], s.k[1], s.k[2], s.k[3]], ['수학', s.m[0], s.m[1], s.m[2], s.m[3]], ['영어', '', '', '', s.e], ['한국사', '', '', '', s.h], ['탐구1', s.t1[0], s.t1[1], s.t1[2], s.t1[3]], ['탐구2', s.t2[0], s.t2[1], s.t2[2], s.t2[3]]];
+  const st = el('table', { className: 'cd-tbl score' }); st.append(el('tr', {}, ['영역', '선택과목', '표준점수', '백분위', '등급'].map(h => el('th', { textContent: h }))));
+  rows.forEach(r => st.append(el('tr', {}, r.map((v, i) => el('td', { textContent: v == null ? '' : v, className: i < 2 ? 'l' : 'num' })))));
+  const nbTxt = ctx.nbRowS ? '표점합 누백(자체 추정) ' + fmt(ctx.nbRowS[0], 2) + '%' : ctx.nbRowP ? '백분위합 누백(자체 추정) ' + fmt(ctx.nbRowP[0], 2) + '%' : '';
+  const kp = [['국수탐 표준점수 합', ctx.complete ? fmt(ctx.sum2) : '-'], ['국수탐 백분위 합', ctx.pctComplete ? fmt(ctx.pct2) : '-'], ['자체 추정 누적백분위', ctx.nb != null ? fmt(ctx.nb, 2) + '%' : '-']];
+  const head = el('div', { className: 'cd-stu' }, [
+    el('div', { className: 'cd-title' }, [el('h3', { textContent: '2027학년도 정시 상담카드' }), el('div', { className: 'cd-who' }, [el('b', { textContent: s.nm || '(이름 없음)' }), el('span', { textContent: (s.ident || s.id || '') + (s.exam ? ' · ' + s.exam : '') })]), el('div', { className: 'cd-date' }, ['상담일: ', el('span', { className: 'line' }), '  담임: ', el('span', { className: 'line' }), '  학생 확인: ', el('span', { className: 'line' })])]),
+    el('div', { className: 'cd-stuGrid' }, [st, el('div', { className: 'cd-kpis stu' }, kp.map(([l, v]) => el('div', { className: 'cd-kpi' }, [el('small', { textContent: l }), el('b', { textContent: v })])))])]);
+  const tools = el('div', { className: 'cd-tools-bar noprint' });
+  const pr = el('button', { className: 'cs-act', textContent: '상담카드 인쇄 · PDF 저장' }); pr.onclick = () => cardPrint();
+  const im = el('button', { className: 'cs-act', textContent: '⑤에서 담은 지원선 가져오기' }); im.onclick = () => { const n = cardImportPick(); $c('cardInfo').textContent = n ? n + '개 군의 지원선을 가져왔습니다.' : '⑤ 탭에서 담은 지원선이 없거나 이미 들어 있습니다.'; };
+  const cl = el('button', { className: 'cs-act', textContent: '카드 비우기' }); cl.onclick = () => { if (!confirm('이 학생의 상담카드 선택과 메모를 모두 지울까요?')) return; delete cardStore[cur.key]; cardSave(); renderCard(); };
+  tools.append(pr, im, cl, el('span', { className: 'sm', id: 'cs-cardInfo' }));
+  const cols = el('div', { className: 'cd-cols' }, ['가', '나', '다'].map(cardGunCol));
+  const note = el('textarea', { className: 'cd-note', placeholder: '종합 상담 의견 · 다음 상담까지 할 일 (저장됨)', value: c.note || '' });
+  note.addEventListener('input', () => { myCard().note = note.value; cardSave(); });
+  const foot = el('p', { className: 'note' }, ['모집인원·반영방법은 2027 모집요강(경기도교육청 교사용 자료) 기준, 경쟁률·어디가 입결은 2026학년도 기준입니다. 수시 이월 후 최종 모집인원과 가산점·환산 방식은 대학 모집요강과 공지로 확인하세요. 판정·가능성은 대성 배치표 기준 참고치이며 합격을 보장하지 않습니다. 제작 운정고 이재규']);
+  box.replaceChildren(head, tools, cols, el('div', { className: 'cd-sec' }, [el('h5', { textContent: '종합 상담 의견' }), note]), foot);
+  // 검색창 포커스 복원
+  if (cardSearchGun) { const inputs = box.querySelectorAll('.cd-search input'); const i = ['가', '나', '다'].indexOf(cardSearchGun); if (inputs[i] && cardSearchQ) { inputs[i].focus(); const v = inputs[i].value; inputs[i].setSelectionRange(v.length, v.length); } }
+}
+function cardPrint() {
+  const src = $c('cardBody'); if (!src) return;
+  const root = el('div', { id: 'cs-print-root' }); root.innerHTML = src.innerHTML;
+  // textarea 값은 innerHTML에 안 담기므로 글로 바꿔 넣는다
+  const tas = src.querySelectorAll('textarea'), tgt = root.querySelectorAll('textarea');
+  tas.forEach((ta, i) => { const d = el('div', { className: ta.className + ' printed', textContent: ta.value || ' ' }); tgt[i].replaceWith(d); });
+  root.querySelectorAll('.noprint').forEach(e => e.remove());
+  document.body.appendChild(root); document.body.classList.add('cs-printing');
+  const done = () => { document.body.classList.remove('cs-printing'); root.remove(); window.removeEventListener('afterprint', done); };
+  window.addEventListener('afterprint', done);
+  setTimeout(() => { window.print(); setTimeout(done, 1500); }, 50);
+}
+
 window.csClear = () => { setStudent(null); openTypes.clear(); openUnits.clear(); pkOpen = null; gUniversity = null; };
 })();
 
