@@ -307,7 +307,7 @@ dialog#cs-hist table{min-width:900px}
 <header class="site-header">
  <div class="site-header-copy"><div class="eyebrow">2027 모집요강 · 2021–2026 입시결과 · 내 성적으로 보는 정시 상담 분석</div>
  <h1>2027 정시대동여지도 · 개인 성적 업로드형</h1>
- <p class="creator-credit" style="font-weight:700;color:#b7eee5">제작 운정고 진로도전부 이재규</p>
+ <p class="creator-credit" style="font-weight:700;color:#b7eee5">제작 운정고 이재규</p>
  <p>모집요강 175개와 입결 엑셀 2개, 2027 정시 모집단위별 모집인원, 대성·이투스·김영일 배치표와 자체 누적백분위 추정표, 종로·메가·이투스 자료집을 함께 정리했습니다. 개인 성적표 PDF 1장을 올리거나 성적을 직접 입력하면 배치표 구간·기준선 대비 위치·지원선 조합의 가능성을 볼 수 있습니다. 예수대·한라대는 2026학년도 참고자료입니다.</p>
  
  </div>
@@ -3171,7 +3171,7 @@ function studentHTML() {
   const body = '<div class="wrap"><h1>' + ex(s.nm || s.ident) + ' 학생 정시 지원 추천</h1><div class="sub">2027학년도 정시 · ' + ex(s.exam || '수능 성적') + ' 기준 · ' + ymd + ' 생성 · 본인 확인용(다른 사람과 공유하지 마세요)</div>'
     + '<div class="top"><div><b style="font-size:18px">' + ex(s.nm || '') + '</b><div class="sub">' + ex(s.ident || '') + '</div></div>' + tbl + '</div>'
     + recBody(buildRec(o), o)
-    + '<p class="foot">이 추천은 수능 성적과 대성·이투스 배치표를 바탕으로 만든 참고 자료예요(배치표는 가산점·반영비율을 반영하지 않은 단순 합 기준). 대학별 가산점, 영역별 반영비율, 모집인원 변경(수시 이월)은 각 대학 모집요강에서 꼭 확인하고, 최종 지원은 담임 선생님과 상담해서 정하세요.<br>운정고 진로도전부 이재규</p></div>';
+    + '<p class="foot">이 추천은 수능 성적과 대성·이투스 배치표를 바탕으로 만든 참고 자료예요(배치표는 가산점·반영비율을 반영하지 않은 단순 합 기준). 대학별 가산점, 영역별 반영비율, 모집인원 변경(수시 이월)은 각 대학 모집요강에서 꼭 확인하고, 최종 지원은 담임 선생님과 상담해서 정하세요.<br>제작 운정고 이재규</p></div>';
   return '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>' + ex(s.nm || s.ident) + ' 정시 지원 추천</title>'
     + '<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css"><style>' + css + '</style></head><body>' + body + '</body></html>';
 }
