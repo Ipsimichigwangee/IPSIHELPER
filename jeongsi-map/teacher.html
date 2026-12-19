@@ -304,6 +304,14 @@ dialog#cs-hist table{min-width:900px}
 #cs-panel .cd-kpis.stu{grid-template-columns:1fr;margin:0}
 #cs-panel .cd-kpi{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:#fafbfd}
 #cs-panel .cd-kpi small{display:block;color:var(--muted);font-size:11.5px}#cs-panel .cd-kpi b{font-size:17px}#cs-panel .cd-kpi span{display:block;font-size:11px;color:var(--muted);margin-top:2px}
+#cs-panel .cd-wish{border-collapse:collapse;width:100%;font-size:12.5px;table-layout:fixed;margin-top:4px}
+#cs-panel .cd-wish th,#cs-panel .cd-wish td{border:1px solid #333;padding:5px 7px;text-align:left;vertical-align:middle;line-height:1.4;white-space:normal;overflow-wrap:anywhere}
+#cs-panel .cd-wish th{text-align:center;font-weight:600;background:#fff}
+#cs-panel .cd-wish th.v{width:34px;writing-mode:vertical-rl;letter-spacing:.4em;text-orientation:upright}
+#cs-panel .cd-wish tr:first-child th{height:28px}
+#cs-panel .cd-wish td .lb{color:#333}#cs-panel .cd-wish td .vl{font-weight:700}
+#cs-panel .cd-wish td.edit input{width:calc(100% - 110px);min-width:70px;height:20px;border:0;border-bottom:1px dashed #999;font:inherit;font-size:12.5px;font-weight:700;padding:0 3px;background:#fffdf5;vertical-align:middle}
+#cs-panel .cd-wishwrap{margin:12px 0 4px}
 #cs-panel .cd-tools-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}
 #cs-panel .cd-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}
 #cs-panel .cd-col{border:1px solid var(--line);border-radius:12px;padding:10px;background:#fafbfd;min-width:0}
@@ -349,6 +357,12 @@ dialog#cs-hist table{min-width:900px}
  #cs-print-root .cd-kpis.stu{grid-template-columns:1fr;margin:0}
  #cs-print-root .cd-kpi{border:1px solid #999;padding:4px 6px}
  #cs-print-root .cd-kpi small{display:block;color:#444;font-size:9.5px}#cs-print-root .cd-kpi b{font-size:13px}#cs-print-root .cd-kpi span{display:block;font-size:9px;color:#444}
+ #cs-print-root .cd-wish{border-collapse:collapse;width:100%;font-size:10.5px;table-layout:fixed;margin-top:3px;break-inside:avoid}
+ #cs-print-root .cd-wish th,#cs-print-root .cd-wish td{border:1px solid #000;padding:3px 5px;text-align:left;vertical-align:middle;line-height:1.35;white-space:normal;overflow-wrap:anywhere}
+ #cs-print-root .cd-wish th{text-align:center;font-weight:600;background:#fff}
+ #cs-print-root .cd-wish th.v{width:26px;writing-mode:vertical-rl;letter-spacing:.4em;text-orientation:upright}
+ #cs-print-root .cd-wish td .vl{font-weight:700}
+ #cs-print-root .cd-wishwrap{margin:8px 0 4px}
  #cs-print-root .cd-cols{display:block;margin-top:8px}
  #cs-print-root .cd-col{border:0;padding:0;margin-top:8px;break-inside:auto}
  #cs-print-root .cd-colhead{display:flex;gap:8px;align-items:baseline;border-bottom:2px solid #000;margin-bottom:4px;break-after:avoid}
@@ -2863,8 +2877,9 @@ function unitScheme(k) {
   const u = U[k], nv = NN[k], d = u[6] >= 0 ? DD[u[6]] : null, e = u[7] >= 0 ? EE[u[7]] : null;
   const w = { 국: null, 수: null, 영: null, 탐: null }, sel = { 국: false, 수: false, 영: false, 탐: false };
   if (nv && nv[6]) { ['국', '수', '영', '탐'].forEach((a, i) => { w[a] = ratioNum(nv[6][i]); sel[a] = isSel(nv[6][i]); }); }
-  const engMode = nv ? String(nv[11] || '') : '';
+  const engMode = nv ? String(nv[11] || '') : '', hasRatio = !!(nv && nv[6]);
   if (engMode && !/환산/.test(engMode)) { w.영 = null; sel.영 = false; }   // 감점·가산·미반영은 비율 계산에서 제외
+  const engOff = (hasRatio && w.영 == null) || !!(engMode && !/환산/.test(engMode));   // 비율 자료가 아예 없으면 배치표 패턴의 영어를 그대로 둔다
   let fixed = [], groups = [], N = 2, label = '', src = '';
   if (d) {
     N = d[11] || 2; src = '대성';
@@ -2887,18 +2902,18 @@ function unitScheme(k) {
     label = [fixed.length ? fixed.join('') + (fixed.includes('탐') ? '(' + N + ')' : '') : '', ...groups.map(g => g.as.join('') + ' 중 택' + g.k)].filter(Boolean).join('+');
   } else return null;
   // 비율이 없는 영역이 고정 반영에 들어 있으면(예: 대성 패턴엔 영어가 있는데 비율 자료가 감점) 제외
-  fixed = [...new Set(fixed)].filter(a => a === '탐' || a === '국' || a === '수' ? true : w[a] != null);
-  groups = groups.map(g => ({ as: g.as.filter(a => a !== '영' || w.영 != null), k: g.k })).filter(g => g.as.length);
-  if (/영/.test(label) && w.영 == null) label = [fixed.length ? fixed.join('') + (fixed.includes('탐') ? '(' + N + ')' : '') : '', ...groups.map(g => g.as.join('') + (g.as.includes('탐') ? '(' + N + ')' : '') + ' 중 택' + g.k)].filter(Boolean).join('+') + (engMode ? ' · 영어 ' + engMode : '');
+  fixed = [...new Set(fixed)].filter(a => a === '영' ? !engOff : true);
+  groups = groups.map(g => ({ as: g.as.filter(a => a !== '영' || !engOff), k: g.k })).filter(g => g.as.length);
+  if (/영/.test(label) && engOff) label = [fixed.length ? fixed.join('') + (fixed.includes('탐') ? '(' + N + ')' : '') : '', ...groups.map(g => g.as.join('') + (g.as.includes('탐') ? '(' + N + ')' : '') + ' 중 택' + g.k)].filter(Boolean).join('+') + (engMode ? ' · 영어 ' + engMode : '');
   const wt = ['국', '수', '영', '탐'].map(a => w[a] == null ? '-' : (sel[a] ? '[' + w[a] + ']' : String(w[a]))).join(':');
-  return { fixed, groups, N, label: label || '조합 미상', wt, w, src, engMode, key: label + '|' + wt + '|' + N };
+  return { fixed, groups, N, label: label || '조합 미상', wt, w, src, engMode, engOff, hasRatio, key: label + '|' + wt + '|' + N };
 }
 /* 학생의 반영 백분위: 조합대로 영역을 고르고 비율로 가중 평균 */
 function schemeScore(sc) {
   if (!sc || !ctx.pctComplete) return null;
   const tP = ctx.tP, both = Number.isFinite(cur.t1[2]) && Number.isFinite(cur.t2[2]);
   const p = { 국: ctx.kP, 수: ctx.mP, 영: cur.e ? ENG_PCT[cur.e] : null, 탐: sc.N === 1 || !both ? Math.max(tP[0], tP[1]) : (tP[0] + tP[1]) / 2 };
-  const avail = a => p[a] != null && (a !== '영' || sc.w.영 != null);
+  const avail = a => p[a] != null && (a !== '영' || !sc.engOff);
   const used = sc.fixed.filter(avail);
   sc.groups.forEach(g => { const cand = g.as.filter(a => avail(a) && !used.includes(a)).sort((x, y) => (p[y] - p[x]) || ((sc.w[y] || 0) - (sc.w[x] || 0))); used.push(...cand.slice(0, g.k)); });
   const uu = [...new Set(used)]; if (!uu.length) return null;
@@ -2948,7 +2963,7 @@ function renderAdv() {
     const dev = G.dev, bar = el('span', { className: 'bar' }); bar.style.width = Math.round(Math.abs(dev) / maxDev * 90) + 'px'; bar.style.background = dev >= 0 ? 'var(--g1)' : 'var(--r)';
     const names = universityName(G), name = el('td', { className: 'l', title: names }, [el('b', { textContent: names.length > 48 ? names.slice(0, 48) + '… (' + G.univ.size + '개 대학)' : names })]);
     const usedTxt = '반영 영역: ' + G.res.used.join('·') + (G.res.hasW ? ' (비율 가중)' : ' (비율 자료 없어 동일 가중)') + ' · 조합 출처: ' + G.sc.src;
-    const engTxt = G.sc.w.영 != null && (G.sc.fixed.includes('영') || G.sc.groups.some(g => g.as.includes('영'))) ? '비율 ' + G.sc.w.영 + '%' : (G.sc.engMode ? G.sc.engMode : '-');
+    const engIn = G.sc.fixed.includes('영') || G.sc.groups.some(g => g.as.includes('영')); const engTxt = engIn && G.sc.w.영 != null ? '비율 ' + G.sc.w.영 + '%' : engIn ? '반영(비율 자료 없음)' : (G.sc.engMode ? G.sc.engMode : '-');
     const tr = el('tr', {}, [el('td', { textContent: idx + 1, className: 'num' }), name, el('td', { textContent: G.sc.label, className: 'l', title: usedTxt }), el('td', { textContent: G.sc.wt, className: 'num' }), el('td', { textContent: G.sc.N + '과목' }), el('td', { textContent: engTxt, className: 'sm' }),
       el('td', { textContent: fmt(G.res.r, 2), className: 'num', title: usedTxt }),
       el('td', { textContent: (dev >= 0 ? '+' : '') + fmt(dev, 2), className: 'num ' + (dev >= 0 ? 'pos' : 'neg') }), el('td', { className: 'l' }, [bar]), el('td', { textContent: G.ok + ' / ' + G.n + ' ▾', className: 'num' })]);
@@ -3653,6 +3668,55 @@ function cardGunCol(g) {
   c[g].forEach((k, i) => col.append(cardUnitBlock(g, k, i)));
   return col;
 }
+
+/* 지망대학 표 — 수시 상담카드 양식과 같은 틀(가·나·다군·전문대 × 1~3지망: 대학/학과/반영교과·비율/유불리) */
+function cardSchemeMed() {
+  if (ctx.schemeMed !== undefined) return ctx.schemeMed;
+  const seen = new Set(), vals = [];
+  allSchemes().forEach(sc => { if (!sc || seen.has(sc.key)) return; seen.add(sc.key); const r = schemeScore(sc); if (r) vals.push(r.r); });
+  vals.sort((a, b) => a - b); ctx.schemeMed = vals.length ? vals[Math.floor(vals.length / 2)] : null; return ctx.schemeMed;
+}
+function cardAdvText(k) {
+  const sc = unitScheme(k); if (!sc) return { ratio: '-', adv: '-' };
+  const ratioParts = ['국', '수', '영', '탐'].map(a => sc.w[a] != null ? a + ' ' + sc.w[a] : null).filter(Boolean).join(' · ');
+  const ratio = sc.label + (ratioParts ? ' / ' + ratioParts : '') + (sc.engMode && !/환산/.test(sc.engMode) && !/영어/.test(sc.label) ? ' · 영어 ' + sc.engMode : '');
+  const r = schemeScore(sc), med = cardSchemeMed();
+  let adv = '-';
+  if (r && med != null) { const d = r.r - med; adv = (d >= 0.5 ? '유리' : d <= -0.5 ? '불리' : '보통') + ' (' + (d >= 0 ? '+' : '') + fmt(d, 2) + ')'; }
+  const j = JUDGE[J[k]] || JUDGE[0];
+  return { ratio, adv: adv + ' · ' + j[0] };
+}
+function cardWishTable() {
+  const c = myCard(); if (!Array.isArray(c.jc)) c.jc = [['', '', '', ''], ['', '', '', ''], ['', '', '', '']];
+  const t = el('table', { className: 'cd-wish' });
+  const cg = el('colgroup'); [36, 46, 76, null, null, null].forEach(w => { const c0 = el('col'); if (w) c0.style.width = w + 'px'; cg.append(c0); }); t.append(cg);
+  const h = el('tr', {}, [el('th', { colSpan: 3 }), ...[1, 2, 3].map(n => el('th', { textContent: n + '지망' }))]); t.append(h);
+  const labels = ['대학 :', '학과 :', '반영교과, 비율 :', '유, 불리 여부 :'];
+  const groups = [['가', '가군 대학'], ['나', '나군 대학'], ['다', '다군 대학'], ['전', '전문대학']];
+  groups.forEach(([g, gl], gi) => {
+    for (let r = 0; r < 4; r++) {
+      const tr = el('tr');
+      if (gi === 0 && r === 0) tr.append(el('th', { className: 'v', rowSpan: 16, textContent: '지망대학' }));
+      if (r === 0) { tr.append(el('th', { rowSpan: 4, textContent: '정시' }), el('th', { rowSpan: 4, textContent: gl })); }
+      for (let i = 0; i < 3; i++) {
+        const td = el('td');
+        if (g === '전') {
+          const inp = el('input', { type: 'text', value: c.jc[i][r] || '', placeholder: '' });
+          inp.addEventListener('input', () => { myCard().jc[i][r] = inp.value; cardSave(); });
+          td.append(el('span', { className: 'lb', textContent: labels[r] + ' ' }), inp);
+          td.classList.add('edit');
+        } else {
+          const k = c[g][i]; let v = '';
+          if (k != null) { const u = U[k]; if (r === 0) v = u[0]; else if (r === 1) v = u[1]; else { const a = cardAdvText(k); v = r === 2 ? a.ratio : a.adv; } }
+          td.append(el('span', { className: 'lb', textContent: labels[r] + ' ' }), el('span', { className: 'vl', textContent: v }));
+        }
+        tr.append(td);
+      }
+      t.append(tr);
+    }
+  });
+  return el('div', { className: 'cd-sec cd-wishwrap' }, [el('h5', { textContent: '지망대학 (가·나·다군은 아래에서 담은 순서대로 1~3지망, 전문대학은 직접 입력 · 유불리 = 반영 조합·비율 기준 내 반영 백분위 − 전체 중앙값, 뒤는 대성 배치표 판정)' }), t]);
+}
 let cardSearchQ = '';
 function renderCard() {
   if (!cur) return;
@@ -3675,7 +3739,7 @@ function renderCard() {
   const note = el('textarea', { className: 'cd-note', placeholder: '종합 상담 의견 · 다음 상담까지 할 일 (저장됨)', value: c.note || '' });
   note.addEventListener('input', () => { myCard().note = note.value; cardSave(); });
   const foot = el('p', { className: 'note' }, ['모집인원·반영방법은 2027 모집요강(경기도교육청 교사용 자료) 기준, 경쟁률·어디가 입결은 2026학년도 기준입니다. 수시 이월 후 최종 모집인원과 가산점·환산 방식은 대학 모집요강과 공지로 확인하세요. 판정·가능성은 대성 배치표 기준 참고치이며 합격을 보장하지 않습니다. 제작 운정고 이재규']);
-  box.replaceChildren(head, tools, cols, el('div', { className: 'cd-sec' }, [el('h5', { textContent: '종합 상담 의견' }), note]), foot);
+  box.replaceChildren(head, cardWishTable(), tools, cols, el('div', { className: 'cd-sec' }, [el('h5', { textContent: '종합 상담 의견' }), note]), foot);
   // 검색창 포커스 복원
   if (cardSearchGun) { const inputs = box.querySelectorAll('.cd-search input'); const i = ['가', '나', '다'].indexOf(cardSearchGun); if (inputs[i] && cardSearchQ) { inputs[i].focus(); const v = inputs[i].value; inputs[i].setSelectionRange(v.length, v.length); } }
 }
@@ -3685,6 +3749,8 @@ function cardPrint() {
   // textarea 값은 innerHTML에 안 담기므로 글로 바꿔 넣는다
   const tas = src.querySelectorAll('textarea'), tgt = root.querySelectorAll('textarea');
   tas.forEach((ta, i) => { const d = el('div', { className: ta.className + ' printed', textContent: ta.value || ' ' }); tgt[i].replaceWith(d); });
+  const ins = src.querySelectorAll('.cd-wish input'), tgi = root.querySelectorAll('.cd-wish input');
+  ins.forEach((inp, i) => tgi[i].replaceWith(el('span', { className: 'vl', textContent: inp.value })));
   root.querySelectorAll('.noprint').forEach(e => e.remove());
   document.body.appendChild(root); document.body.classList.add('cs-printing');
   const done = () => { document.body.classList.remove('cs-printing'); root.remove(); window.removeEventListener('afterprint', done); };
