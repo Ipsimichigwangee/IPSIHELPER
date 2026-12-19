@@ -3696,11 +3696,11 @@ function cardWishTable() {
   const dls = el('div', { className: 'noprint', style: 'display:none' });
   CARD_GUNS.forEach(g => { const dl = el('datalist', { id: 'cs-dl-uni-' + g }); cardUniByGun[g].forEach(n => dl.append(el('option', { value: n }))); dls.append(dl); });
   const labels = ['대학 :', '학과 :', '반영교과, 비율 :', '유, 불리 여부 :'];
-  const groups = [['가', '가군 대학'], ['나', '나군 대학'], ['다', '다군 대학'], ['전', '전문대학']];
+  const groups = [['가', '가군 대학'], ['나', '나군 대학'], ['다', '다군 대학']];
   groups.forEach(([g, gl], gi) => {
     for (let r = 0; r < 4; r++) {
       const tr = el('tr');
-      if (gi === 0 && r === 0) tr.append(el('th', { className: 'v', rowSpan: 16, textContent: '지망대학' }));
+      if (gi === 0 && r === 0) tr.append(el('th', { className: 'v', rowSpan: 12, textContent: '지망대학' }));
       if (r === 0) tr.append(el('th', { rowSpan: 4, textContent: '정시' }), el('th', { rowSpan: 4, textContent: gl }));
       for (let i = 0; i < CARD_N; i++) {
         const sl = c.slots[g][i], td = el('td', { className: 'edit' });
@@ -3744,7 +3744,7 @@ function cardWishTable() {
       t.append(tr);
     }
   });
-  return el('div', { className: 'cd-sec cd-wishwrap' }, [el('h5', { textContent: '지망대학 — 대학·학과 칸을 누르면 목록이 열리고(직접 입력도 됨), 고르면 반영교과·비율과 유불리가 채워지고 아래에 모집인원·경쟁률·반영방법·어디가 입결이 불러와집니다. 전문대학은 직접 입력. 유불리 = 반영 조합·비율 기준 내 반영 백분위 − 전체 중앙값, 뒤는 대성 배치표 판정' }), dls, t]);
+  return el('div', { className: 'cd-sec cd-wishwrap' }, [el('h5', { textContent: '지망대학 — 대학·학과 칸을 누르면 목록이 열리고(직접 입력도 됨), 고르면 반영교과·비율과 유불리가 채워지고 아래에 모집인원·경쟁률·반영방법·어디가 입결이 불러와집니다. 유불리 = 반영 조합·비율 기준 내 반영 백분위 − 전체 중앙값, 뒤는 대성 배치표 판정' }), dls, t]);
 }
 function renderCard() {
   if (!cur) return;
